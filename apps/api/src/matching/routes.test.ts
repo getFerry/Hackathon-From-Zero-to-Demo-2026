@@ -204,7 +204,7 @@ describe("runs", () => {
 
     await decide({ old_key: "P0132", decision: "reject" });
     const newItems = (await (await call(`/runs/${run}/export?kind=new_items`)).text()).trim().split("\r\n");
-    assert.equal(newItems[0], "oud_nummer;omschrijving;ean;eenheid");
+    assert.equal(newItems[0], "oud_nummer;omschrijving;ean;eenheid;oud_omschrijving;oud_eenheid");
     assert.deepEqual(newItems.slice(1).map((l) => l.split(";")[0]).sort(), ["P0132", "P0135"]);
   });
 

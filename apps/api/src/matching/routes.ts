@@ -240,13 +240,13 @@ export function matchingRoutes(
     return c.json({ affected: found.bulkConfirm(bucket, minScore) });
   });
 
-  routes.get("/runs/:id/export", (c) => {
+  routes.get("/runs/:id/export", async (c) => {
     const found = run(c.req.param("id"), c.get("userId"));
     if (!found) return c.json({ message: "run niet gevonden" }, 404);
     const kind = c.req.query("kind") ?? "crosswalk";
     if (kind !== "crosswalk" && kind !== "new_items") return c.json({ message: "kind moet crosswalk of new_items zijn" }, 422);
     const name = kind === "crosswalk" ? "koppeltabel.csv" : "nieuwe_artikelen.csv";
-    return c.body(found.export(kind), 200, {
+    return c.body(kind === "crosswalk" ? found.crosswalk() : await found.newItems(), 200, {
       "Content-Type": "text/csv; charset=utf-8",
       "Content-Disposition": `attachment; filename="${name}"`,
     });

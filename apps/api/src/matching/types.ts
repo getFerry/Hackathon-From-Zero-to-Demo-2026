@@ -14,9 +14,11 @@ export type CandidateDto = {
   vetoes: string[];
 };
 
+export type OldArticle = { number: string; description: string; ean: string | null; unit: string | null };
+
 export type Item = {
   old_key: string;
-  old: { number: string; description: string; ean: string | null; unit: string | null };
+  old: OldArticle;
   bucket: Bucket;
   score: number;
   explanation: string;

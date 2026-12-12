@@ -6,6 +6,7 @@ import { matchArticles } from "./engine";
 import type { Table } from "./ingest";
 import { computeMetrics } from "./metrics";
 import { buildTruth, type Truth } from "./truth";
+import { formatNewItems, importEan, type NewItemFormat } from "./format";
 import { addDeepSeekAdvice } from "./judge";
 import type { Bucket, DecisionKind, Item, Metrics } from "./types";
 
@@ -28,6 +29,8 @@ export class Run {
   items: Item[] = [];
   truth: Truth | null = null;
   private readonly decisions = new Map<string, Decision>();
+  /** Spellings already asked for, so a second download does not ask DeepSeek again. */
+  private readonly spellings = new Map<string, NewItemFormat>();
 
   constructor(
     readonly ownerId: string,
@@ -114,22 +117,29 @@ export class Run {
     return affected;
   }
 
-  export(kind: "crosswalk" | "new_items"): string {
-    if (kind === "crosswalk") {
-      const rows = [["oud_nummer", "bc_nummer", "score"]];
-      for (const item of this.items) {
-        const d = this.decisions.get(item.old_key);
-        if (d?.decision !== "confirm") continue;
-        const chosen = item.candidates.find((c) => c.bc_no === d.bc_no);
-        rows.push([item.old_key, d.bc_no ?? "", chosen ? String(chosen.score) : ""]);
-      }
-      return csv(rows);
-    }
-    const rows = [["oud_nummer", "omschrijving", "ean", "eenheid"]];
+  crosswalk(): string {
+    const rows = [["oud_nummer", "bc_nummer", "score"]];
     for (const item of this.items) {
       const d = this.decisions.get(item.old_key);
-      const isNew = d ? d.decision === "reject" || d.decision === "new" : item.bucket === "new";
-      if (isNew) rows.push([item.old.number, item.old.description, item.old.ean ?? "", item.old.unit ?? ""]);
+      if (d?.decision !== "confirm") continue;
+      const chosen = item.candidates.find((c) => c.bc_no === d.bc_no);
+      rows.push([item.old_key, d.bc_no ?? "", chosen ? String(chosen.score) : ""]);
+    }
+    return csv(rows);
+  }
+
+  /** The new articles in BC spelling; the original description and unit stay next to it for checking. */
+  async newItems(): Promise<string> {
+    const fresh = this.items.filter((item) => {
+      const d = this.decisions.get(item.old_key);
+      return d ? d.decision === "reject" || d.decision === "new" : item.bucket === "new";
+    });
+    const missing = fresh.filter((item) => !this.spellings.has(item.old.number)).map((item) => item.old);
+    for (const [number, spelling] of await formatNewItems(missing, this.bc)) this.spellings.set(number, spelling);
+    const rows = [["oud_nummer", "omschrijving", "ean", "eenheid", "oud_omschrijving", "oud_eenheid"]];
+    for (const { old } of fresh) {
+      const spelling = this.spellings.get(old.number) ?? { description: old.description, unit: old.unit ?? "" };
+      rows.push([old.number, spelling.description, importEan(old.ean), spelling.unit, old.description, old.unit ?? ""]);
     }
     return csv(rows);
   }
