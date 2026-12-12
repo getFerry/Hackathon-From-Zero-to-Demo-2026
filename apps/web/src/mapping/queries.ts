@@ -13,7 +13,7 @@ export const decideField = (uploadId: string, column: string, field: string | nu
 export const clearField = (uploadId: string, column: string) =>
   api<MappedUpload>(`/uploads/${uploadId}/mapping`, { method: "PUT", body: { column, clear: true } });
 
-/** Match the articles: the old files against the Business Central files, through the mapping. */
+/** Match the articles: old files against the Business Central files their columns were mapped onto. */
 export const startProjectRun = (projectId: string, oldIds: string[], bcIds: string[]) =>
   api<{ run_id: string }>("/runs", {
     method: "POST",

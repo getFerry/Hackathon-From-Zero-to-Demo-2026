@@ -249,11 +249,20 @@ export function matchingRoutes(
       const side = (ids: unknown[]) => ids.map((id) => [String(id), upload(String(id), userId)] as const);
       const [olds, bcs] = [side(body.old_upload_ids), side(body.bc_upload_ids)];
       if ([...olds, ...bcs].some(([, up]) => !up)) return c.json({ message: "upload niet gevonden" }, 404);
-      const bcParts = bcs.map(([id, up]) => ({ id, table: up!.table, map: resolveMap(up!) }));
-      const oldParts = olds.map(([, up]) => ({ table: up!.table, map: mapThroughTargets(up!.mapping, bcParts) }));
-      const parts = [oldParts, bcParts];
-      if (parts.some((items) => items.length === 0 || items.some((i) => !isRunnable(i.map))))
-        return c.json({ message: "elk bestand heeft een kolom voor artikelnummer en omschrijving nodig" }, 422);
+      const articleFiles = bcs.map(([id, up]) => ({ id, table: up!.table, map: resolveMap(up!) })).filter((bc) => isRunnable(bc.map));
+      // An old file goes against the BC files its number and description were mapped onto (customers onto
+      // customers, not onto items); without a mapping yet, the suggestions decide, as they do for a BC file.
+      const partners = new Set<(typeof articleFiles)[number]>();
+      const oldParts = olds.flatMap(([, up]) => {
+        const { fields, suggested } = up!.mapping;
+        const mapping = Object.keys(fields).length || Object.keys(suggested).length ? up!.mapping : { fields, suggested: suggestFields(up!.table, articleFiles) };
+        const own = articleFiles.filter((bc) => isRunnable(mapThroughTargets(mapping, [bc])));
+        own.forEach((bc) => partners.add(bc));
+        return own.length ? [{ table: up!.table, map: mapThroughTargets(mapping, own) }] : [];
+      });
+      const parts = [oldParts, [...partners]];
+      if (oldParts.length === 0)
+        return c.json({ message: "koppel het artikelnummer en de omschrijving aan de kolommen van een Business Central-artikelbestand" }, 422);
       const [oldSide, bcSide] = parts.map((items) => mergeTables(items)) as [ReturnType<typeof mergeTables>, ReturnType<typeof mergeTables>];
       const started = Run.start(userId, oldSide.table, bcSide.table, { old: oldSide.map, bc: bcSide.map });
       const id = crypto.randomUUID().replaceAll("-", "").slice(0, 12);

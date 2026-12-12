@@ -92,8 +92,7 @@ export function MappingPage() {
   const matchArticles = () =>
     startMatching(async () => {
       try {
-        const ids = (list: typeof all) => list.map((f) => f.id);
-        const { run_id } = await startProjectRun(id, ids(files), ids(bcFiles));
+        const { run_id } = await startProjectRun(id, [file!.id], bcFiles.map((f) => f.id));
         navigate(`/projects/${id}/matching/${run_id}`);
       } catch (e) {
         toast.error(errorMessage(e));
