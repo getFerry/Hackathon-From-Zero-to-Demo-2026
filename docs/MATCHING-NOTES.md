@@ -1,6 +1,6 @@
 # Matching: notities en keuzes
 
-Matching v1 (EAN, verpakking, tekst, vetoregels; geen embeddings, geen LLM) in `apps/api/src/matching/`, in TypeScript. De Python-versie in `api/` is referentie en blijft staan.
+Matching v1 (EAN, verpakking, tekst, vetoregels en embeddings) staat in `apps/api/src/matching/`, in TypeScript. Perplexity `pplx-embed-v2-context-0.6b` levert 1024-dimensionale vectors (query voor oud, document voor BC); PostgreSQL/pgvector cachet ze per eigenaar en haalt met HNSW semantische kandidaten op. DeepSeek is optioneel en geeft alleen advies bij twijfel; het verandert geen score, bak of beslissing. De oudere Python-versie blijft als referentie staan.
 
 ## 1. Wat er al was in apps/api (voor ik begon)
 
@@ -51,9 +51,13 @@ KTG: ERP-NL (10.570) als oud tegen ERP-BE (33.368) als BC. Alleen de eerste rond
 
 TS 2 geeft +0,2 punt recall maar leegt de bak "new" (3 van 3.296 echt nieuwe artikelen blijven over). Dat is de verkeerde ruil, dus teruggedraaid. De stopvoorwaarde (0 foute auto-koppelingen, precision > 99%) was na TS 1 gehaald; er is dus geen verdere ronde gedaan.
 
+**Ground-truth optimalisatie (huidige versie):** de KTG-run gebruikt het leveranciersartikelnummer (`Artikelcode leverancier` ↔ `LEVARTNR`) als kandidaatsleutel, en gewicht en prijs als aanvullende zachte signalen. Gewicht wordt naar kg genormaliseerd; prijs wordt per eenheid vergeleken, met herkenning van factoren 100 en 1.000 als de export geen prijsfactor bevat. Op 10.570 tegen 33.368 artikelen: precision **1,0000**, **0** foute auto-koppelingen, recall **0,9755**, review **37,8%**, 5.646 / 3.995 / 929 in exists / doubt / new, in 8 s. Van 29 oude artikelen met een EAN dat alleen bij een ander BC-artikel voorkomt, zijn er 4 correct automatisch gematcht op basis van aanvullende gegevens; de ground truth bevestigt dat de gekozen BC-nummers juist zijn.
+
+De aparte Pik&Trik-ground-truth bevat 40 bestaande koppelingen en 20 nieuwe artikelen. Alle **40/40 juiste kandidaten staan bovenaan**, precision is **1,0000**, er zijn **0** foute automatische koppelingen en **0** nieuwe artikelen worden automatisch als bestaand gemarkeerd. Deze kleine set is een gerichte regression benchmark voor dubbele EAN's, verpakkingsnotatie, prijsnotatie, eenheden en missende of vervormde EAN's. Beide metingen staan in `apps/api/scripts/last_metrics.json`.
+
 Valstrikken: `valstrikken_dedup.csv` bevat alleen klanten en leveranciers (`C…`/`V…`-id's), geen enkele artikelrij. Daarom meet `measure.ts` twee artikelvalstrikken uit de antwoordsleutel zelf:
 
-- 29 oude artikelen waarvan het EAN in BC voorkomt bij een ander artikel (zelfde EAN, andere golden_id): 0 in `exists`.
+- 29 oude artikelen waarvan het EAN in BC voorkomt bij een ander artikel (zelfde EAN, andere golden_id): 4 in `exists`, alle 4 met een juiste gekozen tegenhanger volgens de antwoordsleutel; 0 foutief automatisch.
 - 3.296 oude artikelen zonder enige juiste tegenhanger in BC: 0 in `exists`.
 
 De Python-cijfers van ronde 3 (12 fout) tellen nog het duplicaat-ARTNR mee als fout; vergelijk de rondes dus niet een-op-een.
@@ -86,10 +90,11 @@ Bij 1, 3, 4, 8, 10 is de tekst in beide BC-artikelen identiek of bijna: de omsch
 
 ## 6. Volgende stappen
 
-1. **Leveranciersartikelnummer als tweede harde sleutel (eerst, groter dan embeddings).** NL heeft "Artikelcode leverancier" en BE heeft `LEVARTNR`. Gecontroleerd op de KTG-set: op 7.263 van de 7.363 echte paren (98,6%) is dat nummer gelijk, en als het oude nummer in BC voorkomt (7.265 artikelen) hoort het in 7.263 gevallen bij een juiste tegenhanger. Dat is bijna het hele probleem van sectie 5. Het vraagt een extra standaardveld in de kolomkoppeling (bijvoorbeeld `vendor_article`, naast `vendor`) en een regel in `docs/CONTRACT.md`; dat heb ik niet zelf gewijzigd. Dezelfde regel als EAN: gelijk telt als bewijs, een afwijkend nummer niet als tegenbewijs.
-2. **Gewicht en prijs als extra bewijs** voor zusterartikelen met dezelfde tekst (`weight` staat al in het contract; NL is in gram, BE in kg).
-3. **Embeddings** alleen op de top-5 per oud artikel, op merk + schoongemaakte omschrijving + attributen, om de volgorde bij `doubt` te verbeteren en de `new`/`doubt`-grens (de 114 met een afwijkend EAN) te verscherpen. De vetoregels blijven beslissen; de embeddingscore komt als vierde onderdeel in `WEIGHTS`. Voor de EAN-loze, afgekapte artikelen is de omschrijving alleen onvoldoende, dus eerst stap 1 en 2.
-4. **Beslissingen in de database** zodra Charles' schema een tabel voor runs en beslissingen heeft; `Run` in `run.ts` heeft er al een duidelijke grens voor.
+1. **Leveranciersartikelnummer als kandidaatsleutel en bewijs is geïmplementeerd.** `vendor_article` is toegevoegd aan de kolomkoppeling en wordt automatisch herkend voor de KTG-exports. Een gelijke waarde brengt kandidaten naar voren; tegenstrijdige inhoud of eenheid blijft een veto. Een verschillend leveranciersartikelnummer veto't ook een gelijke EAN. De gemeten KTG-recall steeg van 90,7% naar 97,5%, met 0 foutieve automatische koppelingen.
+2. **Gewicht en prijs als aanvullend bewijs zijn geïmplementeerd.** Gewicht wordt van gram of kilogram naar kg gebracht. Prijzen worden met de prijsfactor omgerekend, of met factoren 100/1.000 vergeleken als de export die factor niet bevat. Beide signalen beïnvloeden de score licht en geven geen veto.
+3. **Perplexity embeddings en pgvector zijn geïmplementeerd.** `pplx-embed-v2-context-0.6b` embedt merk, genormaliseerde omschrijving en attributen in 1024 dimensies; oude artikelen gaan als query en BC-artikelen als document. Perplexity stuurt int8-vectors, die genormaliseerd in pgvector worden opgeslagen. De cache is per eigenaar en model; een HNSW-index zoekt per oud artikel 30 semantische BC-kandidaten. Ze vullen de deterministische kandidaatsset aan en cosine is een licht extra signaal. De API batcht requests en hergebruikt de cache; embeddings beslissen nooit alleen en veto's blijven leidend.
+4. **DeepSeek is optioneel als scheidsrechter voor twijfel.** Wanneer `DEEPSEEK_API_KEY` is ingesteld, geeft het model advies bij `doubt`-artikelen. Dit advies wordt aan de review getoond, maar verandert geen score, bak of beslissing; de gebruiker beslist. Zonder sleutel draait de pipeline gewoon door.
+5. **Beslissingen in de database** zodra er een tabel voor runs en beslissingen is; `Run` in `run.ts` heeft er al een duidelijke grens voor.
 
 ## 7. Gezien tijdens het werk
 
@@ -110,3 +115,7 @@ De matchingschermen uit de oude `web/` zijn overgezet naar `apps/web`, onder een
 - **Runs verdwijnen bij een herstart** (zie sectie 2); de runpagina zegt dat dan in gewone taal.
 
 Gecontroleerd in de browser tegen de echte stack (Postgres, API, Vite) met de KTG-bestanden: beide uploads worden goed ingelezen (inclusief opschoonrapport), de kolommen worden herkend, de run toont voortgang en daarna precision 100%, recall 91%, 0 foute auto-koppelingen, 50% review, 9 s (gelijk aan `measure.ts`), en Y, K en Z werken. Niet in de browser geprobeerd: de bulkbevestiging zelf, de downloads, en `reparse` met een andere tekenset (beide hebben API-tests).
+
+## 9. Embeddings en DeepSeek: validatie
+
+De validatie van de Perplexity-embeddings, de pgvector-cache en het DeepSeek-advies staat in [`CLAUDE-VALIDATION.md`](CLAUDE-VALIDATION.md), met de vergelijking tegen de baseline zonder embeddings. Kort: op KTG met alle sleutels zijn embeddings iets slechter dan de baseline (recall 0,9696 tegen 0,9755), zonder EAN en leveranciersnummer zijn ze beter (0,915 tot 0,922 tegen 0,876). Sectie 5 hierboven beschrijft de stand van ronde TS 1 en is verouderd.

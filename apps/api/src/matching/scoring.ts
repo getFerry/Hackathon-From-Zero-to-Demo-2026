@@ -9,7 +9,10 @@ export type Comparison = {
   score: number;
   text: number;
   eanEqual: boolean;
+  eanConflict: boolean;
+  vendorArticleEqual: boolean;
   packEqual: boolean;
+  packConflict: boolean;
   /** Evidence is incomplete: truncated text or an ambiguous brand. Without an EAN this never gets "exists". */
   unclear: boolean;
   reasons: string[];
@@ -85,6 +88,16 @@ function amountLabel(pack: Article["pack"]): string {
   return `${amount} ${pack.unit}`;
 }
 
+function valueSimilarity(a: number, b: number): number {
+  return Math.exp(-Math.abs(Math.log(a / b)) / Math.log(1.25));
+}
+
+function priceSimilarity(old: Article, bc: Article): number {
+  const prices = [old.pricePerUnit!, bc.pricePerUnit!];
+  const scales = old.priceUnitSpecified && bc.priceUnitSpecified ? [1] : [1, 100, 1000, 0.01, 0.001];
+  return Math.max(...scales.map((scale) => valueSimilarity(prices[0], prices[1] * scale)));
+}
+
 const sorted = (set: Set<string>) => [...set].sort();
 
 export function compare(old: Article, bc: Article): Comparison {
@@ -93,14 +106,23 @@ export function compare(old: Article, bc: Article): Comparison {
   const components: Partial<Record<keyof typeof config.WEIGHTS, number>> = {};
 
   const eanEqual = Boolean(old.ean && bc.ean && old.ean === bc.ean);
+  const eanConflict = Boolean(old.ean && bc.ean && old.ean !== bc.ean);
   if (old.ean && bc.ean) {
     components.ean = eanEqual ? 1 : 0;
     if (eanEqual) reasons.push("EAN gelijk");
   }
 
+  const vendorArticleEqual = Boolean(old.vendorArticle && bc.vendorArticle && old.vendorArticle === bc.vendorArticle);
+  if (vendorArticleEqual) reasons.push("Leveranciersartikelnummer gelijk");
+  else if (eanEqual && old.vendorArticle && bc.vendorArticle) {
+    vetoes.push("Leveranciersartikelnummer verschilt ondanks gelijke EAN");
+  }
+
   let packEqual = false;
+  let packConflict = false;
   const [op, bp] = [old.pack, bc.pack];
   if (op.amount !== null && bp.amount !== null) {
+    packConflict = op.unit !== bp.unit || op.amount !== bp.amount || op.count !== bp.count;
     if (op.unit !== bp.unit || op.amount !== bp.amount) {
       vetoes.push(`Inhoud verschilt: ${amountLabel(op)} tegenover ${amountLabel(bp)}`);
     } else if (op.count !== bp.count) {
@@ -130,6 +152,21 @@ export function compare(old: Article, bc: Article): Comparison {
 
   const text = textScore(old, bc);
   components.text = text;
+  if (old.vendorArticle && bc.vendorArticle) components.vendorArticle = vendorArticleEqual ? 1 : 0;
+  if (old.weightKg !== null && bc.weightKg !== null) {
+    components.weight = valueSimilarity(old.weightKg, bc.weightKg);
+    if (components.weight >= 0.9) reasons.push("Gewicht komt overeen");
+  }
+  if (old.pricePerUnit !== null && bc.pricePerUnit !== null) {
+    components.price = priceSimilarity(old, bc);
+    if (components.price >= 0.9) reasons.push("Prijs komt overeen");
+  }
+  if (old.embedding && bc.embedding && old.embedding.length === bc.embedding.length) {
+    let cosine = 0;
+    for (let i = 0; i < old.embedding.length; i++) cosine += old.embedding[i] * bc.embedding[i];
+    components.embedding = Math.max(0, Math.min(1, cosine));
+    if (components.embedding >= 0.9) reasons.push("Omschrijving semantisch vergelijkbaar");
+  }
   if (text >= 0.9) reasons.push("Naam lijkt sterk");
   else if (text >= 0.7) reasons.push("Naam lijkt op elkaar");
   if (old.brandStem && bc.brandStem && !brandsClash) reasons.push("Zelfde merk");
@@ -143,7 +180,10 @@ export function compare(old: Article, bc: Article): Comparison {
     score: Math.round(score * 10000) / 10000,
     text,
     eanEqual,
+    eanConflict,
+    vendorArticleEqual,
     packEqual,
+    packConflict,
     unclear: old.truncated || bc.truncated || old.brandAmbiguous || bc.brandAmbiguous,
     reasons,
     vetoes,

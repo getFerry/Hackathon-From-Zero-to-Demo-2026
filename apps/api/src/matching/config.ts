@@ -1,7 +1,7 @@
 // Weights and thresholds. The matching logic only reads from here.
 
-// Weighted mix. A component that cannot be determined (no EAN, no pack) drops out and the rest rescales.
-export const WEIGHTS = { ean: 0.5, pack: 0.15, text: 0.35 } as const;
+// Weighted mix. A component that cannot be determined drops out and the rest rescales.
+export const WEIGHTS = { ean: 0.4, pack: 0.1, text: 0.25, vendorArticle: 0.15, weight: 0.05, price: 0.05, embedding: 0.02 } as const;
 export const TEXT_MIX = { coverage: 0.6, fuzzy: 0.4 } as const;
 
 // Buckets
@@ -17,6 +17,7 @@ export const TOP_K = 5;
 export const PRESELECT = 40; // candidates from the index that the fuzzy score reorders
 export const ROUTE_KEYS = 6; // rarest index keys of an old article used for the search
 export const MAX_POSTING = 2500; // keys in more BC articles than this do not help searching
+export const EMBEDDING_TOP_K = 30;
 
 // If this share of the articles has exactly the maximum length, that length is a truncation limit.
 export const TRUNCATION_SHARE = 0.02;

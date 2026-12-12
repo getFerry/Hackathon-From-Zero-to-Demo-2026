@@ -31,7 +31,13 @@ export function RunPage() {
           <Spinner />
         </div>
       ) : status.status === "done" ? (
-        <ResultsView runId={runId} counts={status.counts} version={version} onChanged={() => setVersion((n) => n + 1)} />
+        <ResultsView
+          runId={runId}
+          counts={status.counts}
+          warnings={status.warnings}
+          version={version}
+          onChanged={() => setVersion((n) => n + 1)}
+        />
       ) : (
         <RunProgress status={status} />
       )}

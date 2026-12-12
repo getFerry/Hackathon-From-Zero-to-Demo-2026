@@ -31,6 +31,9 @@ const FIELD_HINTS: Record<string, string[]> = {
   weight: ["gewicht", "weight", "poids"],
   category: ["categorie", "category", "groep", "familie"],
   vendor: ["leverancier", "vendor", "fournisseur"],
+  vendor_article: ["artikelcode leverancier", "leveranciersartikelnr", "leveranciersartikelnummer", "levartnr", "vendor item no", "vendor article no"],
+  price: ["verkoopprijs", "sales price", "selling price", "prix de vente", "prijs", "price", "kostprijs", "cost price", "purchase price"],
+  price_unit: ["prijseenheid", "prijsper", "price per", "price unit"],
 };
 
 // A print list has a ruler of dashes under the column names, one run per column.

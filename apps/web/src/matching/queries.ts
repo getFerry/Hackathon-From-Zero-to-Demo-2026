@@ -2,9 +2,10 @@
 import { useEffect, useState } from "react";
 import { api } from "../lib/api";
 
-export type Field = "number" | "description" | "ean" | "unit" | "weight" | "category" | "vendor";
+export type Field = "number" | "description" | "ean" | "unit" | "weight" | "category" | "vendor" | "vendor_article" | "price" | "price_unit";
 export type Bucket = "exists" | "doubt" | "new";
 export type Decision = "confirm" | "reject" | "new";
+export type JudgeAdvice = { recommendation: "match" | "geen_match" | "twijfel"; bc_no: string | null; explanation: string };
 export type ColumnMap = Partial<Record<Field, string>>;
 export type Side = "old" | "bc";
 
@@ -49,6 +50,7 @@ export type Item = {
   bucket: Bucket;
   score: number;
   explanation: string;
+  judge_advice?: JudgeAdvice;
   decision: Decision | null;
   decision_bc_no?: string | null;
   candidates: Candidate[];
@@ -59,6 +61,8 @@ export type RunStatus = {
   progress: number;
   counts: Record<Bucket, number>;
   error?: string;
+  /** Optional steps that were skipped (embeddings, DeepSeek advice); the result is still valid. */
+  warnings?: string[];
 };
 /** Precision, recall and wrong_auto are null for uploads that are not in the answer key. */
 export type Metrics = {

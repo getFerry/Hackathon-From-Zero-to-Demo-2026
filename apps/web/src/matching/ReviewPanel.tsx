@@ -58,6 +58,12 @@ export function ReviewPanel({ item, busy, onDecide, onUndo }: ReviewPanelProps) 
   return (
     <div className="flex flex-col gap-4 rounded-3xl border border-line bg-backdrop p-4">
       <p className="text-[13px] text-body">{item.explanation}</p>
+      {item.judge_advice && (
+        <p className="text-[12px] text-muted">
+          DeepSeek-advies (ter controle): {item.judge_advice.recommendation.replace("_", " ")}
+          {item.judge_advice.bc_no ? ` — ${item.judge_advice.bc_no}` : ""}. {item.judge_advice.explanation}
+        </p>
+      )}
 
       {shown.length > 1 && (
         <div className="flex flex-wrap gap-2" role="group" aria-label="Kandidaten">

@@ -43,9 +43,11 @@ interface ResultsViewProps {
   /** Changes after every decision, so the lists, counts and figures are fetched again. */
   version: number;
   onChanged: () => void;
+  /** Skipped optional steps, shown above the results so nobody assumes they ran. */
+  warnings?: string[];
 }
 
-export function ResultsView({ runId, counts, version, onChanged }: ResultsViewProps) {
+export function ResultsView({ runId, counts, version, onChanged, warnings = [] }: ResultsViewProps) {
   const toast = useToast();
   const [bucket, setBucket] = useState<Bucket>(() => firstOpenBucket(counts));
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
@@ -99,6 +101,11 @@ export function ResultsView({ runId, counts, version, onChanged }: ResultsViewPr
 
   return (
     <div className="flex flex-col gap-5">
+      {warnings.map((warning) => (
+        <Alert key={warning} tone="warning">
+          {warning}
+        </Alert>
+      ))}
       {metrics && <MetricsRow metrics={metrics} />}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <BucketTabs

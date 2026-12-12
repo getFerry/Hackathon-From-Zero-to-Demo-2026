@@ -2,7 +2,7 @@
 import type { ChipTone } from "@app/ui/components/chip/Chip";
 import type { Bucket, Decision, Field } from "./queries";
 
-export const FIELDS: readonly Field[] = ["number", "description", "ean", "unit", "weight", "category", "vendor"];
+export const FIELDS: readonly Field[] = ["number", "description", "ean", "unit", "weight", "category", "vendor", "vendor_article", "price", "price_unit"];
 export const BUCKETS: readonly Bucket[] = ["exists", "doubt", "new"];
 
 export const FIELD_LABELS: Record<Field, string> = {
@@ -13,6 +13,9 @@ export const FIELD_LABELS: Record<Field, string> = {
   weight: "Gewicht",
   category: "Categorie",
   vendor: "Leverancier",
+  vendor_article: "Leveranciersartikelnummer",
+  price: "Verkoopprijs",
+  price_unit: "Prijs per (aantal)",
 };
 
 export const FIELD_REQUIRED: Record<Field, boolean> = {
@@ -23,6 +26,9 @@ export const FIELD_REQUIRED: Record<Field, boolean> = {
   weight: false,
   category: false,
   vendor: false,
+  vendor_article: false,
+  price: false,
+  price_unit: false,
 };
 
 export const BUCKET_LABELS: Record<Bucket, string> = { exists: "Bestaat al", doubt: "Twijfel", new: "Nieuw" };
