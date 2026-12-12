@@ -43,7 +43,7 @@ logs: ## Follow container logs
 psql: ## Open psql in the db container
 	$(COMPOSE) exec db sh -c 'psql -U $$POSTGRES_USER -d $$POSTGRES_DB'
 
-seed: ## Create the dev user (dev@getferry.eu / password123)
+seed: ## Create the dev user (dev@portus.dev / password123)
 	npm run seed -w @app/api
 
 migrate: ## Apply drizzle migrations

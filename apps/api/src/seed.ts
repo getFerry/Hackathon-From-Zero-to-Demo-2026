@@ -3,7 +3,7 @@ import { eq } from "drizzle-orm";
 import { createCredentialUser } from "./auth";
 
 const SEED_USER = {
-  email: "dev@getferry.eu",
+  email: "dev@portus.dev",
   name: "Dev User",
   password: "password123",
 };

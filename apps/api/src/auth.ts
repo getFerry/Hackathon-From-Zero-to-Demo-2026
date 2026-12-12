@@ -8,7 +8,7 @@ export const AUTH_BASE_PATH = "/api/auth";
 export const WEB_URL = process.env.WEB_URL ?? "http://localhost:5173";
 
 export const auth = betterAuth({
-  appName: "zero-to-demo",
+  appName: "Portus",
   baseURL:
     process.env.BETTER_AUTH_URL ??
     `http://localhost:${process.env.API_PORT ?? 3000}`,

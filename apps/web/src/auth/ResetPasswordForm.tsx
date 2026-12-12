@@ -19,13 +19,13 @@ type Step = "email" | "code" | "password";
 const COPY = {
   email: {
     title: "Forgot password",
-    subtitle: () => "Enter your email address. Ferry sends you a 6-digit code.",
+    subtitle: () => "Enter your email address. Portus sends you a 6-digit code.",
     submit: "Send code",
   },
   code: {
     title: "Enter your code",
     subtitle: (email: string) =>
-      `If ${email} has a Ferry account, a code is now in that mailbox. It works for 5 minutes.`,
+      `If ${email} has a Portus account, a code is now in that mailbox. It works for 5 minutes.`,
     submit: "Continue",
   },
   password: {
@@ -61,7 +61,7 @@ export function ResetPasswordForm() {
       });
       if (error) {
         toast.error(
-          "Ferry could not send a code. Check your connection and try again.",
+          "Portus could not send a code. Check your connection and try again.",
         );
         return;
       }
@@ -81,7 +81,7 @@ export function ResetPasswordForm() {
       });
       if (!error) setStep("password");
       else if (!codeRejected(error.code))
-        toast.error("Ferry could not save your password. Try again.");
+        toast.error("Portus could not save your password. Try again.");
     });
   }
 
@@ -106,7 +106,7 @@ export function ResetPasswordForm() {
       });
       if (!error) navigate("/login?reason=password-reset");
       else if (!codeRejected(error.code))
-        toast.error("Ferry could not save your password. Try again.");
+        toast.error("Portus could not save your password. Try again.");
     });
   }
 

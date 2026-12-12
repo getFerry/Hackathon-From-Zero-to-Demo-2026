@@ -15,7 +15,7 @@ export function LoginPage() {
       <main className="relative z-10 m-auto w-full max-w-sm space-y-6 py-6">
         <div className="space-y-1.5">
           <h1 className="text-[26px] font-semibold tracking-tight">
-            Sign in to Ferry
+            Sign in to Portus
           </h1>
         </div>
         {params.get("reason") === "password-reset" && (

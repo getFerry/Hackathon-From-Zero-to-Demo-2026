@@ -21,7 +21,7 @@ export function LoginShell({ children }: { children: ReactNode }) {
         }
       >
         <span className={"text-xs text-faint"}>
-          © {copyRightYear}. Ferry. - All rights reserved
+          © {copyRightYear}. Portus. - All rights reserved
         </span>
       </footer>
     </div>
