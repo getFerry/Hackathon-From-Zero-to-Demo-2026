@@ -1,12 +1,17 @@
 import { FolderIcon, PlusIcon } from "lucide-react";
+import { useState } from "react";
 import { Link } from "react-router";
 import { Alert } from "@app/ui/components/alert/Alert";
 import { BaseButton } from "@app/ui/components/button/BaseButton";
 import EmptyFallback from "@app/ui/components/empty-fallback/EmptyFallback";
 import { Spinner } from "@app/ui/components/spinner/Spinner";
-import { StatusPill } from "./StatusPill";
-import { formatDate, formatDay } from "./format";
-import { useProjects } from "./queries";
+import SearchBar from "@app/ui/components/search-bar/SearchBar";
+import { useToast } from "@app/ui/components/toast/Toast";
+import { PageTitle } from "../components/layout/PageTitle";
+import { ProjectCard } from "./ProjectCard";
+import { ProjectSort } from "./ProjectSort";
+import { updateProject, useProjects } from "./queries";
+import { filterAndSort, type ProjectSortKey } from "./sort";
 
 const NewProjectLink = ({ size }: { size?: "sm" }) => (
   <BaseButton asChild size={size} iconLeft={<PlusIcon />}>
@@ -15,7 +20,11 @@ const NewProjectLink = ({ size }: { size?: "sm" }) => (
 );
 
 export function ProjectsPage() {
-  const { data: projects, error, isPending } = useProjects();
+  const { data: projects, error, isPending, reload } = useProjects();
+  const toast = useToast();
+  const [query, setQuery] = useState("");
+  const [sort, setSort] = useState<ProjectSortKey>("newest");
+  const visible = projects ? filterAndSort(projects, query, sort) : [];
 
   return (
     <main className="mx-auto flex h-full min-h-0 w-full max-w-5xl min-w-0 flex-1 flex-col p-5 md:p-8">
@@ -35,33 +44,35 @@ export function ProjectsPage() {
       )}
       {projects && projects.length > 0 && (
         <div className="flex flex-1 flex-col space-y-6">
-          <div className="flex flex-wrap items-start justify-between gap-4">
-            <h1 className="text-[15px] font-semibold tracking-tight">Projects</h1>
-            <NewProjectLink size="sm" />
-          </div>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {projects.map((project) => (
-              <Link
-                key={project.id}
-                to={`/projects/${project.id}`}
-                className="group relative flex h-36 flex-col gap-5 rounded-3xl border border-line bg-surface p-4 transition hover:border-edge-strong hover:shadow-sm"
-              >
-                <div className="flex items-start gap-3">
-                  <FolderIcon className="mt-0.5 size-5 shrink-0 text-subtle" />
-                  <div className="flex min-w-0 flex-1 flex-col">
-                    <span className="truncate text-[13px] font-medium">{project.name}</span>
-                    <p className="truncate text-[12px] text-faint">{project.client}</p>
-                  </div>
-                </div>
-                <div className="flex min-w-0 flex-1 items-end justify-between gap-2 text-[12px] text-subtle">
-                  <span className="truncate">
-                    {project.deadline ? `Due ${formatDay(project.deadline)}` : formatDate(project.createdAt)}
-                  </span>
-                  <StatusPill status={project.status} />
-                </div>
-              </Link>
-            ))}
-          </div>
+          <PageTitle
+            title="Projects"
+            actions={
+              <>
+                <SearchBar
+                  value={query}
+                  onChange={setQuery}
+                  label="Search projects"
+                  placeholder="Search by name or client"
+                  size="sm"
+                />
+                <ProjectSort value={sort} onChange={setSort} />
+                <NewProjectLink size="sm" />
+              </>
+            }
+          />
+          {visible.length === 0 ? (
+            <EmptyFallback size="sm" title="No matching projects" description="Try another search." />
+          ) : (
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {visible.map((project) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  onSetStatus={(status) => updateProject(project.id, { status }).then(reload, () => toast.error("Could not update the project"))}
+                />
+              ))}
+            </div>
+          )}
         </div>
       )}
     </main>

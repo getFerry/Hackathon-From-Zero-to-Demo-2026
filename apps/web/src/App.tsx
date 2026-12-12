@@ -3,10 +3,11 @@ import { Navigate, Outlet, Route, Routes, useLocation } from "react-router";
 import { authClient } from "./auth/auth-client";
 import { ForgotPasswordPage } from "./auth/ForgotPasswordPage";
 import { LoginPage } from "./auth/LoginPage";
-import { HomeLayout, SettingsLayout } from "./layouts/Layouts";
+import { HomeLayout, ProjectLayout, SettingsLayout } from "./layouts/Layouts";
 import { ProjectPage } from "./projects/ProjectPage";
 import { NewProjectPage } from "./projects/NewProjectPage";
 import { ProjectsPage } from "./projects/ProjectsPage";
+import { WorkflowStepPage } from "./projects/WorkflowStepPage";
 import { AccountSettingsPage } from "./settings/AccountSettingsPage";
 
 function RequireAuth({ children }: { children: React.ReactNode }) {
@@ -43,7 +44,13 @@ export function App() {
         <Route element={<HomeLayout />}>
           <Route index element={<Navigate to="/projects" replace />} />
           <Route path="projects" element={<ProjectsPage />} />
-          <Route path="projects/:id" element={<ProjectPage />} />
+        </Route>
+        <Route path="projects/:id" element={<ProjectLayout />}>
+          <Route index element={<ProjectPage />} />
+          <Route path="upload" element={<WorkflowStepPage title="Upload" />} />
+          <Route path="mapping" element={<WorkflowStepPage title="Mapping" />} />
+          <Route path="review" element={<WorkflowStepPage title="Review" />} />
+          <Route path="export" element={<WorkflowStepPage title="Export" />} />
         </Route>
         <Route path="settings" element={<SettingsLayout />}>
           <Route index element={<Navigate to="account" replace />} />

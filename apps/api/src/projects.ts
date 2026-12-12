@@ -1,5 +1,5 @@
 import { projects } from "@app/db";
-import { createProjectDto, type ProjectDto } from "@app/dto";
+import { createProjectDto, updateProjectDto, type ProjectDto } from "@app/dto";
 import { and, desc, eq } from "drizzle-orm";
 import { Hono } from "hono";
 import { auth } from "./auth";
@@ -54,6 +54,20 @@ projectRoutes.get("/:id", async (c) => {
         .select()
         .from(projects)
         .where(and(eq(projects.id, id), eq(projects.ownerId, c.get("userId"))))
+    : [];
+  return row ? c.json(toDto(row)) : c.json({ message: "Project not found" }, 404);
+});
+
+projectRoutes.patch("/:id", async (c) => {
+  const id = c.req.param("id");
+  const parsed = updateProjectDto.safeParse(await c.req.json().catch(() => null));
+  if (!parsed.success) return c.json({ message: "Invalid status" }, 400);
+  const [row] = UUID.test(id)
+    ? await db
+        .update(projects)
+        .set(parsed.data)
+        .where(and(eq(projects.id, id), eq(projects.ownerId, c.get("userId"))))
+        .returning()
     : [];
   return row ? c.json(toDto(row)) : c.json({ message: "Project not found" }, 404);
 });
