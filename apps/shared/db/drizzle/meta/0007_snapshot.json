@@ -1,5 +1,5 @@
 {
-  "id": "655f4818-b4db-416d-b357-dea8c5e2e424",
+  "id": "3dd589fe-9d1e-46e9-8bd6-c84d0a5e1144",
   "prevId": "4b7a9999-c97e-4479-b7af-1f33ae424af7",
   "version": "7",
   "dialect": "postgresql",
@@ -551,13 +551,6 @@
           "primaryKey": false,
           "notNull": true,
           "default": "'{}'::jsonb"
-        },
-        "mapping": {
-          "name": "mapping",
-          "type": "jsonb",
-          "primaryKey": false,
-          "notNull": true,
-          "default": "'{\"fields\":{},\"suggested\":{}}'::jsonb"
         },
         "created_at": {
           "name": "created_at",
