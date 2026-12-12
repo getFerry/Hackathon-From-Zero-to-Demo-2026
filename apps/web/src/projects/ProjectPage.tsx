@@ -1,4 +1,4 @@
-import { ArrowLeftIcon, Trash2Icon } from "lucide-react";
+import { Trash2Icon } from "lucide-react";
 import { useState, useTransition } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { Alert } from "@app/ui/components/alert/Alert";
@@ -9,6 +9,7 @@ import EmptyFallback from "@app/ui/components/empty-fallback/EmptyFallback";
 import { SETTINGS_PAGE, SettingsRow, SettingsSection } from "@app/ui/components/settings/SettingsSection";
 import { Spinner } from "@app/ui/components/spinner/Spinner";
 import { useToast } from "@app/ui/components/toast/Toast";
+import { PageTitle } from "../components/layout/PageTitle";
 import { StatusPill } from "./StatusPill";
 import { ERP_LABEL, formatDate, formatDay } from "./format";
 import { deleteProject, useProject } from "./queries";
@@ -43,16 +44,12 @@ export function ProjectPage() {
 
   return (
     <main className={SETTINGS_PAGE}>
-      <BaseButton asChild variant="ghost" size="sm" iconLeft={<ArrowLeftIcon />} className="w-fit">
-        <Link to="/projects">Projects</Link>
-      </BaseButton>
-      <header className="space-y-1.5">
-        <div className="flex min-h-8 flex-wrap items-center gap-2.5">
-          <h1 className="text-[15px] font-semibold tracking-tight">{project.name}</h1>
-          <StatusPill status={project.status} />
-        </div>
-        <p className="text-[12px] text-muted">{project.client}</p>
-      </header>
+      <PageTitle
+        title={project.name}
+        description={project.client}
+        badge={<StatusPill status={project.status} />}
+        back={{ href: "/projects", label: "Projects" }}
+      />
 
       <SettingsSection title="Details">
         <SettingsRow label="Client">{project.client}</SettingsRow>

@@ -38,5 +38,8 @@ export const createProjectDto = z.object({
 });
 export type CreateProjectDto = z.infer<typeof createProjectDto>;
 
+export const updateProjectDto = z.object({ status: projectStatusDto });
+export type UpdateProjectDto = z.infer<typeof updateProjectDto>;
+
 /** 4xx body: a message, plus a message per field for validation errors. */
 export type ProblemDto = { message: string; errors?: Record<string, string> };
