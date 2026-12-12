@@ -1,0 +1,23 @@
+{
+  "upload": {
+    "upload_id": "mock-old", "filename": "erp_nl_artikelen.txt", "encoding": "utf-16-le",
+    "delimiter": "\t", "rows": 3,
+    "columns": [
+      {"name": "Artikelnr", "samples": ["P0131", "P0132", "P0133"], "suggested_field": "number"},
+      {"name": "Omschrijving", "samples": ["Coca cola zero blik 33clx6", "Coca cola zero 25clx6", "Fanta orange 6x33cl"], "suggested_field": "description"},
+      {"name": "EAN", "samples": ["5449000000996", "5449000001009", "5449000050205"], "suggested_field": "ean"}
+    ]
+  },
+  "run": {"status": "done", "progress": 1, "counts": {"exists": 1, "doubt": 1, "new": 1}},
+  "items": [
+    {"old_key": "P0131", "old": {"number": "P0131", "description": "Coca cola zero blik 33clx6", "ean": "5449000000996", "unit": "ST"},
+     "bucket": "exists", "score": 0.97, "explanation": "Zelfde EAN en zelfde verpakking: 6 x 33 cl.", "decision": null,
+     "candidates": [{"bc_no": "A0001", "description": "Coca cola zero blikje 6x33cl", "ean": "5449000000996", "score": 0.97, "reasons": ["EAN gelijk", "6 x 33 cl gelijk"], "vetoes": []}]},
+    {"old_key": "P0132", "old": {"number": "P0132", "description": "Coca cola zero 25clx6", "ean": "5449000001009", "unit": "ST"},
+     "bucket": "doubt", "score": 0.78, "explanation": "Zelfde merk en variant, maar 25 cl in plaats van 33 cl.", "decision": null,
+     "candidates": [{"bc_no": "A0001", "description": "Coca cola zero blikje 6x33cl", "ean": "5449000000996", "score": 0.78, "reasons": ["Zelfde merk en variant"], "vetoes": ["Inhoud verschilt: 250 ml tegenover 330 ml"]}]},
+    {"old_key": "P0133", "old": {"number": "P0133", "description": "Fanta orange 6x33cl", "ean": "5449000050205", "unit": "ST"},
+     "bucket": "new", "score": 0.21, "explanation": "Geen geloofwaardige kandidaat in BC.", "decision": null, "candidates": []}
+  ],
+  "metrics": {"precision": 1.0, "recall": 0.9, "wrong_auto": 0, "review_share": 0.12, "seconds": 41, "tokens": 18000}
+}
