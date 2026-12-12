@@ -1,0 +1,16 @@
+leveranciersnr;naam;adres;btw_nummer;betaalconditie;contactpersoon
+L00001;Brouwerij Noord;Kanaalstraat 11, 3500 Hasselt;BE09876543201;14D;Marc Janssens
+L00002;Frisdrank Centrale Kempen;Ambachtslaan 12, 3600 Genk;BE09876543202;CONTANT;Sophie Dubois
+L00003;Water & Bron BV;Rue du Commerce 13, 3800 Sint-Truiden;BE09876543203;30D;Tom Maes
+L00004;Maison des Boissons;Industrieweg 14, 3700 Tongeren;BE09876543204;14D;Nora Willems
+L00005;Horeca Distributie Maas;Kanaalstraat 15, 3920 Lommel;BE09876543205;CONTANT;Els Peeters
+L00006;Belgian Mixers;Ambachtslaan 16, 2300 Turnhout;BE09876543206;30D;Marc Janssens
+L00007;Fruit & Fizz;Rue du Commerce 17, 2000 Antwerpen;BE09876543207;14D;Sophie Dubois
+L00008;De Drankenloods;Industrieweg 18, 9000 Gent;BE09876543208;CONTANT;Tom Maes
+L00009;Import Dupont;Kanaalstraat 19, 2800 Mechelen;NL987654330B01;30D;Nora Willems
+L00010;Bierhandel De Kempen;Ambachtslaan 20, 3000 Leuven;BE09876543210;14D;Els Peeters
+L00011;Brasserie Fournitures;Rue du Commerce 21, 1000 Brussel;BE09876543211;CONTANT;Marc Janssens
+L00012;Logistiek Limburg;Industrieweg 22, 8400 Oostende;BE09876543212;30D;Sophie Dubois
+L00013;Vita Beverages;Kanaalstraat 23, 8000 Brugge;BE09876543213;14D;Tom Maes
+L00014;Smaakmakers BV;Ambachtslaan 24, 9100 Sint-Niklaas;BE09876543214;CONTANT;Nora Willems
+L00015;Benelux Drankengroep;Rue du Commerce 25, 3500 Hasselt;BE09876543215;30D;Els Peeters

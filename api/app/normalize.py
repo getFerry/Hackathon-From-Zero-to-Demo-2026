@@ -50,3 +50,12 @@ def parse_pack(description: str) -> dict:
     base, factor = _UNIT_TO_BASE[u.lower()]
     amount = round(float(num.replace(",", ".")) * factor, 3)
     return {"count": count, "amount": amount, "unit": base}
+
+
+def strip_pack(description: str) -> str:
+    """De omschrijving zonder het stuk dat parse_pack gebruikt, zodat het niet dubbel meetelt."""
+    s = description or ""
+    for pattern in (_COUNT_FIRST, _SIZE_FIRST, _SIZE_ONLY):
+        if pattern.search(s):
+            return pattern.sub(" ", s, count=1)
+    return s

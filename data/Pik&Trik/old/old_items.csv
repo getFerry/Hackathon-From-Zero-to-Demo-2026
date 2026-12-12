@@ -1,0 +1,63 @@
+DRANKENHANDEL - ARTIKELBESTAND OVERGENOMEN ERP
+Artnr;Omschrijving;Groep;Eenh;Ean;Kostprijs;Verkoopprijs;Lev;Actief
+X0001;Jupiler Lager 24x25cl;Bier;stuk;5410000000019;0,49;0,76;L001;J
+X0002;JUPILER  Lager 33clx6;Bier;pce;5610000000020;0,62;0,97;L002;J
+X0003;Duvel Duvel 4 x 0.33 L;Speciaalbier;bak;5410000000033;0,76;1,18;L003;J
+X0004;blik 33 cl x 6 - Leffe Blond;Speciaalbier;DOOS;5610000000044;0,898;1,39;L004;J
+X0005;Leffe Bruin 6x33cl;Speciaalbier;KRAT;5,41000E+12;1,04;1,60;L005;J
+X0006;<b>Coca-Cola Original</b>  blik 33 cl x 24;Frisdrank;FLES;5610000000068;1,17;1,82;L006;J
+X0007;Coca-Cola Zero 6 x 1.50 L;Frisdrank;stuk;410000000071;1,31;2,03;L007;J
+X0008;blik 150 cl x 6 - Fanta Orange;Frisdrank;pce;5610000000082;1,446;2,24;L008;J
+X0009;SPRITE  ZERO   24x33cl;Frisdrank;bak;5410000000095;158,30;2,45;L009;J
+X0010;SPA  Reine 150clx6;Water;DOOS;5,61000E+12;1,72;2660,00;L010;J
+X0011;Spa Intense 24 x 0.50 L;Water;KRAT;'5410000000118;1,86;2,87;L011;J
+X0012;blik 100 cl x 6 - Chaudfontaine Bruis;Water;FLES;5610000000129;1,994;3,08;L012;J
+X0013;Pepsi Max 24x33cl;Frisdrank;stuk;;2,13;3,29;L013;J
+X0014;LIPTON  Green 150clx6;Ice tea;pce;610000000143;2,27;3,50;L014;J
+X0015;Fever-Tree Indian 8 x 0.20 L;Mixer;bak;5,41000E+12;2,41;3,71;L015;J
+X0016;blik 70 cl x 1 - Bacardi Carta Blanca;Sterke drank;DOOS;5610000000167;2,542;3,93;L001;J
+X0017;Gordon's London Dry 1x70cl;Sterke drank;KRAT;5410000000170;2,68;4,14;L002;N
+X0018;BRUGGEMAN  Gist 500clx1;Bakkerij;FLES;5610000000181;281,60;4,35;L003;J
+X0019;Lindemans Framboise 6 x 0.25 L;Fruitbier;stuk;5410000000033;2,95;4,56;L004;J
+X0020;blik 25 cl x 24 - Rodenbach Classic;Speciaalbier;pce;5,61000E+12;3,090;4770,00;L005;J
+X0021;Huismerk Pils 24x25cl;Bier;bak;410000000217;3,23;4,98;L006;J
+X0022;HUISMERK  Cola 200clx6;Frisdrank;DOOS;'5610000000228;3,36;5,19;L007;J
+X0023;Huismerk Citroen 6 x 1.50 L;Frisdrank;KRAT;5410000000231;3,50;5,40;L008;J
+X0024;blik 33 cl x 4 - Duvel Tripel Hop;Speciaalbier;FLES;5610000000242;3,638;5,61;L009;J
+X0025;Leffe Ruby 6x33cl;Speciaalbier;stuk;5,41000E+12;3,78;5,82;L010;J
+X0026;FANTA  Lemon 33clx24;Frisdrank;pce;;3,91;6,04;L011;J
+X0027;Sprite Original 6 x 1.50 L;Frisdrank;bak;5410000000279;404,90;6,25;L012;J
+X0028;blik 33 cl x 24 - Spa Reine;Water;DOOS;610000000280;4,186;6,46;L013;J
+X0029;Chaudfontaine Plat 6x150cl;Water;KRAT;5410000000293;4,32;6,67;L014;0
+X0030;PEPSI  Regular 150clx6;Frisdrank;FLES;5,61000E+12;4,46;6880,00;L015;J
+X0031;Lipton Peach 24 x 0.33 L;Ice tea;stuk;5410000000316;4,60;7,09;L001;J
+X0032;blik 20 cl x 8 - Fever-Tree Mediterranean;Mixer;pce;5610000000327;4,734;7,30;L002;J
+X0033;Bacardi Spiced 1x70cl;Sterke drank;bak;'5410000000330;4,87;7,51;L003;J
+X0034;GORDON'S  Pink 70clx1;Sterke drank;DOOS;5610000000341;5,01;7,72;L004;J
+X0035;Bruggeman Instant 1 x 1.25 L;Bakkerij;KRAT;410000000354;5,14;7,93;L005;J
+X0036;blik 25 cl x 6 - Lindemans Pecheresse;Fruitbier;FLES;5610000000365;528,200;8,15;L006;J
+X0037;Rodenbach Grand Cru 6x33cl;Speciaalbier;stuk;5410000000378;5,42;8,36;L007;J
+X0038;JUPILER  0.0 25clx24;Alcoholvrij bier;pce;5610000000389;5,56;8,57;L008;N
+X0039;Coca-Cola Cherry 24 x 0.33 L;Frisdrank;bak;;5,69;8,78;L009;J
+X0040;blik 40 cl x 6 - Spa Fruit Lemon;Water;DOOS;5,61000E+12;5,830;8990,00;L010;J
+X0041;Lipton Oud assortiment 01 6x33cl;Bier;pce;5420000000018;1,46;2,21;L001;J
+X0042;Fever-Tree Oud assortiment 02 6x33cl;Water;bak;5620000000029;167,00;2,52;L002;J
+X0043;Bacardi Oud assortiment 03 6x33cl;Mixer;DOOS;;1,88;2,83;L003;J
+X0044;Gordon's Oud assortiment 04 6x33cl;Sterke drank;KRAT;5620000000043;2,09;3,14;L004;J
+X0045;Bruggeman Oud assortiment 05 6x33cl;Frisdrank;FLES;5,42000E+12;2,30;3,45;L005;J
+X0046;Lindemans Oud assortiment 06 6x33cl;Bier;stuk;5620000000067;2,51;3,76;L006;N
+X0047;Rodenbach Oud assortiment 07 6x33cl;Water;pce;5420000000070;2,72;4,07;L007;J
+X0048;Huismerk Oud assortiment 08 6x33cl;Mixer;bak;'5620000000081;2,93;4,38;L008;J
+X0049;Jupiler Oud assortiment 09 6x33cl;Sterke drank;DOOS;5420000000094;314,00;4,69;L009;J
+X0050;Duvel Oud assortiment 10 6x33cl;Frisdrank;KRAT;5410000000019;3,35;5,00;L010;J
+X0051;Leffe Oud assortiment 11 6x33cl;Bier;FLES;5420000000117;3,56;5,31;L011;J
+X0052;Coca-Cola Oud assortiment 12 6x33cl;Water;stuk;;3,77;5,62;L012;J
+X0053;Fanta Oud assortiment 13 6x33cl;Mixer;pce;5420000000131;3,98;5,93;L013;J
+X0054;  <i>SPRITE   LIMITED</i>  33clx6;Sterke drank;bak;5620000000142;4,19;6,24;L014;J
+X0055;Spa Oud assortiment 15 6x33cl;Frisdrank;DOOS;5420000000155;4,40;6,55;L015;J
+X0056;Chaudfontaine Oud assortiment 16 6x33cl;Bier;KRAT;5620000000166;4,61;6,86;L001;J
+X0057;Pepsi Oud assortiment 17 6x33cl;Water;FLES;5420000000179;4,82;7,17;L002;J
+X0058;Lipton Oud assortiment 18 6x33cl;Mixer;stuk;5620000000180;5,03;7,48;L003;N
+X0059;Fever-Tree Oud assortiment 19 6x33cl;Sterke drank;pce;5420000000193;5,24;7,79;L004;J
+X0060;Bacardi Oud assortiment 20 6x33cl;Frisdrank;bak;5620000000203;5,45;8,10;L005;J
+Aantal records: 60

@@ -1,0 +1,26 @@
+Nr	Naam	Adres	PC	Gemeente	Land	BTW	Betaaltermijn	Tel	Mail
+C001	Cafe de Kroon	Kerkstraat 12	3500	Hasselt	BE	01234567801	14 d	0032 11 222 33 44	info@dekroon.be
+C002	Bistro Aan de Vaart	Stationslaan 8	3600	Genk	BE	01234567802	cash	0474/12 34 56	info@aan-de-vaart.be
+C003	Hotel Molen Zicht	Marktplein 4	3800	Sint-Truiden	BE	01234567803	30 dagen	011-223344	info@molenzicht.be
+C004	Brasserie Het Park	Schoolstraat 21	3700	Tongeren	BE	01234567804	14 d	+32 (0)11 22 33 44	info@hetpark.be
+C005	Feestzaal De Linde	Molenweg 7	3920	Lommel	BE	BE0.7805.805.805	cash	0032 11 222 33 44	info@delinde.be
+C006	Lunchbar De Markt	Dorpstraat 19	2300	Turnhout	BE	01234567806	30 dagen	0474/12 34 56	
+C007	Frituur De Hoek	Heidestraat 3	2000	Antwerpen	Belgie	01234567807	14 d	011-223344	info@dehoek.be
+C008	Restaurant Le Petit Pont	Bruglaan 14	9000	Gent	BE	01234567808	cash	+32 (0)11 22 33 44	info@petitpont.be
+C009	Traiteur Dupont & Fils	Nieuwstraat 26	2800	Mechelen	NL	NL123456798B01	30 dagen	0032 11 222 33 44	info@dupont.be
+C010	Sportclub Noordrand	Kapelweg 5	3000	Leuven	BE	BE0.7810.810.810	14 d	0474/12 34 56	info@noordrand.be
+C011	Jeugdhuis De Brug	Kerkstraat 12	1000	Brussel	BE	01234567811	cash	011-223344	info@debrug.be
+C012	Camping Zilvermeer	Stationslaan 8	8400	Oostende	BE	01234567812	30 dagen	+32 (0)11 22 33 44	INFO@ZILVERMEER.BE
+C013	Bakkerij Deeg & Zo	Marktplein 4	8000	Brugge	BE	01234567813	14 d	0032 11 222 33 44	info@deegzo.be
+C014	Grand Cafe Lumiere	Schoolstraat 21	9100	Sint-Niklaas	BE	01234567814	cash	0474/12 34 56	info@lumiere.be
+C015	Drankenservice Kempen	Molenweg 7	3500	Hasselt	BE	BE0.7815.815.815	30 dagen	011-223344	info@kempen.be
+C016	Eetcafé De Kom	Dorpstraat 19	3500	Hasselt	BE	01234567816	14 d	+32 (0)11 22 33 44	info@dekom.be
+C017	Taverne 't Sas	Heidestraat 3	3600	Genk	BE	01234567817	cash	0032 11 222 33 44	
+C018	Eventbureau Vonk	Bruglaan 14	3800	Sint-Truiden	NL	NL123456807B01	30 dagen	0474/12 34 56	INFO@VONK.BE
+C019	BBQ Atelier	Nieuwstraat 26	3700	Tongeren	BE	01234567819	14 d	011-223344	info@bbqatelier.be
+C020	Zaal De Watermolen	Kapelweg 5	3920	Lommel	BE	BE0.7820.820.820	cash	+32 (0)11 22 33 44	info@watermolen.be
+C021	Café Onder den Toren	Kerkstraat 12	2300	Turnhout	BE	01234567821	30 dagen	0032 11 222 33 44	info@onderdentoren.be
+C022	Brasserie Les Jardins	Stationslaan 8	2000	Antwerpen	BE	01234567822	14 d	0474/12 34 56	info@lesjardins.be
+C023	Hotel De Zwaan	Marktplein 4	9000	Gent	BE	01234567823	cash	011-223344	
+C024	VZW Buurtfeest	Schoolstraat 21	2800	Mechelen	NL	NL123456813B01	30 dagen	+32 (0)11 22 33 44	INFO@BUURTFEEST.BE
+C025	Restaurant La Table Verte	Molenweg 7	3000	Leuven	BE	BE0.7825.825.825	14 d	0032 11 222 33 44	info@latableverte.be
