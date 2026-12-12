@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help doctor setup install env up down reset logs psql migrate generate studio \
+.PHONY: help doctor setup install env up down reset logs psql migrate seed generate studio \
 	start dev web api worker typecheck build ci clean
 
 COMPOSE := docker compose
@@ -13,7 +13,7 @@ doctor: ## Check required tools
 	@docker info >/dev/null 2>&1 || echo "WARNING: the Docker daemon is not running"
 	@echo "doctor done"
 
-setup: install env up migrate ## First-time setup
+setup: install env up migrate seed ## First-time setup
 	@echo ""
 	@echo "Ready. Start the apps with: make dev"
 
@@ -42,6 +42,9 @@ logs: ## Follow container logs
 
 psql: ## Open psql in the db container
 	$(COMPOSE) exec db sh -c 'psql -U $$POSTGRES_USER -d $$POSTGRES_DB'
+
+seed: ## Create the dev user (dev@portus.dev / password123)
+	npm run seed -w @app/api
 
 migrate: ## Apply drizzle migrations
 	npm run migrate -w @app/db
