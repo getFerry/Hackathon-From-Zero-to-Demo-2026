@@ -6,9 +6,11 @@ import { LoginPage } from "./auth/LoginPage";
 import { MatchingPage } from "./matching/MatchingPage";
 import { RunPage } from "./matching/RunPage";
 import { HomeLayout, SettingsLayout } from "./layouts/Layouts";
+import { ProjectLayout } from "./layouts/Layouts";
 import { ProjectPage } from "./projects/ProjectPage";
 import { NewProjectPage } from "./projects/NewProjectPage";
 import { ProjectsPage } from "./projects/ProjectsPage";
+import { WorkflowStepPage } from "./projects/WorkflowStepPage";
 import { AccountSettingsPage } from "./settings/AccountSettingsPage";
 
 function RequireAuth({ children }: { children: React.ReactNode }) {
@@ -48,6 +50,16 @@ export function App() {
           <Route path="projects/:id" element={<ProjectPage />} />
           <Route path="projects/:id/matching" element={<MatchingPage />} />
           <Route path="projects/:id/matching/:runId" element={<RunPage />} />
+        </Route>
+        <Route path="projects/:id" element={<ProjectLayout />}>
+          <Route index element={<ProjectPage />} />
+          <Route path="upload" element={<WorkflowStepPage title="Upload" />} />
+          <Route
+            path="mapping"
+            element={<WorkflowStepPage title="Mapping" />}
+          />
+          <Route path="review" element={<WorkflowStepPage title="Review" />} />
+          <Route path="export" element={<WorkflowStepPage title="Export" />} />
         </Route>
         <Route path="settings" element={<SettingsLayout />}>
           <Route index element={<Navigate to="account" replace />} />

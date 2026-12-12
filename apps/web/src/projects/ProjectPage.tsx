@@ -1,14 +1,26 @@
-import { ArrowLeftIcon, GitCompareIcon, Trash2Icon } from "lucide-react";
+import { GitCompareIcon, Trash2Icon } from "lucide-react";
 import { useState, useTransition } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { Alert } from "@app/ui/components/alert/Alert";
 import { BaseButton } from "@app/ui/components/button/BaseButton";
 import { Button } from "@app/ui/components/button/Button";
-import { Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogTitle } from "@app/ui/components/dialog/Dialog";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogTitle,
+} from "@app/ui/components/dialog/Dialog";
 import EmptyFallback from "@app/ui/components/empty-fallback/EmptyFallback";
-import { SETTINGS_PAGE, SettingsRow, SettingsSection } from "@app/ui/components/settings/SettingsSection";
+import {
+  SETTINGS_PAGE,
+  SettingsRow,
+  SettingsSection,
+} from "@app/ui/components/settings/SettingsSection";
 import { Spinner } from "@app/ui/components/spinner/Spinner";
 import { useToast } from "@app/ui/components/toast/Toast";
+import { PageTitle } from "../components/layout/PageTitle";
 import { StatusPill } from "./StatusPill";
 import { ERP_LABEL, formatDate, formatDay } from "./format";
 import { deleteProject, useProject } from "./queries";
@@ -43,23 +55,27 @@ export function ProjectPage() {
 
   return (
     <main className={SETTINGS_PAGE}>
-      <BaseButton asChild variant="ghost" size="sm" iconLeft={<ArrowLeftIcon />} className="w-fit">
-        <Link to="/projects">Projects</Link>
-      </BaseButton>
-      <header className="space-y-1.5">
-        <div className="flex min-h-8 flex-wrap items-center gap-2.5">
-          <h1 className="text-[15px] font-semibold tracking-tight">{project.name}</h1>
-          <StatusPill status={project.status} />
-        </div>
-        <p className="text-[12px] text-muted">{project.client}</p>
-      </header>
+      <PageTitle
+        title={project.name}
+        description={project.client}
+        badge={<StatusPill status={project.status} />}
+        back={{ href: "/projects", label: "Projects" }}
+      />
 
       <SettingsSection title="Details">
         <SettingsRow label="Client">{project.client}</SettingsRow>
-        <SettingsRow label="Target ERP">{ERP_LABEL[project.targetErp]}</SettingsRow>
-        <SettingsRow label="Deadline">{project.deadline ? formatDay(project.deadline) : "None"}</SettingsRow>
-        <SettingsRow label="Created">{formatDate(project.createdAt)}</SettingsRow>
-        <SettingsRow label="Updated">{formatDate(project.updatedAt)}</SettingsRow>
+        <SettingsRow label="Target ERP">
+          {ERP_LABEL[project.targetErp]}
+        </SettingsRow>
+        <SettingsRow label="Deadline">
+          {project.deadline ? formatDay(project.deadline) : "None"}
+        </SettingsRow>
+        <SettingsRow label="Created">
+          {formatDate(project.createdAt)}
+        </SettingsRow>
+        <SettingsRow label="Updated">
+          {formatDate(project.updatedAt)}
+        </SettingsRow>
       </SettingsSection>
 
       <SettingsSection title="Artikelmatching">
@@ -74,7 +90,10 @@ export function ProjectPage() {
       </SettingsSection>
 
       <SettingsSection title="Danger zone" tone="danger">
-        <SettingsRow label="Delete this project" description="This cannot be undone.">
+        <SettingsRow
+          label="Delete this project"
+          description="This cannot be undone."
+        >
           <Button
             variant="danger"
             size="sm"
@@ -90,8 +109,14 @@ export function ProjectPage() {
         <DialogContent size="sm">
           <div className="space-y-1.5 px-6 pt-5.5 pb-5">
             <DialogTitle>Delete {project.name}?</DialogTitle>
-            <DialogDescription>The project is removed for good.</DialogDescription>
-            {failed && <Alert tone="danger">Could not delete the project. Try again.</Alert>}
+            <DialogDescription>
+              The project is removed for good.
+            </DialogDescription>
+            {failed && (
+              <Alert tone="danger">
+                Could not delete the project. Try again.
+              </Alert>
+            )}
           </div>
           <DialogFooter className="justify-end">
             <DialogClose asChild>
