@@ -1,6 +1,6 @@
 // Alle API-calls en alle data-hooks. Componenten halen data alleen via de hooks hieronder,
-// zodat elke resource één cache-sleutel heeft (SWR ontdubbelt dan de requests).
-import useSWR, { mutate } from "swr";
+// zodat elke resource één query-sleutel heeft (React Query ontdubbelt dan de requests).
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 export type Field = "number" | "description" | "ean" | "unit" | "weight" | "category" | "vendor";
 export type Bucket = "exists" | "doubt" | "new";
@@ -52,58 +52,84 @@ function post<T>(url: string, body: unknown): Promise<T> {
 
 // --- uploads ---
 
-export function uploadFile(side: "old" | "bc", file: File): Promise<UploadInfo> {
-  const body = new FormData();
-  body.append("file", file);
-  return request<UploadInfo>(`/api/upload?side=${side}`, { method: "POST", body });
+const previewKey = (uploadId: string) => ["uploads", uploadId, "preview"] as const;
+const runKey = (runId: string) => ["runs", runId] as const;
+
+export function useUploadFile(side: "old" | "bc") {
+  return useMutation({
+    mutationFn: (file: File) => {
+      const body = new FormData();
+      body.append("file", file);
+      return request<UploadInfo>(`/api/upload?side=${side}`, { method: "POST", body });
+    },
+  });
 }
 
-const previewKey = (uploadId: string) => `/api/uploads/${uploadId}/preview?limit=5`;
-
-export async function reparse(uploadId: string, options: ReparseOptions): Promise<UploadInfo> {
-  const info = await post<UploadInfo>(`/api/uploads/${uploadId}/reparse`, options);
-  await mutate(previewKey(uploadId));
-  return info;
+export function useReparse(uploadId: string) {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (options: ReparseOptions) => post<UploadInfo>(`/api/uploads/${uploadId}/reparse`, options),
+    onSuccess: () => client.invalidateQueries({ queryKey: previewKey(uploadId) }),
+  });
 }
 
 export function usePreview(uploadId: string | null) {
-  return useSWR<Preview>(uploadId ? previewKey(uploadId) : null, request);
+  return useQuery({
+    queryKey: previewKey(uploadId ?? ""),
+    queryFn: () => request<Preview>(`/api/uploads/${uploadId}/preview?limit=5`),
+    enabled: uploadId !== null,
+  });
 }
 
 // --- runs ---
 
-export function startRun(body: {
-  old_upload_id: string; bc_upload_id: string; column_map: { old: ColumnMap; bc: ColumnMap };
-}): Promise<{ run_id: string }> {
-  return post("/api/runs", body);
+export function useStartRun() {
+  return useMutation({
+    mutationFn: (body: {
+      old_upload_id: string; bc_upload_id: string; column_map: { old: ColumnMap; bc: ColumnMap };
+    }) => post<{ run_id: string }>("/api/runs", body),
+  });
 }
 
-export function postDecision(runId: string, body: DecisionRequest): Promise<{ ok: true }> {
-  return post(`/api/runs/${runId}/decide`, body);
+/** Na een beslissing: alles van deze run opnieuw ophalen (tellers, lijsten, metingen). */
+function useRunMutation<V, R>(runId: string, mutationFn: (variables: V) => Promise<R>) {
+  const client = useQueryClient();
+  return useMutation({ mutationFn, onSuccess: () => client.invalidateQueries({ queryKey: runKey(runId) }) });
 }
 
-export function bulkConfirm(runId: string, bucket: Bucket, minScore: number): Promise<{ affected: number }> {
-  return post(`/api/runs/${runId}/bulk`, { bucket, min_score: minScore });
+export function useDecide(runId: string) {
+  return useRunMutation(runId, (body: DecisionRequest) => post<{ ok: true }>(`/api/runs/${runId}/decide`, body));
+}
+
+export function useBulkConfirm(runId: string) {
+  return useRunMutation(runId, (v: { bucket: Bucket; minScore: number }) =>
+    post<{ affected: number }>(`/api/runs/${runId}/bulk`, { bucket: v.bucket, min_score: v.minScore }));
 }
 
 export const exportUrl = (runId: string, kind: "crosswalk" | "new_items") =>
   `/api/runs/${runId}/export?kind=${kind}`;
 
-/** Na een beslissing: alles van deze run opnieuw ophalen (tellers, lijsten, metingen). */
-export function refreshRun(runId: string) {
-  return mutate((key) => typeof key === "string" && key.startsWith(`/api/runs/${runId}`));
-}
-
 export function useRunStatus(runId: string | null) {
-  return useSWR<RunStatus>(runId ? `/api/runs/${runId}` : null, request, {
-    refreshInterval: (latest) => (latest === undefined || latest.status === "running" ? 1000 : 0),
+  return useQuery({
+    queryKey: [...runKey(runId ?? ""), "status"],
+    queryFn: () => request<RunStatus>(`/api/runs/${runId}`),
+    enabled: runId !== null,
+    refetchInterval: (query) => (query.state.data === undefined || query.state.data.status === "running" ? 1000 : false),
   });
 }
 
 export function useResults(runId: string | null, bucket: Bucket) {
-  return useSWR<Results>(runId ? `/api/runs/${runId}/results?bucket=${bucket}&limit=200` : null, request);
+  return useQuery({
+    queryKey: [...runKey(runId ?? ""), "results", bucket],
+    queryFn: () => request<Results>(`/api/runs/${runId}/results?bucket=${bucket}&limit=200`),
+    enabled: runId !== null,
+  });
 }
 
 export function useMetrics(runId: string | null) {
-  return useSWR<Metrics>(runId ? `/api/runs/${runId}/metrics` : null, request);
+  return useQuery({
+    queryKey: [...runKey(runId ?? ""), "metrics"],
+    queryFn: () => request<Metrics>(`/api/runs/${runId}/metrics`),
+    enabled: runId !== null,
+  });
 }
