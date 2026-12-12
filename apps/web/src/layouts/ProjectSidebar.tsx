@@ -1,4 +1,4 @@
-import { DownloadIcon, LayoutGridIcon, ListChecksIcon, TableIcon, UploadIcon, type LucideIcon } from "lucide-react";
+import { DownloadIcon, ListChecksIcon, TableIcon, UploadIcon, type LucideIcon } from "lucide-react";
 import { useLocation, useParams } from "react-router";
 import { NavSection } from "@app/ui/components/sidebar/NavSection";
 import { authClient } from "../auth/auth-client";
@@ -9,7 +9,7 @@ import { UserMenu } from "./UserMenu";
 const SIDEBAR_WIDTH = 256;
 
 const WORKFLOW: { path: string; label: string; icon: LucideIcon }[] = [
-  { path: "upload", label: "Upload", icon: UploadIcon },
+  { path: "sources", label: "Sources", icon: UploadIcon },
   { path: "mapping", label: "Mapping", icon: TableIcon },
   { path: "review", label: "Review", icon: ListChecksIcon },
   { path: "export", label: "Export", icon: DownloadIcon },
@@ -30,7 +30,6 @@ export function ProjectSidebar() {
         <ProjectSwitcher />
       </div>
       <div className="hidden min-h-0 flex-1 flex-col gap-5 overflow-y-auto md:flex md:p-2">
-        <SidebarNavButton href={base} label="Overview" icon={LayoutGridIcon} current={pathname === base} />
         <NavSection title="Workflow">
           {WORKFLOW.map(({ path, label, icon }) => (
             <SidebarNavButton

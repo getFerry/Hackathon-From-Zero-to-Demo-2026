@@ -1,17 +1,19 @@
-import { FolderIcon, PlusIcon } from "lucide-react";
+import { ArrowUpDownIcon, FolderIcon, PlusIcon } from "lucide-react";
 import { useState } from "react";
 import { Link } from "react-router";
 import { Alert } from "@app/ui/components/alert/Alert";
 import { BaseButton } from "@app/ui/components/button/BaseButton";
 import EmptyFallback from "@app/ui/components/empty-fallback/EmptyFallback";
 import { Spinner } from "@app/ui/components/spinner/Spinner";
+import { FilterOptions } from "@app/ui/components/filter-options/FilterOptions";
 import SearchBar from "@app/ui/components/search-bar/SearchBar";
 import { useToast } from "@app/ui/components/toast/Toast";
 import { PageTitle } from "../components/layout/PageTitle";
 import { ProjectCard } from "./ProjectCard";
-import { ProjectSort } from "./ProjectSort";
 import { updateProject, useProjects } from "./queries";
-import { filterAndSort, type ProjectSortKey } from "./sort";
+import { filterAndSort, SORT_LABEL, SORTS, type ProjectSortKey } from "./sort";
+
+const SORT_OPTIONS = SORTS.map((value) => ({ value, label: SORT_LABEL[value] }));
 
 const NewProjectLink = ({ size }: { size?: "sm" }) => (
   <BaseButton asChild size={size} iconLeft={<PlusIcon />}>
@@ -55,7 +57,7 @@ export function ProjectsPage() {
                   placeholder="Search by name or client"
                   size="sm"
                 />
-                <ProjectSort value={sort} onChange={setSort} />
+                <FilterOptions label="Sort" value={sort} options={SORT_OPTIONS} onChange={setSort} icon={<ArrowUpDownIcon />} />
                 <NewProjectLink size="sm" />
               </>
             }

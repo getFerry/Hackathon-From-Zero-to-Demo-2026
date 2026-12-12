@@ -8,7 +8,7 @@ import { projectRoutes } from "./projects";
 import { requireUser } from "./require-user";
 
 const app = new Hono();
-app.use("*", cors({ origin: WEB_URL, credentials: true, allowMethods: ["GET", "POST", "DELETE"] }));
+app.use("*", cors({ origin: WEB_URL, credentials: true, allowMethods: ["GET", "POST", "PATCH", "DELETE"] }));
 app.on(["GET", "POST"], `${AUTH_BASE_PATH}/*`, (c) => auth.handler(c.req.raw));
 
 app.route("/api/projects", projectRoutes);

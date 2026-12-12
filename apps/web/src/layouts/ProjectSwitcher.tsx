@@ -1,4 +1,4 @@
-import { CheckIcon, CircleDashedIcon, ChevronsUpDownIcon, LayoutGridIcon, PlusIcon } from "lucide-react";
+import { CheckIcon, CircleDashedIcon, ChevronsUpDownIcon, LayoutGridIcon, PlusIcon, SettingsIcon } from "lucide-react";
 import { Link, useParams } from "react-router";
 import Avatar from "@app/ui/components/avatar/Avatar";
 import {
@@ -33,6 +33,17 @@ export function ProjectSwitcher() {
         </button>
       }
     >
+      {project && (
+        <>
+          <DropdownMenuItem asChild>
+            <Link to={`/projects/${id}/settings`}>
+              <SettingsIcon className="size-[15px] text-muted" />
+              Project settings
+            </Link>
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
+        </>
+      )}
       <DropdownMenuLabel>Projects</DropdownMenuLabel>
       {projects?.map((p) => (
         <DropdownMenuItem key={p.id} asChild>
