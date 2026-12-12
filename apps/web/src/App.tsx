@@ -9,7 +9,6 @@ import { NewProjectPage } from "./projects/NewProjectPage";
 import { ProjectsPage } from "./projects/ProjectsPage";
 import { AccountSettingsPage } from "./settings/AccountSettingsPage";
 
-/** Sends visitors without a session to /login, remembering where they were going. */
 function RequireAuth({ children }: { children: React.ReactNode }) {
   const { data, isPending } = authClient.useSession();
   const { pathname, search } = useLocation();

@@ -1,6 +1,7 @@
-import { createDb, users } from "@app/db";
+import { users } from "@app/db";
 import { eq } from "drizzle-orm";
 import { createCredentialUser } from "./auth";
+import { db } from "./db";
 
 const SEED_USER = {
   email: "dev@portus.dev",
@@ -8,7 +9,9 @@ const SEED_USER = {
   password: "password123",
 };
 
-const db = createDb(process.env.DATABASE_URL!);
+// the seed user has a well-known password
+if (process.env.NODE_ENV === "production") throw new Error("Refusing to seed a production database");
+
 const [existing] = await db
   .select({ id: users.id })
   .from(users)

@@ -1,11 +1,17 @@
-import { createDb, accounts, sessions, users, verifications } from "@app/db";
+import { accounts, sessions, users, verifications } from "@app/db";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { emailOTP } from "better-auth/plugins";
+import { db } from "./db";
 
 export const AUTH_BASE_PATH = "/api/auth";
 
 export const WEB_URL = process.env.WEB_URL ?? "http://localhost:5173";
+
+// .env.example ships a placeholder secret; better-auth only rejects a missing one
+if (process.env.NODE_ENV === "production" && (process.env.BETTER_AUTH_SECRET ?? "").startsWith("change-me")) {
+  throw new Error("BETTER_AUTH_SECRET is still the placeholder from .env.example");
+}
 
 export const auth = betterAuth({
   appName: "Portus",
@@ -15,7 +21,7 @@ export const auth = betterAuth({
   basePath: AUTH_BASE_PATH,
   secret: process.env.BETTER_AUTH_SECRET,
   trustedOrigins: [WEB_URL],
-  database: drizzleAdapter(createDb(process.env.DATABASE_URL!), {
+  database: drizzleAdapter(db, {
     provider: "pg",
     schema: {
       user: users,
