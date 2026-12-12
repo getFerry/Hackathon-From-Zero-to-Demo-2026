@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "seed": "tsx --env-file=../../.env src/seed.ts",
     "dev": "tsx watch --env-file=../../.env src/index.ts",
     "typecheck": "tsc -p ."
   },
@@ -11,6 +12,7 @@
     "@app/db": "*",
     "@app/dto": "*",
     "@hono/node-server": "^1.13.0",
+    "better-auth": "^1.7.30",
     "hono": "^4.6.0"
   },
   "devDependencies": {

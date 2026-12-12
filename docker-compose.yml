@@ -12,8 +12,9 @@ services:
       interval: 5s
       retries: 10
 
+  # Community build of MinIO (the official images are no longer published).
   minio:
-    image: minio/minio
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z
     command: server /data --console-address ":9001"
     environment:
       MINIO_ROOT_USER: ${MINIO_ROOT_USER}
@@ -26,7 +27,7 @@ services:
       retries: 10
 
   create-bucket:
-    image: minio/mc
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z
     depends_on:
       minio: { condition: service_healthy }
     entrypoint: >
