@@ -3,6 +3,8 @@ import { Navigate, Outlet, Route, Routes, useLocation } from "react-router";
 import { authClient } from "./auth/auth-client";
 import { ForgotPasswordPage } from "./auth/ForgotPasswordPage";
 import { LoginPage } from "./auth/LoginPage";
+import { MatchingPage } from "./matching/MatchingPage";
+import { RunPage } from "./matching/RunPage";
 import { HomeLayout, SettingsLayout } from "./layouts/Layouts";
 import { ProjectPage } from "./projects/ProjectPage";
 import { NewProjectPage } from "./projects/NewProjectPage";
@@ -44,6 +46,8 @@ export function App() {
           <Route index element={<Navigate to="/projects" replace />} />
           <Route path="projects" element={<ProjectsPage />} />
           <Route path="projects/:id" element={<ProjectPage />} />
+          <Route path="projects/:id/matching" element={<MatchingPage />} />
+          <Route path="projects/:id/matching/:runId" element={<RunPage />} />
         </Route>
         <Route path="settings" element={<SettingsLayout />}>
           <Route index element={<Navigate to="account" replace />} />

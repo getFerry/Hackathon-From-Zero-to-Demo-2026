@@ -94,4 +94,19 @@ Bij 1, 3, 4, 8, 10 is de tekst in beide BC-artikelen identiek of bijna: de omsch
 ## 7. Gezien tijdens het werk
 
 - `apps/api/package.json` stond eerst op `drizzle-orm ^0.36.4` en later op `^0.45.2`, terwijl `apps/shared/db` op `^0.36.0` staat. Met twee kopieën geeft `tsc` 12 fouten in `src/projects.ts` en `src/seed.ts`. Dat komt niet van de matching (die bestanden zijn niet van mij); op één versie zetten lost het op.
-- Zonder Docker/Postgres kon ik de aanmeldflow niet echt doorlopen. De server start (`/health` antwoordt) en de nieuwe routes geven zonder sessie 401; de routetests draaien met een vervangende sessiecontrole.
+- De routetests draaien met een vervangende sessiecontrole. De echte aanmeldflow is later doorlopen in de browser (zie sectie 8): de routes geven zonder sessie 401 en met een sessie werkt alles.
+
+## 8. Frontend (apps/web/src/matching/)
+
+De matchingschermen uit de oude `web/` zijn overgezet naar `apps/web`, onder een project: `/projects/:id/matching` (bestanden en kolommen) en `/projects/:id/matching/:runId` (voortgang, drie bakken, review, bulk, export). De ingang is een sectie "Artikelmatching" op de projectpagina.
+
+- **Design system.** Alleen `@app/ui`-componenten en tokens (`Button`, `Card`, `Chip`, `Tabs`, `Table`, `Select`, `Alert`, `EmptyFallback`, `Spinner`, `useToast`), geen eigen kleuren. Tekstmaten volgen die van het design system zelf (`text-[13px]`, `text-[12px]`); dat zijn dezelfde arbitraire waarden die `@app/ui` gebruikt.
+- **Structuur volgens de skills.** Eén publiek component per bestand, leaf-componenten krijgen alleen props, alle API-calls en hooks staan in `queries.ts`, labels in totale `Record`-maps in `labels.ts`, afgeleide waarden in de render. Het enige effect-gebruik is data ophalen, sneltoetsen en een rij in beeld scrollen.
+- **Geen SWR.** De oude `web/` gebruikte SWR; `apps/web` heeft het niet en volgt het patroon van `projects/queries.ts`. `useQuery` in `queries.ts` ververst na een beslissing (`version`) zonder de lijst te laten knipperen, en pollt de voortgang zolang de run loopt.
+- **Taal.** De matchingschermen zijn Nederlands (skill `review-ux`, en de redenen en vetoes uit de API zijn Nederlands); de rest van de app is nu Engels.
+- **Aangepast in bestaande bestanden:** `lib/api.ts` stuurt een `FormData`-body ongewijzigd door (voor de upload), `App.tsx` heeft twee routes, `ProjectPage.tsx` heeft de sectie met de startknop.
+- **Sneltoetsen:** J/K (of pijltjes), Y bevestigen, N afwijzen, X nieuw artikel, Z ongedaan maken, 1 2 3 kandidaat.
+- **Bulkvoorbeeld.** De lijst haalt de eerste 1000 per bak op. Bij "Bestaat al" (4.664) toont de balk daarom "Bevestig minstens N artikel(en)" met een uitleg; de server bevestigt wel alles boven de drempel. Een exact aantal vraagt een extra veld in het contract (aantal boven drempel) en is niet gedaan.
+- **Runs verdwijnen bij een herstart** (zie sectie 2); de runpagina zegt dat dan in gewone taal.
+
+Gecontroleerd in de browser tegen de echte stack (Postgres, API, Vite) met de KTG-bestanden: beide uploads worden goed ingelezen (inclusief opschoonrapport), de kolommen worden herkend, de run toont voortgang en daarna precision 100%, recall 91%, 0 foute auto-koppelingen, 50% review, 9 s (gelijk aan `measure.ts`), en Y, K en Z werken. Niet in de browser geprobeerd: de bulkbevestiging zelf, de downloads, en `reparse` met een andere tekenset (beide hebben API-tests).

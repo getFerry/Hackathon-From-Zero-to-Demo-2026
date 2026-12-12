@@ -1,4 +1,4 @@
-import { ArrowLeftIcon, Trash2Icon } from "lucide-react";
+import { ArrowLeftIcon, GitCompareIcon, Trash2Icon } from "lucide-react";
 import { useState, useTransition } from "react";
 import { Link, useNavigate, useParams } from "react-router";
 import { Alert } from "@app/ui/components/alert/Alert";
@@ -60,6 +60,17 @@ export function ProjectPage() {
         <SettingsRow label="Deadline">{project.deadline ? formatDay(project.deadline) : "None"}</SettingsRow>
         <SettingsRow label="Created">{formatDate(project.createdAt)}</SettingsRow>
         <SettingsRow label="Updated">{formatDate(project.updatedAt)}</SettingsRow>
+      </SettingsSection>
+
+      <SettingsSection title="Artikelmatching">
+        <SettingsRow
+          label="Oud ERP tegen Business Central"
+          description="Upload twee artikelexports, bekijk de koppelingen en exporteer het resultaat."
+        >
+          <BaseButton asChild size="sm" iconLeft={<GitCompareIcon />}>
+            <Link to={`/projects/${project.id}/matching`}>Start matching</Link>
+          </BaseButton>
+        </SettingsRow>
       </SettingsSection>
 
       <SettingsSection title="Danger zone" tone="danger">

@@ -9,12 +9,13 @@ export class ApiError extends Error {
   }
 }
 
-/** Same-origin JSON call to the API (vite proxies /api in dev). 204 resolves to undefined. */
+/** Same-origin call to the API (vite proxies /api in dev). A FormData body is sent as is, anything else as JSON. 204 resolves to undefined. */
 export async function api<T>(path: string, init?: { method?: string; body?: unknown }): Promise<T> {
+  const form = init?.body instanceof FormData ? init.body : undefined;
   const response = await fetch(`/api${path}`, {
     method: init?.method,
-    headers: init?.body ? { "content-type": "application/json" } : undefined,
-    body: init?.body ? JSON.stringify(init.body) : undefined,
+    headers: init?.body && !form ? { "content-type": "application/json" } : undefined,
+    body: form ?? (init?.body ? JSON.stringify(init.body) : undefined),
     credentials: "include",
   });
   if (response.status === 204) return undefined as T;
