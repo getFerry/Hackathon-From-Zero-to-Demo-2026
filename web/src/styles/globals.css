@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+/* Alle kleuren staan hier, één keer. Componenten gebruiken alleen deze namen (bg-surface, text-ink-muted, ...). */
+@theme {
+  --color-surface: #ffffff;
+  --color-surface-muted: #f5f6f8;
+  --color-edge: #e3e6eb;
+  --color-edge-strong: #c6ccd6;
+  --color-ink: #161a23;
+  --color-ink-muted: #586072;
+  --color-ink-faint: #8b93a3;
+  --color-accent: #2f5bea;
+  --color-accent-soft: #e9effd;
+  --color-good: #15803d;
+  --color-good-soft: #e2f4e9;
+  --color-warn: #b45309;
+  --color-warn-soft: #fdf0d9;
+  --color-bad: #b91c1c;
+  --color-bad-soft: #fbe6e6;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-surface-muted);
+    color: var(--color-ink);
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+}
