@@ -1,0 +1,97 @@
+# Matching: notities en keuzes
+
+Matching v1 (EAN, verpakking, tekst, vetoregels; geen embeddings, geen LLM) in `apps/api/src/matching/`, in TypeScript. De Python-versie in `api/` is referentie en blijft staan.
+
+## 1. Wat er al was in apps/api (voor ik begon)
+
+| Route | Wat |
+| --- | --- |
+| `GET/POST /api/auth/*` | better-auth (e-mail + wachtwoord, OTP), sessies in Postgres |
+| `GET/POST/DELETE /api/projects`, `/api/projects/:id` | projecten, per gebruiker afgeschermd (404 voor andermans project) |
+| `GET /health` | status |
+
+Er was geen upload-, run- of matching-route en geen testframework. Het prompt noemt `packages/db`; dat staat in dit repo op `apps/shared/db` (schema: user, session, account, verification, projects, documents). Daar zit geen tabel voor uploads of runs.
+
+Toegevoegd, achter dezelfde sessiecontrole als de projecten (`src/require-user.ts`): `POST /api/upload`, `POST /api/uploads/:id/reparse`, `GET /api/uploads/:id/preview`, `POST /api/runs`, `GET /api/runs/:id`, `GET /api/runs/:id/results`, `POST /api/runs/:id/decide`, `POST /api/runs/:id/bulk`, `GET /api/runs/:id/export`, `GET /api/runs/:id/metrics`. Formaat exact zoals `docs/CONTRACT.md`; er is niets aan het contract veranderd.
+
+## 2. Keuzes
+
+- **Runs en uploads in het geheugen, niet in de database.** Het schema laat het niet toe zonder `apps/shared/db` te wijzigen (dat mocht niet), en voor de demo volstaat het. Gevolg: na een herstart van de API zijn uploads en runs weg. Beslissingen horen later in een tabel (zie Charles' beslissingen/audit uit het plan).
+- **Eigenaar per upload en run.** Net als bij projecten is andermans upload of run een 404.
+- **Foutbody is `{ message }`** (zoals `ProblemDto` en de projectroutes), niet FastAPI's `detail`. Statuscodes zijn gelijk aan Python: 400 foute `side` of geen bestand, 404 onbekend, 422 onleesbaar bestand, foute kolomkoppeling, foute `decision`, `bucket` of `kind`.
+- **Geen mock in de TS-API.** `MOCK=1` uit `.env.example` doet in `apps/api` niets; de mock leeft nog in `api/app/mock.py`.
+- **Achtergrondrun zonder worker-thread.** Node heeft één event loop; de matching geeft elke 50 artikelen de loop terug (`setImmediate`), zodat `GET /runs/:id` blijft antwoorden. De volle KTG-run (10.570 tegen 33.368) duurt ongeveer 8 seconden.
+- **Inlezen overgezet uit `ingest.py`.** Eigen delimited-parser (aanhalingstekens, regeleinden binnen een veld, oude Mac-regeleinden), geen CSV-dependency. `.xlsx` via `read-excel-file` (de enige nieuwe dependency; geen versie van iets anders veranderd). `cp850` (DOS-afdruklijsten) heeft `TextDecoder` niet; de tabel staat in `cp850.ts`.
+- **Fuzzy score = Dice op bigrammen** van het voorvoegselvormige woordenset (elk woord op 3 letters, zodat "Vlo." en "Vloerverwarming" gelijk zijn). Geen bibliotheek in het project; rapidfuzz uit de Python-versie is niet nodig.
+- **Tests met `node:test` via `tsx --test`** (`pnpm --filter @app/api test`). Ik installeerde eerst vitest, maar dat gaf pnpm een andere peer-set voor better-auth en haalde een tweede drizzle-orm binnen. Daarom weer verwijderd.
+- **Antwoordsleutel herkend op overlap.** `buildTruth` kiest de bestanden in `xref_artikelen.csv` waarvan de bronsleutels voor minstens 90% overlappen met de nummers in de upload. Zo geeft `GET /runs/:id/metrics` precision, recall en wrong_auto voor de KTG-bestanden, en voor andere uploads `null` (met `review_share`, `seconds`, `tokens: 0`).
+- **Een nummer kan bij twee artikelen horen.** ERP-BE heeft twee rijen met `ARTNR = KAL8920769` (twee verschillende artikelen). De sleutel bewaart daarom een lijst golden_ids per nummer. Zonder dat telde een juiste koppeling als fout.
+
+## 3. Hoe het werkt
+
+1. **Artikel:** EAN (`normalizeEan`, checksum), verpakking (`parsePack`), tokens (kleine letters, geen accenten, afkortingen met punt blijven herkenbaar als afkorting, eenheden en verpakkingswoorden uniform: "blikje" = "blik"), getallen met eenheid als één token, merk, variantwoorden, afgekapt ja/nee.
+2. **Afkapgrens detecteren:** hebben minstens 20 artikelen (en 2%) exact de maximale lengte, en veel meer dan lengte+1, dan is dat een afkapgrens (BE: 30 tekens, NL: 60). Artikelen op die lengte zijn "afgekapt".
+3. **Merk:** woorden die vaak (≥15) als laatste woord van een omschrijving staan, zonder variant-, verpakkings- en eenheidswoorden. Een afgekort merk ("Dur.") past soms op meer dan één merk: dan is het merk "onduidelijk".
+4. **Kandidaten:** alle exacte EAN-treffers, plus via een index op woordvoorvoegsels (en verpakking) de 40 beste, herordend op de fuzzy score. Top 5 blijft over.
+5. **Score (0 tot 1):** gewogen mix van EAN (0,5), verpakking (0,15) en tekst (0,35). Een onderdeel dat niet te bepalen is valt weg en de rest schaalt mee. Alle gewichten en drempels staan in `config.ts`.
+6. **Vetoregels** (nooit "exists", score gedeckt op 0,89): inhoud per eenheid, aantal, verpakkingstype, variantwoord (light/zero/pro/plus...), eenheid, ander merk, ander getal, een woord dat aan één kant ontbreekt of extra is (ook korte woorden: "type A" tegen "type AC").
+7. **Buckets:** `exists` bij score ≥ 0,90 zonder veto, en (EAN gelijk met tekst ≥ 0,55) of (tekst ≥ 0,93 én niet afgekapt/onduidelijk). `new` bij beste score < 0,45. Rest is `doubt`. Afgekapte of onduidelijke artikelen halen zonder gelijk EAN nooit `exists`.
+
+## 4. Metingen (apps/api, `pnpm --filter @app/api measure`)
+
+KTG: ERP-NL (10.570) als oud tegen ERP-BE (33.368) als BC. Alleen de eerste ronde in TS bestaat uit een volledige afstemming; de Python-rondes staan erbij omdat de lessen daaruit in de TS-versie zitten.
+
+| Ronde | Wat | Precision exists | Foute auto | Recall | Naar review | Bakken (exists / doubt / new) | Tijd |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Py 1 | vetoregels op een eerste versie | 0,9994 | 1 | 0,9006 | 79,6% | 1656 / 8411 / 503 | 32 s |
+| Py 2 | afkapgrens en afkortingen goed, merkenlijst zonder "plus" en "doos" | 0,9741 | 143 | 0,8786 | 37,9% | 5520 / 4011 / 1039 | 31 s |
+| Py 3 | veto voor ontbrekende of extra woorden, afgekapt oud of BC zonder EAN nooit auto | 0,9975 | 12 | 0,8896 | 47,4% | 4800 / 5005 / 765 | 56 s |
+| **TS 1** | overzetting, korte woorden streng vergelijken, onduidelijk merk, antwoordsleutel met meerdere golden_ids | **1,0000** | **0** | **0,9067** | **49,8%** | **4664 / 5267 / 639** | **8 s** |
+| TS 2 (teruggedraaid) | afwijkend maar geldig EAN telt zwakker (0,4 in plaats van 0) | 1,0000 | 0 | 0,9089 | 55,9% | 4664 / 5903 / 3 | 8 s |
+
+TS 2 geeft +0,2 punt recall maar leegt de bak "new" (3 van 3.296 echt nieuwe artikelen blijven over). Dat is de verkeerde ruil, dus teruggedraaid. De stopvoorwaarde (0 foute auto-koppelingen, precision > 99%) was na TS 1 gehaald; er is dus geen verdere ronde gedaan.
+
+Valstrikken: `valstrikken_dedup.csv` bevat alleen klanten en leveranciers (`C…`/`V…`-id's), geen enkele artikelrij. Daarom meet `measure.ts` twee artikelvalstrikken uit de antwoordsleutel zelf:
+
+- 29 oude artikelen waarvan het EAN in BC voorkomt bij een ander artikel (zelfde EAN, andere golden_id): 0 in `exists`.
+- 3.296 oude artikelen zonder enige juiste tegenhanger in BC: 0 in `exists`.
+
+De Python-cijfers van ronde 3 (12 fout) tellen nog het duplicaat-ARTNR mee als fout; vergelijk de rondes dus niet een-op-een.
+
+## 5. Waar zitten de gemiste paren (recall 90,7%, ongeveer 680 van 7.363)
+
+Gegroepeerd op de toestand van het EAN aan beide kanten (volledige lijst en 10 voorbeelden per groep in `apps/api/scripts/last_metrics.json`):
+
+| Aantal | Groep | Wat er aan de hand is |
+| --- | --- | --- |
+| 236 | geen EAN aan beide kanten, `doubt` | zusterartikelen met dezelfde zichtbare tekst; het verschil zit in de afgekapte staart (aantal, merk, uitvoering) |
+| 114 | EAN geldig aan beide kanten maar verschillend, `new` | juiste tegenhanger heeft een ander EAN; score blijft onder 0,45 |
+| 87 + 69 + 38 + 31 | één EAN onleesbaar (wetenschappelijk of ongeldig), `doubt` | alleen tekst; afgekapt dus nooit automatisch |
+| 67 | beide EAN's geldig, `doubt` | verschillend EAN of zuster met dezelfde tekst bovenaan |
+
+Voorbeelden uit de grootste groep (oud, juiste BC, wat bovenaan kwam):
+
+1. `10308 Buisklem met rubber Ø15mm M8/10 doos 100 Plus Plasttherm` | juist `000958 BUI. MET RUB. Ø15MM M8/10 DOOS` | top `000952 Bui. met rub. Ø15mm M8/10 doos`
+2. `10811 Metaalboor HSS Ø6mm HSS-Co set 10 Compact Ohmfix` | juist `002499 Met. HSS Ø6mm HSS. set 10 Com.` | top `000275 MET. HSS Ø6MM HSS. SET 10 COM.`
+3. `11284 Montagerail zonnepanelen lengte 4,2m RVS versterkt Basic Opt` | juist `004080 MON. ZON. LEN. 4,2M RVS VER. B` | top `003252 Mon. zon. len. 4,2m RVS ver. B`
+4. `11287 Nylon plug Ø10mm zonder kraag doos 250 Plus Opticore` | juist `004084 NYL. PLUG Ø10MM ZON. KRA. DOOS` | top `000887 Nyl. plug Ø10mm zon. kra. doos`
+5. `11402 LED-paneel 30x120cm 24W 3000K opbouw Eco Calcore` | juist `004457 LED. 30X120CM 24W 3000K OPB. E` | top `005559 LED. 30X120CM 24W 3000K OPB. P`
+6. `11416 Dompelpomp vuil water 900W zonder vlotter 230V Compact Lumfi` | juist `004497 DOM. VUIL WAT. 900W ZON. VLO.` | top `001056 DOM. VUIL WAT. 900W VRI. 230V`
+7. `11417 Dompelpomp vuil water 900W zonder vlotter 230V Compact Lumfi` | juist `004497 DOM. VUIL WAT. 900W ZON. VLO.` | top `001056 DOM. VUIL WAT. 900W VRI. 230V`
+8. `11977 Gascondensatieketel 24kW combi + boiler 100L ERP A+ Kalmax` | juist `006204 GAS. 24KW COM. + BOI. 100L ERP` | top `000253 GAS. 24KW COM. + BOI. 100L ERP`
+9. `12097 Indirecte boiler 500L liggend emaille Premium Rainwat` | juist `006614 IND. BOI. 500L LIG. EMA. PRE.` | top `007010 Ind. boi. 500L lig. ema. Rai.`
+10. `12132 Montagerail zonnepanelen lengte 2,1m RVS standaard Plus Sola` | juist `006730 MON. ZON. LEN. 2,1M RVS STA. P` | top `002527 Mon. zon. len. 2,1m RVS sta. P`
+
+Bij 1, 3, 4, 8, 10 is de tekst in beide BC-artikelen identiek of bijna: de omschrijving bevat het verschil niet meer. Dat lost een embedding op diezelfde tekst ook niet op.
+
+## 6. Volgende stappen
+
+1. **Leveranciersartikelnummer als tweede harde sleutel (eerst, groter dan embeddings).** NL heeft "Artikelcode leverancier" en BE heeft `LEVARTNR`. Gecontroleerd op de KTG-set: op 7.263 van de 7.363 echte paren (98,6%) is dat nummer gelijk, en als het oude nummer in BC voorkomt (7.265 artikelen) hoort het in 7.263 gevallen bij een juiste tegenhanger. Dat is bijna het hele probleem van sectie 5. Het vraagt een extra standaardveld in de kolomkoppeling (bijvoorbeeld `vendor_article`, naast `vendor`) en een regel in `docs/CONTRACT.md`; dat heb ik niet zelf gewijzigd. Dezelfde regel als EAN: gelijk telt als bewijs, een afwijkend nummer niet als tegenbewijs.
+2. **Gewicht en prijs als extra bewijs** voor zusterartikelen met dezelfde tekst (`weight` staat al in het contract; NL is in gram, BE in kg).
+3. **Embeddings** alleen op de top-5 per oud artikel, op merk + schoongemaakte omschrijving + attributen, om de volgorde bij `doubt` te verbeteren en de `new`/`doubt`-grens (de 114 met een afwijkend EAN) te verscherpen. De vetoregels blijven beslissen; de embeddingscore komt als vierde onderdeel in `WEIGHTS`. Voor de EAN-loze, afgekapte artikelen is de omschrijving alleen onvoldoende, dus eerst stap 1 en 2.
+4. **Beslissingen in de database** zodra Charles' schema een tabel voor runs en beslissingen heeft; `Run` in `run.ts` heeft er al een duidelijke grens voor.
+
+## 7. Gezien tijdens het werk
+
+- `apps/api/package.json` stond eerst op `drizzle-orm ^0.36.4` en later op `^0.45.2`, terwijl `apps/shared/db` op `^0.36.0` staat. Met twee kopieën geeft `tsc` 12 fouten in `src/projects.ts` en `src/seed.ts`. Dat komt niet van de matching (die bestanden zijn niet van mij); op één versie zetten lost het op.
+- Zonder Docker/Postgres kon ik de aanmeldflow niet echt doorlopen. De server start (`/health` antwoordt) en de nieuwe routes geven zonder sessie 401; de routetests draaien met een vervangende sessiecontrole.

@@ -1,0 +1,113 @@
+// A run: the items of a matching plus the decisions of the user. Runs live in memory: the database schema
+// (packages/db) has no tables for them yet, so a run is gone when the server restarts.
+
+import { buildArticles, type Article, type ColumnMap } from "./article";
+import { matchArticles } from "./engine";
+import type { Table } from "./ingest";
+import { computeMetrics } from "./metrics";
+import { buildTruth, type Truth } from "./truth";
+import type { Bucket, DecisionKind, Item, Metrics } from "./types";
+
+export const DECISIONS = ["confirm", "reject", "new", "undo"] as const;
+export type DecisionInput = (typeof DECISIONS)[number];
+
+type Decision = { decision: DecisionKind; bc_no: string | null };
+export type RunStatus = "running" | "done" | "failed";
+
+const csvCell = (value: string) => (/[;"\r\n]/.test(value) ? `"${value.replaceAll('"', '""')}"` : value);
+const csv = (rows: string[][]) => rows.map((r) => r.map(csvCell).join(";")).join("\r\n") + "\r\n";
+
+export class Run {
+  status: RunStatus = "running";
+  progress = 0;
+  error: string | null = null;
+  seconds = 0;
+  items: Item[] = [];
+  truth: Truth | null = null;
+  private readonly decisions = new Map<string, Decision>();
+
+  constructor(
+    readonly ownerId: string,
+    private readonly old: Article[],
+    private readonly bc: Article[],
+  ) {}
+
+  /** Builds the articles (a bad column map throws right away) and starts matching in the background. */
+  static start(ownerId: string, old: Table, bc: Table, columnMap: { old?: ColumnMap; bc?: ColumnMap }): Run {
+    const run = new Run(ownerId, buildArticles(old, columnMap.old ?? {}), buildArticles(bc, columnMap.bc ?? {}));
+    void run.work();
+    return run;
+  }
+
+  private async work(): Promise<void> {
+    const start = performance.now();
+    try {
+      const items = await matchArticles(this.old, this.bc, (fraction) => (this.progress = Math.min(fraction, 0.99)));
+      this.truth = buildTruth(this.old.map((a) => a.number), this.bc.map((a) => a.number));
+      this.seconds = (performance.now() - start) / 1000;
+      this.items = items;
+      [this.progress, this.status] = [1, "done"];
+    } catch (error) {
+      // Keep the error, or the status stays "running" forever.
+      [this.error, this.status] = [error instanceof Error ? error.message : String(error), "failed"];
+    }
+  }
+
+  view(bucket?: Bucket): Item[] {
+    return this.items
+      .filter((item) => !bucket || item.bucket === bucket)
+      .map((item) => {
+        const d = this.decisions.get(item.old_key);
+        return { ...item, decision: d?.decision ?? null, decision_bc_no: d?.bc_no ?? null };
+      });
+  }
+
+  counts(): Record<Bucket, number> {
+    const counts = { exists: 0, doubt: 0, new: 0 };
+    for (const item of this.items) counts[item.bucket]++;
+    return counts;
+  }
+
+  decide(oldKey: string, decision: DecisionInput, bcNo?: string | null): boolean {
+    const item = this.items.find((i) => i.old_key === oldKey);
+    if (!item) return false;
+    if (decision === "undo") this.decisions.delete(oldKey);
+    else this.decisions.set(oldKey, { decision, bc_no: bcNo ?? (decision === "confirm" ? (item.candidates[0]?.bc_no ?? null) : null) });
+    return true;
+  }
+
+  bulkConfirm(bucket: Bucket, minScore: number): number {
+    let affected = 0;
+    for (const item of this.items) {
+      if (item.bucket === bucket && item.score >= minScore && item.candidates.length && !this.decisions.has(item.old_key)) {
+        this.decisions.set(item.old_key, { decision: "confirm", bc_no: item.candidates[0].bc_no });
+        affected++;
+      }
+    }
+    return affected;
+  }
+
+  export(kind: "crosswalk" | "new_items"): string {
+    if (kind === "crosswalk") {
+      const rows = [["oud_nummer", "bc_nummer", "score"]];
+      for (const item of this.items) {
+        const d = this.decisions.get(item.old_key);
+        if (d?.decision !== "confirm") continue;
+        const chosen = item.candidates.find((c) => c.bc_no === d.bc_no);
+        rows.push([item.old_key, d.bc_no ?? "", chosen ? String(chosen.score) : ""]);
+      }
+      return csv(rows);
+    }
+    const rows = [["oud_nummer", "omschrijving", "ean", "eenheid"]];
+    for (const item of this.items) {
+      const d = this.decisions.get(item.old_key);
+      const isNew = d ? d.decision === "reject" || d.decision === "new" : item.bucket === "new";
+      if (isNew) rows.push([item.old.number, item.old.description, item.old.ean ?? "", item.old.unit ?? ""]);
+    }
+    return csv(rows);
+  }
+
+  metrics(): Metrics {
+    return computeMetrics(this.items, this.truth, this.seconds);
+  }
+}

@@ -1,0 +1,202 @@
+{
+  "precision": 1,
+  "recall": 0.9067,
+  "wrong_auto": 0,
+  "review_share": 0.4983,
+  "seconds": 7.9,
+  "tokens": 0,
+  "old_articles": 10570,
+  "bc_articles": 33368,
+  "counts": {
+    "exists": 4664,
+    "doubt": 5267,
+    "new": 639
+  },
+  "traps": {
+    "valstrikken_dedup_article_rows": 0,
+    "ean_collision_items": 29,
+    "ean_collision_in_exists": 0,
+    "unpaired_items": 3296,
+    "unpaired_in_exists": 0
+  },
+  "misses": {
+    "groepen": {
+      "oud EAN leeg, BC EAN leeg, bak doubt": 236,
+      "oud EAN ok, BC EAN ok, bak new": 114,
+      "oud EAN wetenschappelijk, BC EAN ok, bak doubt": 87,
+      "oud EAN ongeldig, BC EAN ok, bak doubt": 69,
+      "oud EAN ok, BC EAN ok, bak doubt": 67,
+      "oud EAN ok, BC EAN wetenschappelijk, bak doubt": 38,
+      "oud EAN ok, BC EAN ongeldig, bak doubt": 31,
+      "oud EAN ok, BC EAN leeg, bak doubt": 8,
+      "oud EAN leeg, BC EAN ok, bak doubt": 7,
+      "oud EAN wetenschappelijk, BC EAN wetenschappelijk, bak doubt": 5,
+      "oud EAN ongeldig, BC EAN ongeldig, bak doubt": 4,
+      "oud EAN ok, BC EAN ongeldig, bak new": 4,
+      "oud EAN ok, BC EAN wetenschappelijk, bak new": 3,
+      "oud EAN leeg, BC EAN leeg, bak new": 2,
+      "oud EAN wetenschappelijk, BC EAN ongeldig, bak doubt": 2,
+      "oud EAN ongeldig, BC EAN wetenschappelijk, bak doubt": 1,
+      "oud EAN leeg, BC EAN wetenschappelijk, bak doubt": 1
+    },
+    "voorbeelden": {
+      "oud EAN leeg, BC EAN leeg, bak doubt": [
+        {
+          "oud": "10308 Buisklem met rubber Ø15mm M8/10 doos 100 Plus Plasttherm",
+          "bc_juist": "000958 BUI. MET RUB. Ø15MM M8/10 DOOS",
+          "bc_top": "000952 Bui. met rub. Ø15mm M8/10 doos"
+        },
+        {
+          "oud": "10811 Metaalboor HSS Ø6mm HSS-Co set 10 Compact Ohmfix",
+          "bc_juist": "002499 Met. HSS Ø6mm HSS. set 10 Com.",
+          "bc_top": "000275 MET. HSS Ø6MM HSS. SET 10 COM."
+        },
+        {
+          "oud": "11284 Montagerail zonnepanelen lengte 4,2m RVS versterkt Basic Opt",
+          "bc_juist": "004080 MON. ZON. LEN. 4,2M RVS VER. B",
+          "bc_top": "003252 Mon. zon. len. 4,2m RVS ver. B"
+        },
+        {
+          "oud": "11287 Nylon plug Ø10mm zonder kraag doos 250 Plus Opticore",
+          "bc_juist": "004084 NYL. PLUG Ø10MM ZON. KRA. DOOS",
+          "bc_top": "000887 Nyl. plug Ø10mm zon. kra. doos"
+        },
+        {
+          "oud": "11402 LED-paneel 30x120cm 24W 3000K opbouw Eco Calcore",
+          "bc_juist": "004457 LED. 30X120CM 24W 3000K OPB. E",
+          "bc_top": "005559 LED. 30X120CM 24W 3000K OPB. P"
+        },
+        {
+          "oud": "11416 Dompelpomp vuil water 900W zonder vlotter 230V Compact Lumfi",
+          "bc_juist": "004497 DOM. VUIL WAT. 900W ZON. VLO.",
+          "bc_top": "001056 DOM. VUIL WAT. 900W VRI. 230V"
+        },
+        {
+          "oud": "11417 Dompelpomp vuil water 900W zonder vlotter 230V Compact Lumfi",
+          "bc_juist": "004497 DOM. VUIL WAT. 900W ZON. VLO.",
+          "bc_top": "001056 DOM. VUIL WAT. 900W VRI. 230V"
+        },
+        {
+          "oud": "11977 Gascondensatieketel 24kW combi + boiler 100L ERP A+ Kalmax",
+          "bc_juist": "006204 GAS. 24KW COM. + BOI. 100L ERP",
+          "bc_top": "000253 GAS. 24KW COM. + BOI. 100L ERP"
+        },
+        {
+          "oud": "12097 Indirecte boiler 500L liggend emaille Premium Rainwat",
+          "bc_juist": "006614 IND. BOI. 500L LIG. EMA. PRE.",
+          "bc_top": "007010 Ind. boi. 500L lig. ema. Rai."
+        },
+        {
+          "oud": "12132 Montagerail zonnepanelen lengte 2,1m RVS standaard Plus Sola",
+          "bc_juist": "006730 MON. ZON. LEN. 2,1M RVS STA. P",
+          "bc_top": "002527 Mon. zon. len. 2,1m RVS sta. P"
+        }
+      ],
+      "oud EAN ok, BC EAN ok, bak new": [
+        {
+          "oud": "10719 Differentieelschakelaar 2P 63A 30mA type B Compact Brilline",
+          "bc_juist": "002195 DIF. 2P 63A 30MA TYPE B COM. B",
+          "bc_top": null
+        },
+        {
+          "oud": "10949 Differentieelschakelaar 4P 25A 300mA type AC Eco Plastwat",
+          "bc_juist": "002935 DIF. 4P 25A 300MA TYPE AC ECO",
+          "bc_top": null
+        },
+        {
+          "oud": "11215 Kogelkraan 3/4\" FF PN16 hendel Premium Duramat",
+          "bc_juist": "003853 KOG. 3/4\" FF PN16 HEN. PRE. DU",
+          "bc_top": null
+        },
+        {
+          "oud": "11538 Metaalboor HSS Ø10mm HSS set 5 Plus Fluxlux",
+          "bc_juist": "004867 Met. HSS Ø10mm HSS set 5 Plus",
+          "bc_top": null
+        },
+        {
+          "oud": "12307 Warmtepomp lucht/water 6kW split 1-fase Eco Helfix",
+          "bc_juist": "007320 WAR. LUC. 6KW SPL. 1-FASE ECO",
+          "bc_top": null
+        },
+        {
+          "oud": "12346 Zonne-omvormer 6kW 3-fase met batterijpoort Basic Solair",
+          "bc_juist": "007472 ZON. 6KW 3-FASE MET BAT. BAS.",
+          "bc_top": null
+        },
+        {
+          "oud": "13389 Mengkraan opbouw zwart mat laag Eco Lumfix",
+          "bc_juist": "010720 Men. opb. zwa. mat laag Eco Lu",
+          "bc_top": null
+        },
+        {
+          "oud": "14020 PEX-AL-PEX meerlagenbuis Ø40mm rol 100m blauw Premium Lumfix",
+          "bc_juist": "012683 PEX. MEE. Ø40MM ROL 100M BLA.",
+          "bc_top": null
+        },
+        {
+          "oud": "14112 Kamerthermostaat wifi zwart OpenTherm Kalmax",
+          "bc_juist": "013048 Kam. wifi zwa. Ope. Kal.",
+          "bc_top": null
+        },
+        {
+          "oud": "14421 Radiatorkraan eclips 1/2\" inox Compact Aquadyn",
+          "bc_juist": "014075 RAD. ECL. 1/2\" INOX COM. AQU.",
+          "bc_top": null
+        }
+      ],
+      "oud EAN wetenschappelijk, BC EAN ok, bak doubt": [
+        {
+          "oud": "10038 Airco split unit binnenunit 5kW vloer zonder wifi Eco Fluxth",
+          "bc_juist": "000145 AIR. SPL. UNIT BIN. 5KW VLO. Z",
+          "bc_top": "000043 AIR. SPL. UNIT BIN. 5KW VLO. Z"
+        },
+        {
+          "oud": "10789 Koperen buis Ø15mm 0,7mm rol 25m Ohmmat",
+          "bc_juist": "002424 KOP. BUIS Ø15MM 0,7MM ROL 25M",
+          "bc_top": "001554 KOP. BUIS Ø15MM 0,7MM ROL 25M"
+        },
+        {
+          "oud": "11522 Knelkoppeling recht Ø35mm vernikkeld 5/4\" Basic Brildyn",
+          "bc_juist": "004830 KNE. REC. Ø35MM VER. 5/4\" BAS.",
+          "bc_top": "002924 KNE. REC. Ø35MM VER. 5/4\" BAS."
+        },
+        {
+          "oud": "11830 Zonne-omvormer 6kW 1-fase met batterijpoort Premium Zephmat",
+          "bc_juist": "005747 Zon. 6kW 1-fase met bat. Pre.",
+          "bc_top": "003007 ZON. 6KW 1-FASE MET BAT. PRE."
+        },
+        {
+          "oud": "13400 Zonnepaneel monokristallijn 425Wp glas-glas 108 cellen Plus",
+          "bc_juist": "010751 ZON. MON. 425WP GLA. 108 CEL.",
+          "bc_top": "000982 Zon. mon. 425Wp gla. 108 cel."
+        },
+        {
+          "oud": "13863 VOB-kabel 5G6mm² grijs rol 50m Classic Brontherm",
+          "bc_juist": "012201 VOB. 5G6MM² GRI. ROL 50M CLA.",
+          "bc_top": "12025522 VOB. 5G6MM² GRI. ROL 50M BRO."
+        },
+        {
+          "oud": "15025 Montagerail zonnepanelen lengte 2,1m aluminium standaard Vit",
+          "bc_juist": "13016065 Mon. zon. len. 2,1m alu. sta.",
+          "bc_top": "000447 MON. ZON. LEN. 2,1M ALU. STA."
+        },
+        {
+          "oud": "15112 Metaalboor HSS Ø4mm HSS-TiN per stuk Plus Stronova",
+          "bc_juist": "13916360 MET. HSS Ø4MM HSS. PER STUK PL",
+          "bc_top": "13923246 MET. HSS Ø4MM HSS PER STUK PLU"
+        },
+        {
+          "oud": "15680 DIFFERENTIEELSCHAKELAAR 2P 40A 300MA TYPE AC COMPACT PLASTWA",
+          "bc_juist": "12518125 Dif. 2P 40A 300mA type AC Com.",
+          "bc_top": "014432 DIF. 2P 40A 300MA TYPE AC PLA."
+        },
+        {
+          "oud": "16276 Gascondensatieketel 28kW combi + boiler 100L ERP A+ Pro Helf",
+          "bc_juist": "11420137 GAS. 28KW COM. + BOI. 100L ERP",
+          "bc_top": "001707 GAS. 28KW COM. + BOI. 100L ERP"
+        }
+      ]
+    }
+  },
+  "wrong_auto_examples": []
+}
