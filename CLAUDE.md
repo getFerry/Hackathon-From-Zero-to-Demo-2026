@@ -18,3 +18,8 @@ Het volledige plan staat in `docs/PLAN.md`. Lees dat eerst.
 - `review-ux`: het reviewscherm en de bulkacties
 - `meting`: precision, recall en kostenvergelijking
 - `clean-code`, `grilling`, `react-best-practices`, `tailwind-best-practices`: algemene werkafspraken, overgenomen uit Ferry
+
+## Frontend (`web/`)
+Gebouwd volgens de skills: kleuren alleen als tokens in `src/styles/globals.css` (`@theme`), geen arbitraire waarden; één publiek component per bestand; leaf-componenten krijgen alleen props; alle API-calls en SWR-hooks staan in `src/model.ts`; labels in totale `Record`-maps in `src/labels.ts`; afgeleide state in de render, geen effect.
+
+Schermen: bestanden uploaden (`pages/UploadPage`), kolommen koppelen (`MappingPage`), resultaten met review (`ResultsPage`). Sneltoetsen: J/K, Y, N, X, Z en 1 2 3.
