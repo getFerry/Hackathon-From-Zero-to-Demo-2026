@@ -37,9 +37,14 @@ export const TableHead: React.FC<{ children: ReactNode; align?: Align }> = ({ ch
   </span>
 );
 
-export const TableRow: React.FC<{ children: ReactNode; className?: string }> = ({ children, className }) => (
+export const TableRow: React.FC<{ children: ReactNode; className?: string; onClick?: () => void }> = ({
+  children,
+  className,
+  onClick,
+}) => (
   <div
     role="row"
+    onClick={onClick}
     className={classNames(
       "grid grid-cols-(--table-columns) gap-3 border-t border-line-soft px-3 py-2 first:border-t-0 hover:bg-backdrop [contain-intrinsic-size:auto_36px] [content-visibility:auto]",
       className,

@@ -37,7 +37,8 @@ export function ProjectSidebar() {
               href={`${base}/${path}`}
               label={label}
               icon={icon}
-              current={pathname === `${base}/${path}`}
+              // The matching screens are the review: they have no entry of their own.
+              current={pathname === `${base}/${path}` || (path === "review" && pathname.startsWith(`${base}/matching`))}
             />
           ))}
         </NavSection>

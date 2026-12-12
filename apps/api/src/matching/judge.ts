@@ -2,7 +2,8 @@
 
 import type { Item, JudgeAdvice, JudgeRecommendation } from "./types";
 
-const BATCH_SIZE = 25;
+const BATCH_SIZE = 10;
+const ATTEMPTS = 2;
 const RECOMMENDATIONS = new Set<JudgeRecommendation>(["match", "geen_match", "twijfel"]);
 
 type AdviceRow = { ref: number; recommendation: JudgeRecommendation; bc_no: string | null; explanation: string };
@@ -24,12 +25,12 @@ async function requestAdvice(items: Item[], offset: number): Promise<AdviceRow[]
     body: JSON.stringify({
       model: process.env.DEEPSEEK_MODEL || "deepseek-flash",
       temperature: 0,
-      max_tokens: 3000,
+      max_tokens: 4000,
       response_format: { type: "json_object" },
       messages: [
         {
           role: "system",
-          content: "Vergelijk ERP-artikelen. Je bent alleen adviseur: regels en een mens beslissen. Een kandidaat met een veto mag nooit recommendation=match krijgen. Antwoord uitsluitend als JSON-object met advice:[{ref:number,recommendation:'match'|'geen_match'|'twijfel',bc_no:string|null,explanation:string}].",
+          content: "Vergelijk ERP-artikelen. Je bent alleen adviseur: regels en een mens beslissen. Een kandidaat met een veto mag nooit recommendation=match krijgen. Antwoord uitsluitend als JSON-object met advice:[{ref:number,recommendation:'match'|'geen_match'|'twijfel',bc_no:string|null,explanation:string}]. Houd explanation onder 20 woorden en gebruik daarin geen dubbele aanhalingstekens of regeleinden.",
         },
         {
           role: "user",
@@ -53,6 +54,17 @@ async function requestAdvice(items: Item[], offset: number): Promise<AdviceRow[]
   return parseAdvice(content);
 }
 
+// The model occasionally returns malformed JSON.
+async function requestAdviceWithRetry(items: Item[], offset: number): Promise<AdviceRow[]> {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      return await requestAdvice(items, offset);
+    } catch (error) {
+      if (attempt >= ATTEMPTS) throw error;
+    }
+  }
+}
+
 /**
  * Attach optional advice to uncertain items. It does not update buckets, scores, or decisions.
  * A failing batch does not stop the others; the failures are reported once at the end, so the caller
@@ -68,7 +80,7 @@ export async function addDeepSeekAdvice(items: Item[]): Promise<void> {
     const batch = uncertain.slice(offset, offset + BATCH_SIZE);
     let advice: AdviceRow[];
     try {
-      advice = await requestAdvice(batch, offset);
+      advice = await requestAdviceWithRetry(batch, offset);
     } catch (error) {
       failedBatches++;
       firstError ??= error;

@@ -167,10 +167,21 @@ describe("runs", () => {
     const first = async () =>
       ((await (await call(`/runs/${run}/results?bucket=doubt`)).json()) as Record<string, any>).items[0];
 
+    const bucketOf = async (bucket: string) =>
+      ((await (await call(`/runs/${run}/results?bucket=${bucket}`)).json()) as Record<string, any>).items as Record<string, any>[];
+    const counts = async () => ((await (await call(`/runs/${run}`)).json()) as Record<string, any>).counts;
+
+    // A confirmed item moves to "exists", a new one to "new"; undo puts it back.
     assert.deepEqual(await (await decide({ old_key: "P0132", decision: "confirm" })).json(), { ok: true });
-    assert.equal((await first()).decision, "confirm");
-    assert.equal((await first()).decision_bc_no, (await first()).candidates[0].bc_no);
+    assert.deepEqual(await counts(), { exists: 2, doubt: 0, new: 1 });
+    const moved = (await bucketOf("exists")).find((i) => i.old_key === "P0132");
+    assert.equal(moved?.decision, "confirm");
+    assert.equal(moved?.decision_bc_no, moved?.candidates[0].bc_no);
+    await decide({ old_key: "P0132", decision: "new" });
+    assert.deepEqual(await counts(), { exists: 1, doubt: 0, new: 2 });
+    assert.equal((await bucketOf("new")).find((i) => i.old_key === "P0132")?.decision, "new");
     await decide({ old_key: "P0132", decision: "undo" });
+    assert.deepEqual(await counts(), { exists: 1, doubt: 1, new: 1 });
     assert.equal((await first()).decision, null);
 
     const bulk = (await (await call(`/runs/${run}/bulk`, { method: "POST", json: { bucket: "exists", min_score: 0.95 } })).json()) as { affected: number };

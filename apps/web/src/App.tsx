@@ -49,14 +49,14 @@ export function App() {
         <Route element={<HomeLayout />}>
           <Route index element={<Navigate to="/projects" replace />} />
           <Route path="projects" element={<ProjectsPage />} />
-          <Route path="projects/:id/matching" element={<MatchingPage />} />
-          <Route path="projects/:id/matching/:runId" element={<RunPage />} />
         </Route>
         <Route path="projects/:id" element={<ProjectLayout />}>
           <Route index element={<Navigate to="sources" replace />} />
           <Route path="settings" element={<ProjectSettingsPage />} />
           <Route path="sources" element={<SourcesPage />} />
           <Route path="mapping" element={<MappingPage />} />
+          <Route path="matching" element={<MatchingPage />} />
+          <Route path="matching/:runId" element={<RunPage />} />
           <Route path="review" element={<WorkflowStepPage title="Review" />} />
           <Route path="export" element={<WorkflowStepPage title="Export" />} />
         </Route>

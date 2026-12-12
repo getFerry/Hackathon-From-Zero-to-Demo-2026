@@ -1,5 +1,4 @@
 // Labels and look-ups of the matching screens: total Record maps, so a new enum value cannot be forgotten.
-import type { ChipTone } from "@app/ui/components/chip/Chip";
 import type { Bucket, Decision, Field } from "./queries";
 
 export const FIELDS: readonly Field[] = ["number", "description", "ean", "unit", "weight", "category", "vendor", "vendor_article", "price", "price_unit"];
@@ -33,18 +32,34 @@ export const FIELD_REQUIRED: Record<Field, boolean> = {
 
 export const BUCKET_LABELS: Record<Bucket, string> = { exists: "Bestaat al", doubt: "Twijfel", new: "Nieuw" };
 export const BUCKET_BAR: Record<Bucket, string> = { exists: "bg-success", doubt: "bg-warn", new: "bg-faint" };
+export const BUCKET_HINT: Record<Bucket, string> = {
+  exists: "match is zeker",
+  doubt: "kijk even na",
+  new: "staan nog niet in Business Central",
+};
 export const BUCKET_EMPTY: Record<Bucket, string> = {
   exists: "Geen artikelen gevonden die al in Business Central staan.",
   doubt: "Niets om na te kijken. Alles is zeker of nieuw.",
   new: "Geen nieuwe artikelen: alles heeft een kandidaat.",
 };
 
+/** The order of the buttons on a row. */
+export const DECISIONS: readonly Decision[] = ["reject", "confirm", "new"];
 export const DECISION_LABELS: Record<Decision, string> = {
-  confirm: "Bevestigd",
-  reject: "Afgewezen",
+  confirm: "Juiste match",
+  reject: "Foute match",
   new: "Nieuw artikel",
 };
-export const DECISION_TONE: Record<Decision, ChipTone> = { confirm: "success", reject: "danger", new: "accent" };
+export const DECISION_BUTTON_IDLE: Record<Decision, string> = {
+  reject: "text-danger hover:bg-danger-soft",
+  confirm: "text-success hover:bg-success-soft",
+  new: "text-accent-ink hover:bg-accent-soft",
+};
+export const DECISION_BUTTON_ACTIVE: Record<Decision, string> = {
+  reject: "border-danger-line bg-danger-soft text-danger",
+  confirm: "border-success-line bg-success-soft text-success",
+  new: "border-accent-line bg-accent-soft text-accent-ink",
+};
 
 export type Step = "upload" | "mapping" | "results";
 export const STEPS: readonly Step[] = ["upload", "mapping", "results"];

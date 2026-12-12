@@ -100,10 +100,19 @@ describe("addDeepSeekAdvice", () => {
   });
 
   it("keeps the advice of the batches that worked and reports the failed one", async () => {
-    mockApi((call) => (call === 1 ? new Response("overloaded", { status: 503 }) : reply([{ ref: 25, recommendation: "geen_match", bc_no: null, explanation: "ander artikel" }])));
-    const items = Array.from({ length: 26 }, (_, i) => item(`P${i}`, "doubt")); // batch size is 25: two requests
+    mockApi((call) => (call <= 2 ? new Response("overloaded", { status: 503 }) : reply([{ ref: 10, recommendation: "geen_match", bc_no: null, explanation: "ander artikel" }])));
+    const items = Array.from({ length: 11 }, (_, i) => item(`P${i}`, "doubt")); // batch size is 10: two batches, the first retried once
     await assert.rejects(addDeepSeekAdvice(items), /1 van 2 adviesbatches mislukt: DeepSeek API gaf HTTP 503/);
     assert.equal(items[0].judge_advice, undefined);
-    assert.equal(items[25].judge_advice?.recommendation, "geen_match");
+    assert.equal(items[10].judge_advice?.recommendation, "geen_match");
+  });
+
+  it("retries a batch once when the model returns malformed JSON", async () => {
+    const broken = Response.json({ choices: [{ message: { content: '{"advice":[{"ref":0,"explanation":"te "kort""}]}' } }] });
+    mockApi((call) => (call === 1 ? broken : reply([{ ref: 0, recommendation: "match", bc_no: "A1", explanation: "gelijk" }])));
+    const items = [item("P1", "doubt")];
+    await addDeepSeekAdvice(items);
+    assert.equal(requests.length, 2);
+    assert.equal(items[0].judge_advice?.recommendation, "match");
   });
 });

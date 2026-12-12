@@ -74,9 +74,15 @@ export class Run {
     }
   }
 
+  /** The bucket an item is shown in: a confirmed item joins "exists", a new one joins "new"; a rejection stays put. */
+  private shownBucket(item: Item): Bucket {
+    const decision = this.decisions.get(item.old_key)?.decision;
+    return decision === "confirm" ? "exists" : decision === "new" ? "new" : item.bucket;
+  }
+
   view(bucket?: Bucket): Item[] {
     return this.items
-      .filter((item) => !bucket || item.bucket === bucket)
+      .filter((item) => !bucket || this.shownBucket(item) === bucket)
       .map((item) => {
         const d = this.decisions.get(item.old_key);
         return { ...item, decision: d?.decision ?? null, decision_bc_no: d?.bc_no ?? null };
@@ -85,7 +91,7 @@ export class Run {
 
   counts(): Record<Bucket, number> {
     const counts = { exists: 0, doubt: 0, new: 0 };
-    for (const item of this.items) counts[item.bucket]++;
+    for (const item of this.items) counts[this.shownBucket(item)]++;
     return counts;
   }
 
