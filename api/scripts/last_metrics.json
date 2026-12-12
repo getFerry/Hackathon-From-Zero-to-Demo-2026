@@ -1,0 +1,263 @@
+{
+  "precision": 0.9975,
+  "recall": 0.8896,
+  "wrong_auto": 12,
+  "review_share": 0.4735,
+  "seconds": 56.5,
+  "tokens": 0,
+  "old_articles": 10570,
+  "bc_articles": 33368,
+  "counts": {
+    "doubt": 5005,
+    "exists": 4800,
+    "new": 765
+  },
+  "traps": {
+    "valstrikken_dedup_article_rows": 0,
+    "ean_collision_items": 30,
+    "ean_collision_in_exists": 1,
+    "unpaired_items": 3297,
+    "unpaired_in_exists": 11
+  },
+  "misses": {
+    "groepen": {
+      "oud EAN leeg, BC EAN leeg, bak doubt": 262,
+      "oud EAN ok, BC EAN ok, bak doubt": 131,
+      "oud EAN ok, BC EAN ok, bak new": 131,
+      "oud EAN wetenschappelijk, BC EAN ok, bak doubt": 90,
+      "oud EAN ongeldig, BC EAN ok, bak doubt": 78,
+      "oud EAN ok, BC EAN wetenschappelijk, bak doubt": 39,
+      "oud EAN ok, BC EAN ongeldig, bak doubt": 32,
+      "oud EAN leeg, BC EAN ok, bak doubt": 8,
+      "oud EAN ok, BC EAN leeg, bak doubt": 8,
+      "oud EAN wetenschappelijk, BC EAN wetenschappelijk, bak doubt": 6,
+      "oud EAN ok, BC EAN ongeldig, bak new": 5,
+      "oud EAN ok, BC EAN wetenschappelijk, bak new": 4,
+      "oud EAN ongeldig, BC EAN ongeldig, bak doubt": 3,
+      "oud EAN wetenschappelijk, BC EAN ongeldig, bak doubt": 3,
+      "oud EAN ok, BC EAN ok, bak exists": 1,
+      "oud EAN ongeldig, BC EAN wetenschappelijk, bak doubt": 1,
+      "oud EAN leeg, BC EAN wetenschappelijk, bak doubt": 1
+    },
+    "voorbeelden": {
+      "oud EAN leeg, BC EAN leeg, bak doubt": [
+        {
+          "oud": "10308 Buisklem met rubber Ø15mm M8/10 doos 100 Plus Plasttherm",
+          "bc_juist": "000958 BUI. MET RUB. Ø15MM M8/10 DOOS",
+          "bc_top": "000952 Bui. met rub. Ø15mm M8/10 doos"
+        },
+        {
+          "oud": "10811 Metaalboor HSS Ø6mm HSS-Co set 10 Compact Ohmfix",
+          "bc_juist": "002499 Met. HSS Ø6mm HSS. set 10 Com.",
+          "bc_top": "000275 MET. HSS Ø6MM HSS. SET 10 COM."
+        },
+        {
+          "oud": "11284 Montagerail zonnepanelen lengte 4,2m RVS versterkt Basic Opt",
+          "bc_juist": "004080 MON. ZON. LEN. 4,2M RVS VER. B",
+          "bc_top": "003252 Mon. zon. len. 4,2m RVS ver. B"
+        },
+        {
+          "oud": "11287 Nylon plug Ø10mm zonder kraag doos 250 Plus Opticore",
+          "bc_juist": "004084 NYL. PLUG Ø10MM ZON. KRA. DOOS",
+          "bc_top": "000887 Nyl. plug Ø10mm zon. kra. doos"
+        },
+        {
+          "oud": "11416 Dompelpomp vuil water 900W zonder vlotter 230V Compact Lumfi",
+          "bc_juist": "004497 DOM. VUIL WAT. 900W ZON. VLO.",
+          "bc_top": "001056 DOM. VUIL WAT. 900W VRI. 230V"
+        },
+        {
+          "oud": "11417 Dompelpomp vuil water 900W zonder vlotter 230V Compact Lumfi",
+          "bc_juist": "004497 DOM. VUIL WAT. 900W ZON. VLO.",
+          "bc_top": "001056 DOM. VUIL WAT. 900W VRI. 230V"
+        },
+        {
+          "oud": "11977 Gascondensatieketel 24kW combi + boiler 100L ERP A+ Kalmax",
+          "bc_juist": "006204 GAS. 24KW COM. + BOI. 100L ERP",
+          "bc_top": "000253 GAS. 24KW COM. + BOI. 100L ERP"
+        },
+        {
+          "oud": "12097 Indirecte boiler 500L liggend emaille Premium Rainwat",
+          "bc_juist": "006614 IND. BOI. 500L LIG. EMA. PRE.",
+          "bc_top": "007010 Ind. boi. 500L lig. ema. Rai."
+        },
+        {
+          "oud": "12132 Montagerail zonnepanelen lengte 2,1m RVS standaard Plus Sola",
+          "bc_juist": "006730 MON. ZON. LEN. 2,1M RVS STA. P",
+          "bc_top": "002527 Mon. zon. len. 2,1m RVS sta. P"
+        },
+        {
+          "oud": "12483 Knelkoppeling recht Ø15mm verchroomd 1/2\" Classic Bronmax",
+          "bc_juist": "007921 Kne. rec. Ø15mm ver. 1/2\" Cla.",
+          "bc_top": "007662 KNE. REC. Ø15MM VER. 1/2\" BRO."
+        }
+      ],
+      "oud EAN ok, BC EAN ok, bak doubt": [
+        {
+          "oud": "10199 PVC afvoerbuis Ø160mm lengte 5m SN8 Vitamat",
+          "bc_juist": "000568 PVC AFV. Ø160MM LEN. 5M SN8 VI",
+          "bc_top": "10515235 PVC AFV. Ø160MM LEN. 5M SN2 CL"
+        },
+        {
+          "oud": "10921 Paneelradiator type 22 H600 L2000 RAL7016 Classic Vitatherm",
+          "bc_juist": "002847 PAN. TYPE 22 H600 L2000 RAL701",
+          "bc_top": "11016911 PAN. TYPE 22 H600 L600 RAL7016"
+        },
+        {
+          "oud": "11606 Paneelradiator type 22 H600 L1000 RAL7016 Compact Rainwat",
+          "bc_juist": "005094 PAN. TYPE 22 H600 L1000 RAL701",
+          "bc_top": "11016911 PAN. TYPE 22 H600 L600 RAL7016"
+        },
+        {
+          "oud": "11815 SILICONENKIT HOGE TEMPERATUUR ZWART 300ML PRO DURATEC",
+          "bc_juist": "005704 SIL. HOGE TEM. ZWA. 300ML PRO",
+          "bc_top": "006143 SIL. HOGE TEM. ZWA. 300ML DUR."
+        },
+        {
+          "oud": "11912 PEX-AL-PEX meerlagenbuis Ø20mm rol 100m blauw Premium Merfix",
+          "bc_juist": "006039 PEX. mee. Ø20mm rol 100m bla.",
+          "bc_top": "003279 PEX. MEE. Ø20MM ROL 100M WIT P"
+        },
+        {
+          "oud": "12442 Siliconenkit hoge temperatuur zwart 600ml Compact Duratec",
+          "bc_juist": "007783 SIL. HOGE TEM. ZWA. 600ML COM.",
+          "bc_top": "013170 Sil. hoge tem. zwa. 600ml Dur."
+        },
+        {
+          "oud": "12925 Siliconenkit hoge temperatuur wit 300ml Basic Gripcore",
+          "bc_juist": "009254 Sil. hoge tem. wit 300ml Bas.",
+          "bc_top": "011722 SIL. HOGE TEM. GRI. 300ML GRI."
+        },
+        {
+          "oud": "13566 Warmtepomp lucht/water 4kW monobloc 1-fase Pro Venmax",
+          "bc_juist": "011281 WAR. LUC. 4KW MON. 1-FASE PRO",
+          "bc_top": "009108 WAR. LUC. 4KW MON. 1-FASE VEN."
+        },
+        {
+          "oud": "13717 Dompelpomp vuil water 1100W met vlotter 400V Compact Fluxtub",
+          "bc_juist": "011740 Dom. vuil wat. 1100W met vlo.",
+          "bc_top": "14119263 Dom. vuil wat. 1100W vri. 400V"
+        },
+        {
+          "oud": "14101 BUISKLEM MET RUBBER Ø28MM M8 DOOS 50 PLUS BRILLUX",
+          "bc_juist": "013019 Bui. met rub. Ø28mm M8 doos 50",
+          "bc_top": "13732091 BUI. MET RUB. Ø28MM M8 DOOS 50"
+        }
+      ],
+      "oud EAN ok, BC EAN ok, bak new": [
+        {
+          "oud": "10719 Differentieelschakelaar 2P 63A 30mA type B Compact Brilline",
+          "bc_juist": "002195 DIF. 2P 63A 30MA TYPE B COM. B",
+          "bc_top": null
+        },
+        {
+          "oud": "10949 Differentieelschakelaar 4P 25A 300mA type AC Eco Plastwat",
+          "bc_juist": "002935 DIF. 4P 25A 300MA TYPE AC ECO",
+          "bc_top": null
+        },
+        {
+          "oud": "11215 Kogelkraan 3/4\" FF PN16 hendel Premium Duramat",
+          "bc_juist": "003853 KOG. 3/4\" FF PN16 HEN. PRE. DU",
+          "bc_top": null
+        },
+        {
+          "oud": "11538 Metaalboor HSS Ø10mm HSS set 5 Plus Fluxlux",
+          "bc_juist": "004867 Met. HSS Ø10mm HSS set 5 Plus",
+          "bc_top": null
+        },
+        {
+          "oud": "12307 Warmtepomp lucht/water 6kW split 1-fase Eco Helfix",
+          "bc_juist": "007320 WAR. LUC. 6KW SPL. 1-FASE ECO",
+          "bc_top": null
+        },
+        {
+          "oud": "12346 Zonne-omvormer 6kW 3-fase met batterijpoort Basic Solair",
+          "bc_juist": "007472 ZON. 6KW 3-FASE MET BAT. BAS.",
+          "bc_top": null
+        },
+        {
+          "oud": "12774 Differentieelschakelaar 4P 63A 300mA type B Classic Kalfix",
+          "bc_juist": "008788 DIF. 4P 63A 300MA TYPE B CLA.",
+          "bc_top": null
+        },
+        {
+          "oud": "13389 Mengkraan opbouw zwart mat laag Eco Lumfix",
+          "bc_juist": "010720 Men. opb. zwa. mat laag Eco Lu",
+          "bc_top": null
+        },
+        {
+          "oud": "14020 PEX-AL-PEX meerlagenbuis Ø40mm rol 100m blauw Premium Lumfix",
+          "bc_juist": "012683 PEX. MEE. Ø40MM ROL 100M BLA.",
+          "bc_top": null
+        },
+        {
+          "oud": "14112 Kamerthermostaat wifi zwart OpenTherm Kalmax",
+          "bc_juist": "013048 Kam. wifi zwa. Ope. Kal.",
+          "bc_top": null
+        }
+      ]
+    }
+  },
+  "wrong_auto_examples": [
+    {
+      "oud": "10720 Differentieelschakelaar 4P 40A 300mA type AC Brontherm",
+      "bc": "006246 DIF. 4P 40A 300MA TYPE A BRO.",
+      "score": 0.9547
+    },
+    {
+      "oud": "13011 Douchebak 100x80cm keramiek antraciet Duraair",
+      "bc": "10933550 Dou. 100x80cm ker. ant. Dur.",
+      "score": 1.0
+    },
+    {
+      "oud": "14667 Gascondensatieketel 35kW combi ERP A+ Eco Hydrtherm",
+      "bc": "11417578 Gas. 35kW com. ERP A Eco Hyd.",
+      "score": 1.0
+    },
+    {
+      "oud": "16639 Expansievat 100L CV 4 bar Pro Kalmax",
+      "bc": "KAL8920769 EXP. 100L CV 4 BAR PRO KAL.",
+      "score": 1.0
+    },
+    {
+      "oud": "19866 Knelkoppeling recht Ø28mm verchroomd 1\" Duraair",
+      "bc": "DUR3044929 Kne. rec. Ø28mm ver. 1\" Dur.",
+      "score": 1.0
+    },
+    {
+      "oud": "A001499 Differentieelschakelaar 4P 80A 300mA type A Saniflow",
+      "bc": "12515734 Dif. 4P 80A 300mA type B San.",
+      "score": 0.9519
+    },
+    {
+      "oud": "A004802 Differentieelschakelaar 2P 25A 30mA type A Brontherm",
+      "bc": "12531404 DIF. 2P 25A 30MA TYPE AC BRO.",
+      "score": 0.9487
+    },
+    {
+      "oud": "A005321 Differentieelschakelaar 4P 40A 300mA type B Brontherm",
+      "bc": "006246 DIF. 4P 40A 300MA TYPE A BRO.",
+      "score": 0.9521
+    },
+    {
+      "oud": "A005788 Automatische zekering 3P 63A D-kar Brontherm",
+      "bc": "001174 Aut. zek. 3P+N 63A D-k. Bro.",
+      "score": 0.9427
+    },
+    {
+      "oud": "A006914 Automatische zekering 1P+N 20A D-kar Nordflow",
+      "bc": "001728 AUT. ZEK. 1P+N 20A C-K. NOR.",
+      "score": 0.931
+    },
+    {
+      "oud": "A007599 Differentieelschakelaar 2P 25A 300mA type B Optitub",
+      "bc": "012324 DIF. 2P 25A 300MA TYPE A OPT.",
+      "score": 0.9516
+    },
+    {
+      "oud": "A009648 Differentieelschakelaar 4P 80A 300mA type AC Brilline",
+      "bc": "005242 DIF. 4P 80A 300MA TYPE B BRI.",
+      "score": 0.9459
+    }
+  ]
+}

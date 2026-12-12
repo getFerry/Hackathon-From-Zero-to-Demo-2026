@@ -1,0 +1,61 @@
+artikelnr;omschrijving;merk;categorie;eenheid;verpakkingsinhoud_cl;aantal_per_verpakking;ean13;inkoopprijs;verkoopprijs;btw_code;leverancier_nr;actief
+A0000001;Jupiler Pils 24 x 25 cl;Jupiler;Bier;KRAT;25;24;5410000000019;0.49;0.76;21;L00001;ja
+A0000002;Jupiler Pils 6 x 33 cl;Jupiler;Bier;DOOS;33;6;5610000000020;0.62;0.97;21;L00002;ja
+A0000003;Duvel 8,5% 4 x 33 cl;Duvel;Speciaalbier;DOOS;33;4;5410000000033;0.76;1.18;21;L00003;ja
+A0000004;Leffe Blond 6 x 33 cl;Leffe;Speciaalbier;DOOS;33;6;5610000000044;0.90;1.39;21;L00004;ja
+A0000005;Leffe Bruin 6 x 33 cl;Leffe;Speciaalbier;DOOS;33;6;5410000000057;1.04;1.60;21;L00005;ja
+A0000006;Coca-Cola Original 24 x 33 cl blik;Coca-Cola;Frisdrank;DOOS;33;24;5610000000068;1.17;1.82;21;L00006;ja
+A0000007;Coca-Cola Zero 6 x 1,5 L;Coca-Cola;Frisdrank;DOOS;150;6;5410000000071;1.31;2.03;21;L00007;ja
+A0000008;Fanta Orange 6 x 1,5 L;Fanta;Frisdrank;DOOS;150;6;5610000000082;1.45;2.24;21;L00008;ja
+A0000009;Sprite Zero 24 x 33 cl blik;Sprite;Frisdrank;DOOS;33;24;5410000000095;1.58;2.45;21;L00009;ja
+A0000010;Spa Reine 6 x 1,5 L;Spa;Water;DOOS;150;6;5610000000105;1.72;2.66;6;L00010;ja
+A0000011;Spa Intense 24 x 50 cl;Spa;Water;DOOS;50;24;5410000000118;1.86;2.87;6;L00011;ja
+A0000012;Chaudfontaine Bruis 6 x 1 L;Chaudfontaine;Water;DOOS;100;6;5610000000129;1.99;3.08;6;L00012;ja
+A0000013;Pepsi Max 24 x 33 cl blik;Pepsi;Frisdrank;DOOS;33;24;5410000000132;2.13;3.29;21;L00013;ja
+A0000014;Lipton Ice Tea Green 6 x 1,5 L;Lipton;Ice tea;DOOS;150;6;5610000000143;2.27;3.50;21;L00014;ja
+A0000015;Fever-Tree Indian Tonic 8 x 20 cl;Fever-Tree;Mixer;DOOS;20;8;5410000000156;2.41;3.71;21;L00015;ja
+A0000016;Bacardi Carta Blanca 70 cl;Bacardi;Sterke drank;FLES;70;1;5610000000167;2.54;3.93;21;L00001;ja
+A0000017;Gordon's London Dry Gin 70 cl;Gordon's;Sterke drank;FLES;70;1;5410000000170;2.68;4.14;21;L00002;ja
+A0000018;Bruggeman Gist 500 g;Bruggeman;Bakkerij;PAK;500;1;5610000000181;2.82;4.35;6;L00003;ja
+A0000019;Lindemans Framboise 6 x 25 cl;Lindemans;Fruitbier;DOOS;25;6;5410000000194;2.95;4.56;21;L00004;ja
+A0000020;Rodenbach Classic 24 x 25 cl;Rodenbach;Speciaalbier;KRAT;25;24;5610000000204;3.09;4.77;21;L00005;ja
+A0000021;Huismerk Pils 24 x 25 cl;Huismerk;Bier;KRAT;25;24;5410000000217;3.23;4.98;21;L00006;ja
+A0000022;Huismerk Cola 6 x 2 L;Huismerk;Frisdrank;DOOS;200;6;5610000000228;3.36;5.19;21;L00007;ja
+A0000023;Huismerk Citroenlimonade 6 x 1,5 L;Huismerk;Frisdrank;DOOS;150;6;5410000000231;3.50;5.40;21;L00008;ja
+A0000024;Duvel Tripel Hop 4 x 33 cl;Duvel;Speciaalbier;DOOS;33;4;5610000000242;3.64;5.61;21;L00009;ja
+A0000025;Leffe Ruby 6 x 33 cl;Leffe;Speciaalbier;DOOS;33;6;5410000000255;3.78;5.82;21;L00010;ja
+A0000026;Fanta Lemon 24 x 33 cl blik;Fanta;Frisdrank;DOOS;33;24;5610000000266;3.91;6.04;21;L00011;ja
+A0000027;Sprite Original 6 x 1,5 L;Sprite;Frisdrank;DOOS;150;6;5410000000279;4.05;6.25;21;L00012;ja
+A0000028;Spa Reine 24 x 33 cl;Spa;Water;DOOS;33;24;5610000000280;4.19;6.46;6;L00013;ja
+A0000029;Chaudfontaine Plat 6 x 1,5 L;Chaudfontaine;Water;DOOS;150;6;5410000000293;4.32;6.67;6;L00014;ja
+A0000030;Pepsi Regular 6 x 1,5 L;Pepsi;Frisdrank;DOOS;150;6;5610000000303;4.46;6.88;21;L00015;ja
+A0000031;Lipton Ice Tea Peach 24 x 33 cl;Lipton;Ice tea;DOOS;33;24;5410000000316;4.60;7.09;21;L00001;ja
+A0000032;Fever-Tree Mediterranean 8 x 20 cl;Fever-Tree;Mixer;DOOS;20;8;5610000000327;4.73;7.30;21;L00002;ja
+A0000033;Bacardi Spiced 70 cl;Bacardi;Sterke drank;FLES;70;1;5410000000330;4.87;7.51;21;L00003;ja
+A0000034;Gordon's Pink Gin 70 cl;Gordon's;Sterke drank;FLES;70;1;5610000000341;5.01;7.72;21;L00004;ja
+A0000035;Bruggeman Instant Gist 125 g;Bruggeman;Bakkerij;PAK;125;1;5410000000354;5.14;7.93;6;L00005;ja
+A0000036;Lindemans Pecheresse 6 x 25 cl;Lindemans;Fruitbier;DOOS;25;6;5610000000365;5.28;8.15;21;L00006;ja
+A0000037;Rodenbach Grand Cru 6 x 33 cl;Rodenbach;Speciaalbier;DOOS;33;6;5410000000378;5.42;8.36;21;L00007;ja
+A0000038;Jupiler 0.0 24 x 25 cl;Jupiler;Alcoholvrij bier;KRAT;25;24;5610000000389;5.56;8.57;21;L00008;ja
+A0000039;Coca-Cola Cherry 24 x 33 cl;Coca-Cola;Frisdrank;DOOS;33;24;5410000000392;5.69;8.78;21;L00009;ja
+A0000040;Spa Fruit Lemon 6 x 40 cl;Spa;Water;DOOS;40;6;5610000000402;5.83;8.99;21;L00010;ja
+A0000041;Fanta Selectie 01 4 x 25 cl;Fanta;Bier;FLES;25;4;5410000000415;1.29;1.97;6;L00001;ja
+A0000042;Sprite Selectie 02 6 x 33 cl;Sprite;Water;KRAT;33;6;5610000000426;1.48;2.24;0;L00002;ja
+A0000043;Spa Selectie 03 12 x 50 cl;Spa;Mixer;BLIK;50;12;5410000000439;1.67;2.51;21;L00003;ja
+A0000044;Chaudfontaine Selectie 04 24 x 70 cl;Chaudfontaine;Sterke drank;PAK;70;24;5610000000440;1.86;2.78;6;L00004;ja
+A0000045;Pepsi Selectie 05 1 x 100 cl;Pepsi;Speciaalbier;DOOS;100;1;5410000000453;2.05;3.05;0;L00005;ja
+A0000046;Lipton Selectie 06 4 x 150 cl;Lipton;Frisdrank;FLES;150;4;5610000000464;2.24;3.32;21;L00006;ja
+A0000047;Fever-Tree Selectie 07 6 x 20 cl;Fever-Tree;Bier;KRAT;20;6;5410000000477;2.43;3.59;6;L00007;ja
+A0000048;Bacardi Selectie 08 12 x 25 cl;Bacardi;Water;BLIK;25;12;5610000000488;2.62;3.86;0;L00008;ja
+A0000049;Gordon's Selectie 09 24 x 33 cl;Gordon's;Mixer;PAK;33;24;5410000000491;2.81;4.13;21;L00009;ja
+A0000050;Bruggeman Selectie 10 1 x 50 cl;Bruggeman;Sterke drank;DOOS;50;1;5610000000501;3.00;4.40;6;L00010;ja
+A0000051;Lindemans Selectie 11 4 x 70 cl;Lindemans;Speciaalbier;FLES;70;4;5410000000514;3.19;4.67;0;L00011;ja
+A0000052;Rodenbach Selectie 12 6 x 100 cl;Rodenbach;Frisdrank;KRAT;100;6;5610000000525;3.38;4.94;21;L00012;ja
+A0000053;Huismerk Selectie 13 12 x 150 cl;Huismerk;Bier;BLIK;150;12;5410000000538;3.57;5.21;6;L00013;ja
+A0000054;Jupiler Selectie 14 24 x 20 cl;Jupiler;Water;PAK;20;24;5610000000549;3.76;5.48;0;L00014;ja
+A0000055;Duvel Selectie 15 1 x 25 cl;Duvel;Mixer;DOOS;25;1;5410000000552;3.95;5.75;21;L00015;ja
+A0000056;Leffe Selectie 16 4 x 33 cl;Leffe;Sterke drank;FLES;33;4;5610000000563;4.14;6.02;6;L00001;ja
+A0000057;Coca-Cola Selectie 17 6 x 50 cl;Coca-Cola;Speciaalbier;KRAT;50;6;5410000000576;4.33;6.29;0;L00002;ja
+A0000058;Fanta Selectie 18 12 x 70 cl;Fanta;Frisdrank;BLIK;70;12;5610000000587;4.52;6.56;21;L00003;ja
+A0000059;Sprite Selectie 19 24 x 100 cl;Sprite;Bier;PAK;100;24;5410000000590;4.71;6.83;6;L00004;ja
+A0000060;Spa Selectie 20 1 x 150 cl;Spa;Water;DOOS;150;1;5610000000600;4.90;7.10;0;L00005;ja

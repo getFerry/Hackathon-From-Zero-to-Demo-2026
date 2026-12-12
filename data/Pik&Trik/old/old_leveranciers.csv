@@ -1,0 +1,16 @@
+Nr;Naam;BTW;Contactpersoon;Adres;Betaaltermijn
+LEV001;Brouwerij Noord;09876543201;Marc Janssens;Kanaalstraat 11, 3500 Hasselt;14 dagen
+LEV002;Frisdrank Centrale Kempen;09876543202;Sophie Dubois;Ambachtslaan 12, 3600 Genk;Contant
+LEV003;Water & Bron BV;09876543203;Tom Maes;Rue du Commerce 13, 3800 Sint-Truiden;30 dagen
+LEV004;Maison des Boissons;09876543204;Nora Willems;Industrieweg 14, 3700 Tongeren;14 dagen;OPMERKING: import
+LEV005;Horeca Distributie Maas;09876543205;Els Peeters;Kanaalstraat 15, 3920 Lommel;Contant
+LEV006;Belgian Mixers;09876543206;Marc Janssens;Ambachtslaan 16, 2300 Turnhout;30 dagen
+LEV007;Fruit & Fizz;09876543207;Sophie Dubois;Rue du Commerce 17, 2000 Antwerpen;14 dagen
+LEV008;De Drankenloods;09876543208;Tom Maes;Industrieweg 18, 9000 Gent;Contant
+LEV009;Import Dupont;NL987654330B01;Nora Willems;Kanaalstraat 19, 2800 Mechelen;30 dagen
+LEV010;Bierhandel De Kempen;09876543210;Els Peeters;Ambachtslaan 20, 3000 Leuven;14 dagen
+LEV011;Brasserie Fournitures;09876543211;Marc Janssens;Rue du Commerce 21, 1000 Brussel;Contant;OPMERKING: import
+LEV012;Logistiek Limburg;09876543212;Sophie Dubois;Industrieweg 22, 8400 Oostende;30 dagen
+LEV013;Vita Beverages;09876543213;Tom Maes;Kanaalstraat 23, 8000 Brugge;14 dagen
+LEV014;Smaakmakers BV;09876543214;Nora Willems;Ambachtslaan 24, 9100 Sint-Niklaas;Contant;OPMERKING: import
+LEV015;Benelux Drankengroep;09876543215;Els Peeters;Rue du Commerce 25, 3500 Hasselt;30 dagen

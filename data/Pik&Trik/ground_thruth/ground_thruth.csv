@@ -1,0 +1,61 @@
+old_artnr;clean_artikelnr;reden
+X0001;A0000001;zelfde artikel - afwijkende omschrijving en eenheid
+X0002;A0000002;zelfde artikel - hoofdletters en dubbele spaties
+X0003;A0000003;zelfde artikel - afwijkende verpakkingsnotatie
+X0004;A0000004;zelfde artikel - afwijkende verpakkingsnotatie
+X0005;A0000005;zelfde artikel - wetenschappelijke EAN-notatie
+X0006;A0000006;zelfde artikel - HTML-tags in omschrijving
+X0007;A0000007;zelfde artikel - EAN met verdwenen voorloopcijfer
+X0008;A0000008;zelfde artikel - afwijkende verpakkingsnotatie en prijsnotatie
+X0009;A0000009;zelfde artikel - hoofdletters en dubbele spaties
+X0010;A0000010;zelfde artikel - wetenschappelijke EAN-notatie en prijs per 1000
+X0011;A0000011;zelfde artikel - apostrof voor EAN
+X0012;A0000012;zelfde artikel - afwijkende verpakkingsnotatie
+X0013;A0000013;zelfde artikel - ontbrekende EAN
+X0014;A0000014;zelfde artikel - EAN met verdwenen voorloopcijfer
+X0015;A0000015;zelfde artikel - wetenschappelijke EAN-notatie
+X0016;A0000016;zelfde artikel - afwijkende verpakkingsnotatie
+X0017;A0000017;zelfde artikel - gearchiveerd artikel
+X0018;A0000018;zelfde artikel - prijs per 100 en afwijkende eenheid
+X0019;A0000019;zelfde artikel - dubbele EAN met ander artikel
+X0020;A0000020;zelfde artikel - wetenschappelijke EAN-notatie en prijs per 1000
+X0021;A0000021;zelfde artikel - EAN met verdwenen voorloopcijfer
+X0022;A0000022;zelfde artikel - apostrof voor EAN
+X0023;A0000023;zelfde artikel - afwijkende verpakkingsnotatie
+X0024;A0000024;zelfde artikel - afwijkende prijsnotatie
+X0025;A0000025;zelfde artikel - wetenschappelijke EAN-notatie
+X0026;A0000026;zelfde artikel - ontbrekende EAN
+X0027;A0000027;zelfde artikel - prijs per 100 en afwijkende eenheid
+X0028;A0000028;zelfde artikel - EAN met verdwenen voorloopcijfer
+X0029;A0000029;zelfde artikel - gearchiveerd artikel
+X0030;A0000030;zelfde artikel - wetenschappelijke EAN-notatie en prijs per 1000
+X0031;A0000031;zelfde artikel - afwijkende verpakkingsnotatie
+X0032;A0000032;zelfde artikel - afwijkende prijsnotatie
+X0033;A0000033;zelfde artikel - apostrof voor EAN
+X0034;A0000034;zelfde artikel - hoofdletters en afwijkende omschrijving
+X0035;A0000035;zelfde artikel - EAN met verdwenen voorloopcijfer
+X0036;A0000036;zelfde artikel - prijs per 100
+X0037;A0000037;zelfde artikel - afwijkende eenheid
+X0038;A0000038;zelfde artikel - gearchiveerd artikel
+X0039;A0000039;zelfde artikel - ontbrekende EAN
+X0040;A0000040;zelfde artikel - wetenschappelijke EAN-notatie en prijs per 1000
+X0041;geen_match;nieuw artikel in OLD - geen overeenkomstig CLEAN-artikel
+X0042;geen_match;nieuw artikel in OLD - geen overeenkomstig CLEAN-artikel
+X0043;geen_match;nieuw artikel in OLD - geen overeenkomstig CLEAN-artikel
+X0044;geen_match;nieuw artikel in OLD - geen overeenkomstig CLEAN-artikel
+X0045;geen_match;nieuw artikel in OLD - geen overeenkomstig CLEAN-artikel
+X0046;geen_match;nieuw artikel in OLD - geen overeenkomstig CLEAN-artikel
+X0047;geen_match;nieuw artikel in OLD - geen overeenkomstig CLEAN-artikel
+X0048;geen_match;nieuw artikel in OLD - geen overeenkomstig CLEAN-artikel
+X0049;geen_match;nieuw artikel in OLD - geen overeenkomstig CLEAN-artikel
+X0050;geen_match;nieuw artikel in OLD - geen overeenkomstig CLEAN-artikel
+X0051;geen_match;nieuw artikel in OLD - geen overeenkomstig CLEAN-artikel
+X0052;geen_match;nieuw artikel in OLD - geen overeenkomstig CLEAN-artikel
+X0053;geen_match;nieuw artikel in OLD - geen overeenkomstig CLEAN-artikel
+X0054;geen_match;nieuw artikel in OLD - geen overeenkomstig CLEAN-artikel
+X0055;geen_match;nieuw artikel in OLD - geen overeenkomstig CLEAN-artikel
+X0056;geen_match;nieuw artikel in OLD - geen overeenkomstig CLEAN-artikel
+X0057;geen_match;nieuw artikel in OLD - geen overeenkomstig CLEAN-artikel
+X0058;geen_match;nieuw artikel in OLD - geen overeenkomstig CLEAN-artikel
+X0059;geen_match;nieuw artikel in OLD - geen overeenkomstig CLEAN-artikel
+X0060;geen_match;nieuw artikel in OLD - geen overeenkomstig CLEAN-artikel
