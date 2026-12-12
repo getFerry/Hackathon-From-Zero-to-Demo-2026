@@ -1,8 +1,8 @@
 import Tooltip from "@app/ui/components/tooltip/Tooltip";
 import classNames from "@app/ui/classnames";
 import type { ReactNode } from "react";
-import { FIELD_REQUIRED } from "./labels";
-import type { FieldRowData } from "./rows";
+import { CONFIDENCE_DOT, CONFIDENCE_LABEL, confidenceOf } from "./labels";
+import type { ColumnRowData } from "./rows";
 
 function StatusLine({ dot, children }: { dot: string; children: ReactNode }) {
   return (
@@ -13,26 +13,25 @@ function StatusLine({ dot, children }: { dot: string; children: ReactNode }) {
   );
 }
 
-export function FieldStatus({ row, samples }: { row: FieldRowData; samples: readonly string[] }) {
-  if (row.state === "absent") return <StatusLine dot="bg-edge-strong">This file has no such column</StatusLine>;
-  if (row.state === "open")
-    return FIELD_REQUIRED[row.field] ? (
-      <StatusLine dot="bg-warn">Required: choose a column</StatusLine>
-    ) : (
-      <StatusLine dot="bg-edge-strong">No column yet</StatusLine>
-    );
-  const sure = row.state === "confirmed";
+export function FieldStatus({ row, samples }: { row: ColumnRowData; samples: readonly string[] }) {
+  if (row.state === "absent") return <StatusLine dot="bg-edge-strong">Fills no field</StatusLine>;
+  if (row.state === "open") return <StatusLine dot="bg-edge-strong">No field yet</StatusLine>;
+  const level = row.score === null ? null : confidenceOf(row.score);
   return (
     <Tooltip
       content={
         <>
-          <span className="block">{sure ? "Chosen by you" : "Suggested from the column name"}</span>
+          <span className="block">
+            {level ? `Suggested by the automatic mapping (${Math.round(row.score! * 100)}%)` : "Chosen by you"}
+          </span>
           {samples.length > 0 && <span className="mt-1 block font-mono opacity-70">{samples.join(" · ")}</span>}
         </>
       }
     >
       <span className="min-w-0">
-        <StatusLine dot={sure ? "bg-success" : "bg-warn"}>{sure ? "Approved" : "Check this suggestion"}</StatusLine>
+        <StatusLine dot={level ? CONFIDENCE_DOT[level] : "bg-success"}>
+          {level ? CONFIDENCE_LABEL[level] : "Approved"}
+        </StatusLine>
       </span>
     </Tooltip>
   );

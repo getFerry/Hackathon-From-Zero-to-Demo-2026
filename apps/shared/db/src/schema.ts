@@ -129,8 +129,11 @@ export const sources = pgTable(
     readOptions: jsonb("read_options").$type<{ encoding?: string | null; delimiter?: string | null; hasHeader?: boolean }>(),
     // field -> column, or null for "this file has no such column"
     decisions: jsonb("decisions").$type<Record<string, string | null>>().notNull().default({}),
-    // an old-ERP file mapped onto a Business Central file: its id, and per field (a column of that file) a source column or null
-    mapping: jsonb("mapping").$type<{ target: string | null; fields: Record<string, string | null> }>().notNull().default({ target: null, fields: {} }),
+    // an old-ERP file mapped onto the Business Central fields, per column: decided field (null = none) and suggestions
+    mapping: jsonb("mapping")
+      .$type<{ fields?: Record<string, string | null>; suggested?: Record<string, { field: string; score: number }> }>()
+      .notNull()
+      .default({ fields: {}, suggested: {} }),
     createdAt: timestamp("created_at", { precision: 3 }).notNull().defaultNow(),
   },
   (t) => [index("sources_project_id_idx").on(t.projectId)],

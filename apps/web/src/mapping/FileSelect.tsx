@@ -1,5 +1,5 @@
 import { Select } from "@app/ui/components/select/Select";
-import { SIDE_LABEL, type SourceDto } from "../projects/sources";
+import type { SourceDto } from "../projects/sources";
 
 interface FileSelectProps {
   files: readonly SourceDto[];
@@ -17,7 +17,7 @@ export function FileSelect({ files, value, onChange }: FileSelectProps) {
         label="File"
         placeholder="File"
         value={value}
-        options={files.map((f) => ({ value: f.id, label: `${f.filename} · ${SIDE_LABEL[f.side]}` }))}
+        options={files.map((f) => ({ value: f.id, label: f.filename }))}
         onChange={onChange}
       />
     </div>

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { isRunnable, resolveMap, suggestMap } from "./mapping";
+import { fieldKey, isRunnable, resolveMap, suggestFields, suggestMap } from "./mapping";
 import { ean13, tableOf } from "./test-helpers";
 
 const rows = (n: number) =>
@@ -23,5 +23,21 @@ describe("suggestMap", () => {
     assert.equal(isRunnable(resolveMap({ table, decisions: {} })), true);
     assert.equal(resolveMap({ table, decisions: { number: "kol2" } }).number, "kol2");
     assert.equal(resolveMap({ table, decisions: { ean: null } }).ean, undefined);
+  });
+});
+
+describe("suggestFields", () => {
+  it("finds the best field over all target files, each field once", () => {
+    const source = { ...tableOf(rows(6)), names: ["Artikelnr", "Omschrijving", "Barcode", "Eenheid"] };
+    const items = { ...tableOf(rows(6)), names: ["No.", "Description", "GTIN", "Base Unit of Measure"] };
+    const units = { ...tableOf([["ST", "Stuk"], ["KG", "Kilo"], ["L", "Liter"]]), names: ["Code", "Description"] };
+    const map = suggestFields(source, [
+      { id: "items", table: items },
+      { id: "units", table: units },
+    ]);
+    assert.equal(map.Barcode?.field, fieldKey("items", "GTIN")); // same values
+    assert.equal(map.Omschrijving?.field, fieldKey("items", "Description"));
+    const fields = Object.values(map).map((s) => s.field);
+    assert.equal(new Set(fields).size, fields.length);
   });
 });

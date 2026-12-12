@@ -1,7 +1,7 @@
 interface MappingProgressProps {
-  /** Fields done in the other files. */
+  /** Columns done in the other files. */
   other: number;
-  /** Fields done in the file on screen. */
+  /** Columns done in the file on screen. */
   current: number;
   total: number;
   files: number;
@@ -12,7 +12,7 @@ const percent = (part: number, total: number) => `${(100 * part) / Math.max(tota
 /** One bar for all files: the other files in a light colour, the file on screen in the strong one. */
 export function MappingProgress({ other, current, total, files }: MappingProgressProps) {
   const done = other + current;
-  const label = `${done} of ${total} fields done${files > 1 ? ` in ${files} files` : ""}`;
+  const label = `${done} of ${total} columns done${files > 1 ? ` in ${files} files` : ""}`;
   return (
     <div className="mr-1.5 space-y-1.5">
       <p className="text-[12px] font-medium text-ink">{label}</p>

@@ -84,3 +84,60 @@ export function mergeTables(items: { table: Table; map: FieldMap }[]): { table: 
   const table: Table = { names: [...fields], rows, encoding: "utf-8", delimiter: null, report: {} };
   return { table, map: Object.fromEntries(fields.map((field) => [field, field])) };
 }
+
+// --- an old file's columns onto the fields of the Business Central files -----------------------
+
+export type FieldSuggestion = { field: string; score: number };
+export type TargetTable = { id: string; table: Table };
+
+/** A Business Central field: the file it comes from and its column there. */
+export const fieldKey = (targetId: string, column: string) => `${targetId}:${column}`;
+
+const MIN_SCORE = 0.5;
+const VALUE_ROWS = 500;
+
+const clean = (x: string) =>
+  x.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "");
+
+function trigrams(text: string): Set<string> {
+  const padded = `  ${text} `;
+  return new Set(Array.from({ length: Math.max(padded.length - 2, 0) }, (_, i) => padded.slice(i, i + 3)));
+}
+
+function overlap(a: Set<string>, b: Set<string>, how: "dice" | "jaccard"): number {
+  if (a.size === 0 || b.size === 0) return 0;
+  const shared = [...a].filter((x) => b.has(x)).length;
+  return how === "dice" ? (2 * shared) / (a.size + b.size) : shared / (a.size + b.size - shared);
+}
+
+const valuesOf = (table: Table, j: number) =>
+  new Set(table.rows.slice(0, VALUE_ROWS).map((r) => (r[j] ?? "").trim().toLowerCase()).filter(Boolean));
+
+/**
+ * Per source column the Business Central field that looks most like it, over all target files at once:
+ * by the names, or by the values they share. A field goes to one column, its best.
+ * shortcut: character overlap, to be replaced by embeddings.
+ */
+export function suggestFields(source: Table, targets: readonly TargetTable[]): Record<string, FieldSuggestion> {
+  const names = source.names.map((n) => trigrams(clean(n)));
+  const values = source.names.map((_, j) => valuesOf(source, j));
+  const pairs = targets.flatMap(({ id, table }) =>
+    table.names.flatMap((field, t) => {
+      const fieldName = trigrams(clean(field));
+      const fieldValues = valuesOf(table, t);
+      return source.names.map((column, s) => {
+        const byValues =
+          fieldValues.size >= 2 && values[s]!.size >= 2 ? 0.9 * overlap(fieldValues, values[s]!, "jaccard") : 0;
+        return { key: fieldKey(id, field), column, score: Math.max(overlap(fieldName, names[s]!, "dice"), byValues) };
+      });
+    }),
+  );
+  const map: Record<string, FieldSuggestion> = {};
+  const used = new Set<string>();
+  for (const pair of pairs.sort((a, b) => b.score - a.score)) {
+    if (pair.score < MIN_SCORE || map[pair.column] || used.has(pair.key)) continue;
+    map[pair.column] = { field: pair.key, score: Math.round(pair.score * 100) / 100 };
+    used.add(pair.key);
+  }
+  return map;
+}

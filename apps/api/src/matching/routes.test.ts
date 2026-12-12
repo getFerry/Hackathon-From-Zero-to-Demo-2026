@@ -129,19 +129,34 @@ describe("sources", () => {
   });
 });
 
-describe("mapping decisions", () => {
-  it("keeps a decision per field and undoes it", async () => {
-    const { call, upload } = setup();
-    const { upload_id } = (await (await upload("old", OLD_CSV)).json()) as { upload_id: string };
-    const put = (json: unknown) => call(`/uploads/${upload_id}/mapping`, { method: "PUT", json });
-    const body = async (res: Response) => (await res.json()) as { decisions: Record<string, string | null> };
-    assert.deepEqual((await body(await put({ field: "ean", column: "BARCODE" }))).decisions, { ean: "BARCODE" });
-    assert.deepEqual((await body(await put({ field: "unit", column: null }))).decisions, { ean: "BARCODE", unit: null });
-    assert.deepEqual((await body(await put({ field: "ean", clear: true }))).decisions, { unit: null });
-    assert.equal((await put({ field: "ean", column: "nope" })).status, 400);
-    assert.equal((await put({ field: "colour", column: "NR" })).status, 400);
-    const again = await body(await call(`/uploads/${upload_id}`));
-    assert.deepEqual(again.decisions, { unit: null });
+describe("mapping onto Business Central fields", () => {
+  it("suggests a BC field per column, keeps decisions and undoes them", async () => {
+    const { call } = setup();
+    const send = async (side: "old" | "bc", csv: string) => {
+      const form = new FormData();
+      form.set("file", new File([csv], `${side}.csv`));
+      const res = await call(`/upload?side=${side}&project=p1`, { method: "POST", body: form });
+      return ((await res.json()) as { upload_id: string }).upload_id;
+    };
+    const [old, bc] = [await send("old", OLD_CSV), await send("bc", BC_CSV)];
+    type View = { targets: { id: string }[]; fields: Record<string, string | null>; suggested: Record<string, { field: string }> };
+    const view = async (res: Response) => (await res.json()) as View;
+
+    const before = await view(await call(`/uploads/${old}`));
+    assert.deepEqual(before.targets.map((t) => t.id), [bc]);
+    assert.deepEqual(before.suggested, {});
+
+    const mapped = await view(await call(`/uploads/${old}/auto-map`, { method: "POST" }));
+    assert.equal(mapped.suggested.OMSCHR?.field, `${bc}:OMSCHR1`);
+    assert.equal(mapped.suggested.EENH?.field, `${bc}:EENHEID`);
+
+    const put = (json: unknown) => call(`/uploads/${old}/mapping`, { method: "PUT", json });
+    assert.deepEqual((await view(await put({ column: "NR", field: `${bc}:ARTNR` }))).fields, { NR: `${bc}:ARTNR` });
+    assert.deepEqual((await view(await put({ column: "NR", field: null }))).fields, { NR: null });
+    assert.deepEqual((await view(await put({ column: "NR", clear: true }))).fields, {});
+    assert.equal((await put({ column: "NR", field: `${bc}:NOPE` })).status, 400);
+    assert.equal((await put({ column: "nope", field: `${bc}:ARTNR` })).status, 400);
+    assert.equal((await call(`/uploads/${bc}/auto-map`, { method: "POST" })).status, 400);
   });
 });
 

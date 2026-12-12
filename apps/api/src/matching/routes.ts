@@ -4,7 +4,7 @@
 import { Hono, type MiddlewareHandler } from "hono";
 import { IngestError, readTable, type Table } from "./ingest";
 import { DECISIONS, Run, type DecisionInput } from "./run";
-import { isRunnable, mergeTables, resolveMap, suggestMap, MAP_FIELDS } from "./mapping";
+import { fieldKey, isRunnable, mergeTables, resolveMap, suggestFields, suggestMap, MAP_FIELDS } from "./mapping";
 import { memoryOnly, type Upload, type UploadStore } from "./store";
 import type { Bucket } from "./types";
 
@@ -53,10 +53,10 @@ function source(id: string, up: Upload) {
     encoding: up.table.encoding,
     delimiter: up.table.delimiter,
     to_check: toCheck(up.table),
-    /** Fields a person has decided: approved with a column, or marked as absent. */
-    decided: Object.keys(up.decisions).length,
-    /** Item number and description both have a column, so the file can go into a run. */
-    runnable: isRunnable(resolveMap(up)),
+    /** Columns of an old file a person has decided: approved with a field, or marked as filling none. */
+    decided: up.table.names.filter((name) => name in up.mapping.fields).length,
+    suggested: Object.keys(up.mapping.suggested).length,
+    fields_total: up.side === "old" ? up.table.names.length : 0,
     created_at: up.createdAt,
   };
 }
@@ -103,7 +103,7 @@ export function matchingRoutes(
         createdAt: new Date().toISOString(),
         readOptions: null,
         decisions: {},
-        mapping: { target: null, fields: {} },
+        mapping: { fields: {}, suggested: {} },
       };
       await store.insert(id, entry);
       uploads.set(id, entry);
@@ -122,26 +122,58 @@ export function matchingRoutes(
     return c.json(mine.map(([id, up]) => source(id, up)).reverse());
   });
 
+  /** The Business Central files an old file is mapped onto: every BC file of its project. */
+  const targetsOf = (id: string, up: Upload) =>
+    up.side !== "old"
+      ? []
+      : [...uploads].filter(
+          ([tid, t]) => tid !== id && t.side === "bc" && t.ownerId === up.ownerId && t.projectId === up.projectId,
+        );
+
+  const mappingView = (id: string, up: Upload) => ({
+    ...describe(id, up),
+    targets: targetsOf(id, up).map(([tid, t]) => ({
+      id: tid,
+      filename: t.filename,
+      columns: t.table.names.map((name, i) => ({ name, samples: t.table.rows.slice(0, 3).map((r) => r[i] ?? "") })),
+    })),
+    fields: up.mapping.fields,
+    suggested: up.mapping.suggested,
+  });
+
   routes.get("/uploads/:id", (c) => {
     const id = c.req.param("id");
     const up = upload(id, c.get("userId"));
-    return up ? c.json(describe(id, up)) : c.json({ message: "upload niet gevonden" }, 404);
+    return up ? c.json(mappingView(id, up)) : c.json({ message: "upload niet gevonden" }, 404);
   });
 
-  // `{field, column}` decides a field (column null = absent), `{field, clear: true}` undoes the decision.
+  // `{column, field}` decides a column of the file (field null = fills no field), `{column, clear: true}` undoes it.
   routes.put("/uploads/:id/mapping", async (c) => {
     const id = c.req.param("id");
     const up = upload(id, c.get("userId"));
     if (!up) return c.json({ message: "upload niet gevonden" }, 404);
     const body = asRecord(await c.req.json().catch(() => null));
-    const field = String(body.field ?? "");
-    if (!MAP_FIELDS.includes(field)) return c.json({ message: "onbekend veld" }, 400);
-    if (body.clear === true) delete up.decisions[field];
-    else if (body.column === null) up.decisions[field] = null;
-    else if (typeof body.column === "string" && up.table.names.includes(body.column)) up.decisions[field] = body.column;
-    else return c.json({ message: "onbekende kolom" }, 400);
-    await store.update(id, { decisions: up.decisions });
-    return c.json(describe(id, up));
+    const column = String(body.column ?? "");
+    if (!up.table.names.includes(column)) return c.json({ message: "onbekende kolom" }, 400);
+    const fields = new Set(targetsOf(id, up).flatMap(([tid, t]) => t.table.names.map((name) => fieldKey(tid, name))));
+    if (body.clear === true) delete up.mapping.fields[column];
+    else if (body.field === null) up.mapping.fields[column] = null;
+    else if (typeof body.field === "string" && fields.has(body.field)) up.mapping.fields[column] = body.field;
+    else return c.json({ message: "onbekend veld" }, 400);
+    await store.update(id, { mapping: up.mapping });
+    return c.json(mappingView(id, up));
+  });
+
+  // The automatic mapping: suggest a Business Central field for every column; a person approves them.
+  routes.post("/uploads/:id/auto-map", async (c) => {
+    const id = c.req.param("id");
+    const up = upload(id, c.get("userId"));
+    if (!up) return c.json({ message: "upload niet gevonden" }, 404);
+    if (up.side !== "old") return c.json({ message: "alleen een bestand uit het oude ERP wordt gemapt" }, 400);
+    const targets = targetsOf(id, up).map(([tid, t]) => ({ id: tid, table: t.table }));
+    up.mapping.suggested = suggestFields(up.table, targets);
+    await store.update(id, { mapping: up.mapping });
+    return c.json(mappingView(id, up));
   });
 
   routes.delete("/uploads/:id", async (c) => {

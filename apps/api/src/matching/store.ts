@@ -5,6 +5,7 @@ import { sources } from "@app/db";
 import { eq } from "drizzle-orm";
 import type { db as Db } from "../db";
 import { readTable, type ReadOptions, type Table } from "./ingest";
+import type { FieldSuggestion } from "./mapping";
 
 export type Upload = {
   ownerId: string;
@@ -18,9 +19,14 @@ export type Upload = {
   readOptions: ReadOptions | null;
   /** What a person decided per field: a column, or null for "this file has no such column". */
   decisions: Record<string, string | null>;
-  /** An old file mapped onto a Business Central file: the target's id, and per target column a column of this file (or null). */
-  mapping: { target: string | null; fields: Record<string, string | null> };
+  /**
+   * An old file mapped onto the Business Central fields, per column of the file: what a person decided
+   * (a `fieldKey`, or null for "fills no field") and what the automatic mapping suggested.
+   */
+  mapping: FileMapping;
 };
+
+export type FileMapping = { fields: Record<string, string | null>; suggested: Record<string, FieldSuggestion> };
 
 export type UploadStore = {
   insert: (id: string, upload: Upload) => Promise<void>;
@@ -78,7 +84,7 @@ export const postgresStore = (db: typeof Db): UploadStore => ({
             createdAt: row.createdAt.toISOString(),
             readOptions: row.readOptions,
             decisions: row.decisions,
-            mapping: row.mapping,
+            mapping: { fields: row.mapping.fields ?? {}, suggested: row.mapping.suggested ?? {} },
           },
         ]);
       } catch (error) {

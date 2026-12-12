@@ -50,6 +50,13 @@
       "when": 1797080454046,
       "tag": "0006_source_mapping",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797081922880,
+      "tag": "0007_mapping_suggestions",
+      "breakpoints": true
     }
   ]
 }

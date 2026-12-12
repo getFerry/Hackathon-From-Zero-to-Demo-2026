@@ -1,52 +1,80 @@
-// The rows of the mapping screen, derived from an upload's columns and the decisions a person made.
+// The rows of the mapping screen: one per column of the old ERP file, each with the Business Central field
+// it fills (from any BC file of the project), from what a person decided and what the automatic mapping suggested.
 import type { ColumnOption } from "@app/ui/components/column-picker/ColumnPicker";
-import type { Field, UploadColumn } from "../matching/queries";
-import { FIELD_NAME, FIELD_REQUIRED, MAP_FIELDS, type Filter, type RowSort } from "./labels";
+import type { UploadColumn } from "../matching/queries";
+import type { Filter, RowSort } from "./labels";
+
+export type TargetFile = { id: string; filename: string; columns: { name: string; samples: string[] }[] };
+export type Suggestion = { field: string; score: number };
 
 export type MappedUpload = {
   upload_id: string;
   filename: string;
   columns: UploadColumn[];
-  /** A column per decided field; null = the file has no such column. */
-  decisions: Partial<Record<Field, string | null>>;
+  targets: TargetFile[];
+  /** Per column: the field key a person chose, or null for "fills no field". */
+  fields: Record<string, string | null>;
+  suggested: Record<string, Suggestion>;
 };
 
-/** todo: a column is suggested, a person has not approved it. open: nothing to suggest. */
+/** todo: suggested, waiting for a person. open: nothing suggested. */
 export type RowState = "todo" | "open" | "confirmed" | "absent";
-export type FieldRowData = { field: Field; column: string | null; state: RowState };
+export type ColumnRowData = {
+  name: string;
+  /** Values of the column in the old file. */
+  samples: string[];
+  field: string | null;
+  state: RowState;
+  score: number | null;
+};
 
-export const NO_COLUMN = "__absent__";
+/** A Business Central field, over all BC files of the project. */
+export type TargetField = { key: string; label: string; samples: string[] };
 
-const suggestedColumn = (info: MappedUpload, field: Field) =>
-  info.columns.find((c) => c.suggested_field === field)?.name ?? null;
+export const NO_FIELD = "__none__";
 
-export function fieldRows(info: MappedUpload): FieldRowData[] {
-  return MAP_FIELDS.map((field) => {
-    const decided = info.decisions[field];
-    if (decided === null) return { field, column: null, state: "absent" };
-    if (decided !== undefined) return { field, column: decided, state: "confirmed" };
-    const suggested = suggestedColumn(info, field);
-    return { field, column: suggested, state: suggested ? "todo" : "open" };
+/** Same key as the API's `fieldKey`. */
+const keyOf = (targetId: string, column: string) => `${targetId}:${column}`;
+
+export const targetFields = (info: MappedUpload): TargetField[] =>
+  info.targets.flatMap((target) =>
+    target.columns.map((field) => ({
+      key: keyOf(target.id, field.name),
+      label: `${target.filename} › ${field.name}`,
+      samples: field.samples,
+    })),
+  );
+
+export function columnRows(info: MappedUpload): ColumnRowData[] {
+  return info.columns.map((column): ColumnRowData => {
+    const base = { name: column.name, samples: column.samples };
+    const decided = info.fields[column.name];
+    if (decided === null) return { ...base, field: null, state: "absent", score: null };
+    if (decided !== undefined) return { ...base, field: decided, state: "confirmed", score: null };
+    const suggestion = info.suggested[column.name];
+    return suggestion
+      ? { ...base, field: suggestion.field, state: "todo", score: suggestion.score }
+      : { ...base, field: null, state: "open", score: null };
   });
 }
 
-export const isDone = (row: FieldRowData) => row.state === "confirmed" || row.state === "absent";
+export const isDone = (row: ColumnRowData) => row.state === "confirmed" || row.state === "absent";
 
-export function rowCounts(rows: readonly FieldRowData[]): Record<Filter, number> {
+export function rowCounts(rows: readonly ColumnRowData[]): Record<Filter, number> {
   const done = rows.filter(isDone).length;
   return { todo: rows.length - done, done, all: rows.length };
 }
 
-export const filterRows = (rows: readonly FieldRowData[], filter: Filter) =>
+export const filterRows = (rows: readonly ColumnRowData[], filter: Filter) =>
   rows.filter((row) => filter === "all" || isDone(row) === (filter === "done"));
 
-const attention = (row: FieldRowData) => (row.state === "open" && FIELD_REQUIRED[row.field] ? 0 : isDone(row) ? 2 : 1);
+const attention = (row: ColumnRowData) => (row.state === "todo" ? 0 : row.state === "open" ? 1 : 2);
 
-export function sortRows(rows: readonly FieldRowData[], sort: RowSort): FieldRowData[] {
-  const by: Record<RowSort, (a: FieldRowData, b: FieldRowData) => number> = {
-    field: () => 0,
-    name: (a, b) => FIELD_NAME[a.field].localeCompare(FIELD_NAME[b.field]),
-    attention: (a, b) => attention(a) - attention(b),
+export function sortRows(rows: readonly ColumnRowData[], sort: RowSort): ColumnRowData[] {
+  const by: Record<RowSort, (a: ColumnRowData, b: ColumnRowData) => number> = {
+    file: () => 0,
+    name: (a, b) => a.name.localeCompare(b.name),
+    attention: (a, b) => attention(a) - attention(b) || (a.score ?? 1) - (b.score ?? 1),
   };
   return [...rows].sort(by[sort]);
 }
@@ -54,20 +82,21 @@ export function sortRows(rows: readonly FieldRowData[], sort: RowSort): FieldRow
 /** The filter to show first: what is left to do, or everything when nothing is. */
 export const currentFilter = (filter: Filter | null, todo: number): Filter => filter ?? (todo > 0 ? "todo" : "all");
 
-/** The columns a field can take, suggested ones marked, each with the other fields it already fills. */
-export function pickerOptions(info: MappedUpload, rows: readonly FieldRowData[], field: Field): ColumnOption[] {
-  return info.columns.map((column) => ({
-    value: column.name,
-    label: column.name,
-    samples: column.samples.slice(0, 3).join(" · "),
-    suggested: column.suggested_field === field,
+/** The fields a column can fill, the suggested one marked, each with the other columns that already fill it. */
+export function pickerOptions(
+  info: MappedUpload,
+  fields: readonly TargetField[],
+  rows: readonly ColumnRowData[],
+  column: string,
+): ColumnOption[] {
+  return fields.map((field) => ({
+    value: field.key,
+    label: field.label,
+    samples: field.samples.slice(0, 3).join(" · "),
+    suggested: info.suggested[column]?.field === field.key,
     elsewhere: rows
-      .filter((r) => r.field !== field && r.column === column.name)
-      .map((r) => FIELD_NAME[r.field])
+      .filter((r) => r.name !== column && r.field === field.key)
+      .map((r) => r.name)
       .join(", "),
   }));
 }
-
-/** Columns that fill no field. */
-export const freeColumns = (info: MappedUpload, rows: readonly FieldRowData[]): UploadColumn[] =>
-  info.columns.filter((column) => !rows.some((r) => r.column === column.name));

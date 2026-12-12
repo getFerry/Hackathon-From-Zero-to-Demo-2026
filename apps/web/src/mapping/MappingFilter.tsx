@@ -10,7 +10,7 @@ interface MappingFilterProps {
 export function MappingFilter({ value, counts, onChange }: MappingFilterProps) {
   return (
     <Tabs value={value} onValueChange={(next) => onChange(next as Filter)}>
-      <TabsList variant="pill" size="md" aria-label="Show fields">
+      <TabsList variant="pill" size="md" aria-label="Show columns">
         {FILTERS.map((f) => (
           <TabsTrigger key={f} value={f} trailing={counts[f]}>
             {FILTER_LABEL[f]}

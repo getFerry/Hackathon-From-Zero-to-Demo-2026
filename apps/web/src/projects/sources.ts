@@ -11,8 +11,10 @@ export type SourceDto = {
   encoding: string;
   delimiter: string | null;
   to_check: number;
+  /** Columns of this old file decided, the ones suggested, and how many columns it has. */
   decided: number;
-  runnable: boolean;
+  suggested: number;
+  fields_total: number;
   created_at: string;
 };
 
