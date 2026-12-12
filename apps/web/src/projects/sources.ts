@@ -11,6 +11,8 @@ export type SourceDto = {
   encoding: string;
   delimiter: string | null;
   to_check: number;
+  decided: number;
+  runnable: boolean;
   created_at: string;
 };
 

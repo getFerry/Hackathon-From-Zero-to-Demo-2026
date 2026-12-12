@@ -10,7 +10,8 @@ import {
 import { useProject, useProjects } from "../projects/queries";
 
 /** Current project at the top of the project sidebar; opens to the other projects. */
-export function ProjectSwitcher() {
+/** `settings`: the list links to each project's settings, and the project-level shortcuts are left out. */
+export function ProjectSwitcher({ settings = false }: { settings?: boolean }) {
   const { id = "" } = useParams();
   const { data: project } = useProject(id);
   const { data: projects } = useProjects();
@@ -33,7 +34,7 @@ export function ProjectSwitcher() {
         </button>
       }
     >
-      {project && (
+      {project && !settings && (
         <>
           <DropdownMenuItem asChild>
             <Link to={`/projects/${id}/settings`}>
@@ -47,26 +48,30 @@ export function ProjectSwitcher() {
       <DropdownMenuLabel>Projects</DropdownMenuLabel>
       {projects?.map((p) => (
         <DropdownMenuItem key={p.id} asChild>
-          <Link to={`/projects/${p.id}`} aria-current={p.id === id ? "page" : undefined}>
+          <Link to={settings ? `/projects/${p.id}/settings` : `/projects/${p.id}`} aria-current={p.id === id ? "page" : undefined}>
             <Avatar name={p.name} size="xs" className="-mx-[2.5px]" />
             <span className="min-w-0 flex-1 truncate">{p.name}</span>
             {p.id === id && <CheckIcon className="size-4 shrink-0 text-accent" />}
           </Link>
         </DropdownMenuItem>
       ))}
-      <DropdownMenuSeparator />
-      <DropdownMenuItem asChild>
-        <Link to="/projects/new">
-          <PlusIcon className="size-[15px] text-muted" />
-          New project
-        </Link>
-      </DropdownMenuItem>
-      <DropdownMenuItem asChild>
-        <Link to="/projects">
-          <LayoutGridIcon className="size-[15px] text-muted" />
-          All projects
-        </Link>
-      </DropdownMenuItem>
+      {!settings && (
+        <>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem asChild>
+            <Link to="/projects/new">
+              <PlusIcon className="size-[15px] text-muted" />
+              New project
+            </Link>
+          </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <Link to="/projects">
+              <LayoutGridIcon className="size-[15px] text-muted" />
+              All projects
+            </Link>
+          </DropdownMenuItem>
+        </>
+      )}
     </DropdownMenu>
   );
 }

@@ -61,7 +61,7 @@ projectRoutes.get("/:id", async (c) => {
 projectRoutes.patch("/:id", async (c) => {
   const id = c.req.param("id");
   const parsed = updateProjectDto.safeParse(await c.req.json().catch(() => null));
-  if (!parsed.success) return c.json({ message: "Invalid status" }, 400);
+  if (!parsed.success) return c.json({ message: "Invalid update" }, 400);
   const [row] = UUID.test(id)
     ? await db
         .update(projects)

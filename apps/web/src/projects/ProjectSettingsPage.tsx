@@ -1,3 +1,4 @@
+import type { UpdateProjectDto } from "@app/dto";
 import { GitCompareIcon, Trash2Icon } from "lucide-react";
 import { useState, useTransition } from "react";
 import { Link, useNavigate, useParams } from "react-router";
@@ -17,22 +18,26 @@ import {
   SETTINGS_PAGE,
   SettingsRow,
   SettingsSection,
+  SettingsTextRow,
 } from "@app/ui/components/settings/SettingsSection";
 import { Spinner } from "@app/ui/components/spinner/Spinner";
 import { useToast } from "@app/ui/components/toast/Toast";
 import { PageTitle } from "../components/layout/PageTitle";
 import { StatusPill } from "./StatusPill";
 import { ERP_LABEL, formatDate, formatDay } from "./format";
-import { deleteProject, useProject } from "./queries";
+import { deleteProject, updateProject, useProject } from "./queries";
 
 export function ProjectSettingsPage() {
   const { id = "" } = useParams();
   const navigate = useNavigate();
   const toast = useToast();
-  const { data: project, isPending, error } = useProject(id);
+  const { data: project, isPending, error, reload } = useProject(id);
   const [pending, startTransition] = useTransition();
   const [failed, setFailed] = useState(false);
   const [removing, setRemoving] = useState(false);
+
+  const save = (change: UpdateProjectDto) =>
+    updateProject(id, change).then(reload, () => toast.error("Could not save the change. Try again."));
 
   if (isPending)
     return (
@@ -55,15 +60,14 @@ export function ProjectSettingsPage() {
 
   return (
     <main className={SETTINGS_PAGE}>
-      <PageTitle
-        title={project.name}
-        description={project.client}
-        badge={<StatusPill status={project.status} />}
-        back={{ href: "/projects", label: "Projects" }}
-      />
+      <PageTitle title="General" />
 
       <SettingsSection title="Details">
-        <SettingsRow label="Client">{project.client}</SettingsRow>
+        <SettingsTextRow label="Name" value={project.name} onSave={(name) => save({ name })} />
+        <SettingsTextRow label="Client" value={project.client} onSave={(client) => save({ client })} />
+        <SettingsRow label="Status">
+          <StatusPill status={project.status} />
+        </SettingsRow>
         <SettingsRow label="Target ERP">
           {ERP_LABEL[project.targetErp]}
         </SettingsRow>

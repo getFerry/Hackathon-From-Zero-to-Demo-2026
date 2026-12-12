@@ -59,6 +59,59 @@ function setup() {
   return { call, upload, startRun };
 }
 
+describe("run from several files", () => {
+  it("merges the files of a side and refuses one that cannot be mapped", async () => {
+    const { call, upload } = setup();
+    const id = async (side: "old" | "bc", csv: string) =>
+      ((await (await upload(side, csv)).json()) as { upload_id: string }).upload_id;
+    const [old1, old2, bc] = [await id("old", OLD_CSV), await id("old", OLD_CSV), await id("bc", BC_CSV)];
+    // "OMSCHR" is not recognised as a description by its name, so a person decides it
+    for (const old of [old1, old2]) {
+      await call(`/uploads/${old}/mapping`, { method: "PUT", json: { field: "description", column: "OMSCHR" } });
+    }
+    const start = (old_upload_ids: string[], bc_upload_ids: string[]) =>
+      call("/runs", { method: "POST", json: { old_upload_ids, bc_upload_ids } });
+    const ok = await start([old1, old2], [bc]);
+    assert.equal(ok.status, 200);
+    const { run_id } = (await ok.json()) as { run_id: string };
+    for (let i = 0; i < 100; i++) {
+      const status = (await (await call(`/runs/${run_id}`)).json()) as { status: string; counts: Record<string, number> };
+      if (status.status !== "running") {
+        assert.equal(Object.values(status.counts).reduce((a, b) => a + b, 0), 6); // 3 rows in each old file
+        break;
+      }
+      await new Promise((r) => setTimeout(r, 10));
+    }
+    assert.equal((await start([], [bc])).status, 422);
+    assert.equal((await start(["nope"], [bc])).status, 404);
+  });
+});
+
+describe("exports overview", () => {
+  it("lists a project's newest run with its export files", async () => {
+    const { call, upload } = setup();
+    const old = (await (await upload("old", OLD_CSV)).json()) as { upload_id: string };
+    const bc = (await (await upload("bc", BC_CSV)).json()) as { upload_id: string };
+    const none = (await (await call("/exports?project=p1")).json()) as { run_id: string | null };
+    assert.equal(none.run_id, null);
+    const started = await call("/runs", {
+      method: "POST",
+      json: { old_upload_id: old.upload_id, bc_upload_id: bc.upload_id, column_map: COLUMN_MAP, project_id: "p1" },
+    });
+    const { run_id } = (await started.json()) as { run_id: string };
+    for (let i = 0; i < 100; i++) {
+      const status = (await (await call(`/runs/${run_id}`)).json()) as { status: string };
+      if (status.status !== "running") break;
+      await new Promise((r) => setTimeout(r, 10));
+    }
+    const body = (await (await call("/exports?project=p1")).json()) as { run_id: string; files: { kind: string; names: string[]; total: number }[] };
+    assert.equal(body.run_id, run_id);
+    assert.deepEqual(body.files.map((f) => f.kind), ["crosswalk", "new_items"]);
+    assert.deepEqual(body.files[0]!.names, ["oud_nummer", "bc_nummer", "score"]);
+    assert.equal(((await (await call("/exports?project=other")).json()) as { run_id: unknown }).run_id, null);
+  });
+});
+
 describe("sources", () => {
   it("lists a project's files for their owner and removes them", async () => {
     const { call } = setup();

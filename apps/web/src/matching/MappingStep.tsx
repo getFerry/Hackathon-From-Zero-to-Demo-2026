@@ -44,6 +44,7 @@ export function MappingStep({ projectId, old, bc, onBack }: MappingStepProps) {
         const { run_id } = await startRun({
           old_upload_id: old.upload_id,
           bc_upload_id: bc.upload_id,
+          project_id: projectId,
           column_map: { old: oldMap, bc: bcMap },
         });
         navigate(`/projects/${projectId}/matching/${run_id}`);

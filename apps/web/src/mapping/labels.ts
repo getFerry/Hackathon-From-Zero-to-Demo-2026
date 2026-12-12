@@ -44,3 +44,12 @@ export const SORT_LABEL: Record<RowSort, string> = {
   name: "Field name",
   attention: "Needs attention first",
 };
+
+export const MODES = ["current", "all"] as const;
+export const MODE_LABEL: Record<(typeof MODES)[number], string> = { current: "Current file", all: "All files" };
+export const MODE_TEXT: Record<(typeof MODES)[number], string> = {
+  current: "Only the file you are looking at, against all files of the other system.",
+  all: "Every file with an item number and description, matched in one go.",
+};
+
+export const BUCKET_TEXT = { exists: "Exists", doubt: "In doubt", new: "New" } as const;

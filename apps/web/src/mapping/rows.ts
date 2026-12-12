@@ -1,6 +1,6 @@
 // The rows of the mapping screen, derived from an upload's columns and the decisions a person made.
 import type { ColumnOption } from "@app/ui/components/column-picker/ColumnPicker";
-import type { ColumnMap, Field, UploadColumn } from "../matching/queries";
+import type { Field, UploadColumn } from "../matching/queries";
 import { FIELD_NAME, FIELD_REQUIRED, MAP_FIELDS, type Filter, type RowSort } from "./labels";
 
 export type MappedUpload = {
@@ -53,16 +53,6 @@ export function sortRows(rows: readonly FieldRowData[], sort: RowSort): FieldRow
 
 /** The filter to show first: what is left to do, or everything when nothing is. */
 export const currentFilter = (filter: Filter | null, todo: number): Filter => filter ?? (todo > 0 ? "todo" : "all");
-
-/** The column map a run needs: every field that has a column, approved or suggested. */
-export function columnMap(info: MappedUpload): ColumnMap {
-  const map: ColumnMap = {};
-  for (const row of fieldRows(info)) if (row.column) map[row.field] = row.column;
-  return map;
-}
-
-export const isRunnable = (info: MappedUpload | undefined) =>
-  info !== undefined && (Object.keys(FIELD_REQUIRED) as Field[]).every((f) => !FIELD_REQUIRED[f] || columnMap(info)[f]);
 
 /** The columns a field can take, suggested ones marked, each with the other fields it already fills. */
 export function pickerOptions(info: MappedUpload, rows: readonly FieldRowData[], field: Field): ColumnOption[] {

@@ -18,11 +18,13 @@ export type Upload = {
   readOptions: ReadOptions | null;
   /** What a person decided per field: a column, or null for "this file has no such column". */
   decisions: Record<string, string | null>;
+  /** An old file mapped onto a Business Central file: the target's id, and per target column a column of this file (or null). */
+  mapping: { target: string | null; fields: Record<string, string | null> };
 };
 
 export type UploadStore = {
   insert: (id: string, upload: Upload) => Promise<void>;
-  update: (id: string, change: Pick<Upload, "readOptions"> | Pick<Upload, "decisions">) => Promise<void>;
+  update: (id: string, change: Partial<Pick<Upload, "readOptions" | "decisions" | "mapping">>) => Promise<void>;
   remove: (id: string) => Promise<void>;
   all: () => Promise<[string, Upload][]>;
 };
@@ -46,6 +48,7 @@ export const postgresStore = (db: typeof Db): UploadStore => ({
       raw: Buffer.from(up.raw),
       readOptions: up.readOptions,
       decisions: up.decisions,
+      mapping: up.mapping,
       createdAt: new Date(up.createdAt),
     });
   },
@@ -75,6 +78,7 @@ export const postgresStore = (db: typeof Db): UploadStore => ({
             createdAt: row.createdAt.toISOString(),
             readOptions: row.readOptions,
             decisions: row.decisions,
+            mapping: row.mapping,
           },
         ]);
       } catch (error) {

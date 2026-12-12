@@ -2,13 +2,19 @@
 // else's upload or run is a 404, like projects. Both live in memory (see run.ts).
 
 import { Hono, type MiddlewareHandler } from "hono";
-import { IngestError, readTable, suggestField, type Table } from "./ingest";
+import { IngestError, readTable, type Table } from "./ingest";
 import { DECISIONS, Run, type DecisionInput } from "./run";
+import { isRunnable, mergeTables, resolveMap, suggestMap, MAP_FIELDS } from "./mapping";
 import { memoryOnly, type Upload, type UploadStore } from "./store";
 import type { Bucket } from "./types";
 
 type Env = { Variables: { userId: string } };
-const MAP_FIELDS: readonly string[] = ["number", "description", "ean", "unit", "weight", "category", "vendor"];
+type ExportKind = "crosswalk" | "new_items";
+const EXPORT_FILES: Record<ExportKind, { filename: string }> = {
+  crosswalk: { filename: "koppeltabel.csv" },
+  new_items: { filename: "nieuwe_artikelen.csv" },
+};
+
 
 const BUCKETS: readonly string[] = ["exists", "doubt", "new"];
 const isBucket = (value: unknown): value is Bucket => typeof value === "string" && BUCKETS.includes(value);
@@ -16,6 +22,8 @@ const asRecord = (value: unknown): Record<string, unknown> =>
   value && typeof value === "object" && !Array.isArray(value) ? (value as Record<string, unknown>) : {};
 
 function describe(id: string, up: Upload) {
+  const suggested = suggestMap(up.table);
+  const fieldOf = (name: string) => MAP_FIELDS.find((field) => suggested[field] === name) ?? null;
   return {
     upload_id: id,
     filename: up.filename,
@@ -25,7 +33,7 @@ function describe(id: string, up: Upload) {
     columns: up.table.names.map((name, i) => ({
       name,
       samples: up.table.rows.slice(0, 3).map((r) => r[i]),
-      suggested_field: suggestField(name),
+      suggested_field: fieldOf(name),
     })),
     report: up.table.report,
     decisions: up.decisions,
@@ -45,6 +53,10 @@ function source(id: string, up: Upload) {
     encoding: up.table.encoding,
     delimiter: up.table.delimiter,
     to_check: toCheck(up.table),
+    /** Fields a person has decided: approved with a column, or marked as absent. */
+    decided: Object.keys(up.decisions).length,
+    /** Item number and description both have a column, so the file can go into a run. */
+    runnable: isRunnable(resolveMap(up)),
     created_at: up.createdAt,
   };
 }
@@ -58,9 +70,10 @@ export function matchingRoutes(
   const routes = new Hono<Env>();
   const uploads = new Map<string, Upload>(stored);
   const runs = new Map<string, Run>();
+  const runProjects = new Map<string, string>();
 
   // Only our own paths: this router is mounted under /api next to the auth and project routes.
-  for (const path of ["/upload", "/uploads/*", "/sources", "/runs", "/runs/*"]) routes.use(path, guard);
+  for (const path of ["/upload", "/uploads/*", "/sources", "/exports", "/runs", "/runs/*"]) routes.use(path, guard);
 
   const upload = (id: string, userId: string) => {
     const found = uploads.get(id);
@@ -90,6 +103,7 @@ export function matchingRoutes(
         createdAt: new Date().toISOString(),
         readOptions: null,
         decisions: {},
+        mapping: { target: null, fields: {} },
       };
       await store.insert(id, entry);
       uploads.set(id, entry);
@@ -169,6 +183,21 @@ export function matchingRoutes(
   routes.post("/runs", async (c) => {
     const userId = c.get("userId");
     const body = asRecord(await c.req.json().catch(() => null));
+    if (Array.isArray(body.old_upload_ids) && Array.isArray(body.bc_upload_ids)) {
+      // files named by id: each file's columns come from what was decided about it
+      const side = (ids: unknown[]) => ids.map((id) => upload(String(id), userId));
+      const [olds, bcs] = [side(body.old_upload_ids), side(body.bc_upload_ids)];
+      if ([...olds, ...bcs].some((up) => !up)) return c.json({ message: "upload niet gevonden" }, 404);
+      const parts = [olds, bcs].map((ups) => ups.map((up) => ({ table: up!.table, map: resolveMap(up!) })));
+      if (parts.some((items) => items.length === 0 || items.some((i) => !isRunnable(i.map))))
+        return c.json({ message: "elk bestand heeft een kolom voor artikelnummer en omschrijving nodig" }, 422);
+      const [oldSide, bcSide] = parts.map((items) => mergeTables(items)) as [ReturnType<typeof mergeTables>, ReturnType<typeof mergeTables>];
+      const started = Run.start(userId, oldSide.table, bcSide.table, { old: oldSide.map, bc: bcSide.map });
+      const id = crypto.randomUUID().replaceAll("-", "").slice(0, 12);
+      runs.set(id, started);
+      if (typeof body.project_id === "string") runProjects.set(id, body.project_id);
+      return c.json({ run_id: id });
+    }
     const old = upload(String(body.old_upload_id ?? ""), userId);
     const bc = upload(String(body.bc_upload_id ?? ""), userId);
     if (!old || !bc) return c.json({ message: "upload niet gevonden" }, 404);
@@ -180,6 +209,7 @@ export function matchingRoutes(
       });
       const id = crypto.randomUUID().replaceAll("-", "").slice(0, 12);
       runs.set(id, started);
+      if (typeof body.project_id === "string") runProjects.set(id, body.project_id);
       return c.json({ run_id: id });
     } catch (error) {
       if (error instanceof IngestError) return c.json({ message: error.message }, 422);
@@ -230,12 +260,25 @@ export function matchingRoutes(
     return c.json({ affected: found.bulkConfirm(bucket, minScore) });
   });
 
+  // The export files of a project's newest run, each with its first rows: the Export page's overview.
+  routes.get("/exports", (c) => {
+    const project = c.req.query("project");
+    const userId = c.get("userId");
+    const [runId, found] = [...runs].reverse().find(([id, r]) => r.ownerId === userId && runProjects.get(id) === project) ?? [];
+    if (!runId || !found) return c.json({ run_id: null, status: null, files: [] });
+    const files = found.status !== "done" ? [] : (Object.keys(EXPORT_FILES) as ExportKind[]).map((kind) => {
+      const [names = [], ...rows] = found.exportRows(kind);
+      return { kind, filename: EXPORT_FILES[kind].filename, names, total: rows.length, rows: rows.slice(0, 5) };
+    });
+    return c.json({ run_id: runId, status: found.status, files });
+  });
+
   routes.get("/runs/:id/export", (c) => {
     const found = run(c.req.param("id"), c.get("userId"));
     if (!found) return c.json({ message: "run niet gevonden" }, 404);
     const kind = c.req.query("kind") ?? "crosswalk";
     if (kind !== "crosswalk" && kind !== "new_items") return c.json({ message: "kind moet crosswalk of new_items zijn" }, 422);
-    const name = kind === "crosswalk" ? "koppeltabel.csv" : "nieuwe_artikelen.csv";
+    const name = EXPORT_FILES[kind].filename;
     return c.body(found.export(kind), 200, {
       "Content-Type": "text/csv; charset=utf-8",
       "Content-Disposition": `attachment; filename="${name}"`,

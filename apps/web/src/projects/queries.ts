@@ -27,7 +27,7 @@ export function useGet<T>(path: string | null) {
 }
 
 export const useProjects = () => useGet<ProjectDto[]>("/projects");
-export const useProject = (id: string) => useGet<ProjectDto>(`/projects/${id}`);
+export const useProject = (id: string) => useGet<ProjectDto>(id ? `/projects/${id}` : null);
 
 export const createProject = (body: CreateProjectDto) => api<ProjectDto>("/projects", { method: "POST", body });
 export const deleteProject = (id: string) => api<void>(`/projects/${id}`, { method: "DELETE" });

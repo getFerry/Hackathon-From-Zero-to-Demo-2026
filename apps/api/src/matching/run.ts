@@ -88,6 +88,11 @@ export class Run {
   }
 
   export(kind: "crosswalk" | "new_items"): string {
+    return csv(this.exportRows(kind));
+  }
+
+  /** The rows of an export file, header first. */
+  exportRows(kind: "crosswalk" | "new_items"): string[][] {
     if (kind === "crosswalk") {
       const rows = [["oud_nummer", "bc_nummer", "score"]];
       for (const item of this.items) {
@@ -96,7 +101,7 @@ export class Run {
         const chosen = item.candidates.find((c) => c.bc_no === d.bc_no);
         rows.push([item.old_key, d.bc_no ?? "", chosen ? String(chosen.score) : ""]);
       }
-      return csv(rows);
+      return rows;
     }
     const rows = [["oud_nummer", "omschrijving", "ean", "eenheid"]];
     for (const item of this.items) {
@@ -104,7 +109,7 @@ export class Run {
       const isNew = d ? d.decision === "reject" || d.decision === "new" : item.bucket === "new";
       if (isNew) rows.push([item.old.number, item.old.description, item.old.ean ?? "", item.old.unit ?? ""]);
     }
-    return csv(rows);
+    return rows;
   }
 
   metrics(): Metrics {

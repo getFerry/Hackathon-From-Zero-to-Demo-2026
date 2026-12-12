@@ -1,0 +1,1 @@
+ALTER TABLE "sources" ADD COLUMN "mapping" jsonb DEFAULT '{"target":null,"fields":{}}'::jsonb NOT NULL;

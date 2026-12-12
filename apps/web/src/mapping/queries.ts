@@ -12,3 +12,7 @@ export const decideField = (uploadId: string, field: Field, column: string | nul
 
 export const clearField = (uploadId: string, field: Field) =>
   api<MappedUpload>(`/uploads/${uploadId}/mapping`, { method: "PUT", body: { field, clear: true } });
+
+/** A run from files named by id: each file's columns come from what was decided about it. */
+export const startRunWith = (body: { old_upload_ids: string[]; bc_upload_ids: string[]; project_id: string }) =>
+  api<{ run_id: string }>("/runs", { method: "POST", body });

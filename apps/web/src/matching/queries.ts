@@ -84,6 +84,7 @@ export const reparse = (uploadId: string, body: ReparseOptions) =>
 export const startRun = (body: {
   old_upload_id: string;
   bc_upload_id: string;
+  project_id?: string;
   column_map: { old: ColumnMap; bc: ColumnMap };
 }) => api<{ run_id: string }>("/runs", { method: "POST", body });
 
