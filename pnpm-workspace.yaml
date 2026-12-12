@@ -1,0 +1,8 @@
+packages:
+  - apps/api
+  - apps/web
+  - apps/shared/*
+
+# Dependencies allowed to run install scripts (pnpm denies all others).
+allowBuilds:
+  esbuild: true

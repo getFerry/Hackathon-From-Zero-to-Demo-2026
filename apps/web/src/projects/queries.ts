@@ -1,0 +1,26 @@
+import type { CreateProjectDto, ProjectDto } from "@app/dto";
+import { useEffect, useState } from "react";
+import { api } from "../lib/api";
+
+/** Fetches on mount (and when `path` changes), so every screen shows fresh data after create/delete. */
+function useGet<T>(path: string) {
+  const [state, setState] = useState<{ path: string; data?: T; error?: unknown }>({ path });
+  useEffect(() => {
+    let live = true;
+    api<T>(path).then(
+      (data) => live && setState({ path, data }),
+      (error) => live && setState({ path, error }),
+    );
+    return () => {
+      live = false;
+    };
+  }, [path]);
+  const current = state.path === path ? state : { path };
+  return { data: current.data, error: current.error, isPending: !current.data && !current.error };
+}
+
+export const useProjects = () => useGet<ProjectDto[]>("/projects");
+export const useProject = (id: string) => useGet<ProjectDto>(`/projects/${id}`);
+
+export const createProject = (body: CreateProjectDto) => api<ProjectDto>("/projects", { method: "POST", body });
+export const deleteProject = (id: string) => api<void>(`/projects/${id}`, { method: "DELETE" });

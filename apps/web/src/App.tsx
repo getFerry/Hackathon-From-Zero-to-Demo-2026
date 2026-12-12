@@ -4,7 +4,9 @@ import { authClient } from "./auth/auth-client";
 import { ForgotPasswordPage } from "./auth/ForgotPasswordPage";
 import { LoginPage } from "./auth/LoginPage";
 import { HomeLayout, SettingsLayout } from "./layouts/Layouts";
-import { HomePage } from "./pages/HomePage";
+import { ProjectPage } from "./projects/ProjectPage";
+import { NewProjectPage } from "./projects/NewProjectPage";
+import { ProjectsPage } from "./projects/ProjectsPage";
 import { AccountSettingsPage } from "./settings/AccountSettingsPage";
 
 /** Sends visitors without a session to /login, remembering where they were going. */
@@ -38,8 +40,11 @@ export function App() {
           </RequireAuth>
         }
       >
+        <Route path="projects/new" element={<NewProjectPage />} />
         <Route element={<HomeLayout />}>
-          <Route index element={<HomePage />} />
+          <Route index element={<Navigate to="/projects" replace />} />
+          <Route path="projects" element={<ProjectsPage />} />
+          <Route path="projects/:id" element={<ProjectPage />} />
         </Route>
         <Route path="settings" element={<SettingsLayout />}>
           <Route index element={<Navigate to="account" replace />} />

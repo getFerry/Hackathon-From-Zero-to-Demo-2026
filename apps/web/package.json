@@ -9,8 +9,8 @@
     "typecheck": "tsc -p ."
   },
   "dependencies": {
-    "@app/dto": "*",
-    "@app/ui": "*",
+    "@app/dto": "workspace:*",
+    "@app/ui": "workspace:*",
     "@tailwindcss/vite": "^4.3.5",
     "better-auth": "^1.7.30",
     "react": "^19.3.1",

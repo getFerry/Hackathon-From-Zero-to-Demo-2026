@@ -1,17 +1,13 @@
 {
   "name": "zero-to-demo",
   "private": true,
-  "workspaces": [
-    "apps/api",
-    "apps/web",
-    "apps/shared/*"
-  ],
+  "packageManager": "pnpm@10.33.0",
   "scripts": {
     "infra": "docker compose up -d",
-    "dev:api": "npm run dev -w @app/api",
-    "dev:web": "npm run dev -w @app/web",
+    "dev:api": "pnpm --filter @app/api dev",
+    "dev:web": "pnpm --filter @app/web dev",
     "dev:worker": "cd apps/worker && python main.py",
-    "typecheck": "npm run typecheck --workspaces --if-present"
+    "typecheck": "pnpm -r --if-present typecheck"
   },
   "devDependencies": {
     "@types/react": "^19.3.3",

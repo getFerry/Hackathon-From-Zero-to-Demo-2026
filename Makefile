@@ -9,7 +9,7 @@ help:
 	@awk 'BEGIN {FS = ":.*## "} /^[a-zA-Z_-]+:.*## / {printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
 doctor: ## Check required tools
-	@for tool in node npm python3 docker; do command -v $$tool >/dev/null || echo "MISSING: $$tool"; done
+	@for tool in node pnpm python3 docker; do command -v $$tool >/dev/null || echo "MISSING: $$tool"; done
 	@docker info >/dev/null 2>&1 || echo "WARNING: the Docker daemon is not running"
 	@echo "doctor done"
 
@@ -18,7 +18,7 @@ setup: install env up migrate seed ## First-time setup
 	@echo "Ready. Start the apps with: make dev"
 
 install: ## Install node + python deps
-	npm install
+	pnpm install
 	python3 -m venv $(VENV)
 	$(VENV)/bin/pip install -q -r apps/worker/requirements.txt
 
@@ -44,16 +44,16 @@ psql: ## Open psql in the db container
 	$(COMPOSE) exec db sh -c 'psql -U $$POSTGRES_USER -d $$POSTGRES_DB'
 
 seed: ## Create the dev user (dev@portus.dev / password123)
-	npm run seed -w @app/api
+	pnpm --filter @app/api seed
 
 migrate: ## Apply drizzle migrations
-	npm run migrate -w @app/db
+	pnpm --filter @app/db migrate
 
 generate: ## Generate drizzle migration from schema changes
-	npm run generate -w @app/db
+	pnpm --filter @app/db generate
 
 studio: ## Open drizzle studio
-	npm run studio -w @app/db
+	pnpm --filter @app/db studio
 
 start: up migrate dev ## Infra + migrate + apps
 
@@ -61,19 +61,19 @@ dev: ## Run api + web
 	$(MAKE) -j2 api web
 
 web: ## Run web
-	npm run dev:web
+	pnpm dev:web
 
 api: ## Run api
-	npm run dev:api
+	pnpm dev:api
 
 worker: ## Run python worker
 	cd apps/worker && .venv/bin/python main.py
 
 typecheck: ## Typecheck all workspaces
-	npm run typecheck
+	pnpm typecheck
 
 build: ## Build web
-	npm run build -w @app/web
+	pnpm --filter @app/web build
 
 ci: typecheck build ## What CI runs
 

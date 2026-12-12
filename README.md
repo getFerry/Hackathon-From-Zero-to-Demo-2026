@@ -14,7 +14,7 @@ cd api && python -m venv .venv && .venv/Scripts/activate && pip install -r requi
 MOCK=1 uvicorn app.main:app --reload --port 8000
 pytest
 
-cd web && npm install && npm run dev   # http://localhost:5173
+cd web && pnpm install && pnpm dev   # http://localhost:5173
 ```
 
 Het formaat tussen frontend en API staat in [docs/CONTRACT.md](docs/CONTRACT.md).

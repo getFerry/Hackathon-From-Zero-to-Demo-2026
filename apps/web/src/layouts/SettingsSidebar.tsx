@@ -9,7 +9,7 @@ export function SettingsSidebar() {
   return (
     <nav aria-label="Settings" className="hidden h-full w-64 shrink-0 flex-col gap-5.5 p-2 pr-4 md:flex">
       <BaseButton asChild variant="ghost" size="sm" iconLeft={<ArrowLeftIcon />} className="w-fit">
-        <Link to="/">Home</Link>
+        <Link to="/projects">Projects</Link>
       </BaseButton>
       <NavSection title="Personal">
         <SidebarNavButton

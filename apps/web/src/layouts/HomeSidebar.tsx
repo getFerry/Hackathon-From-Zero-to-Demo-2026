@@ -1,4 +1,4 @@
-import { HomeIcon } from "lucide-react";
+import { FolderIcon, FolderOpenIcon } from "lucide-react";
 import { useLocation } from "react-router";
 import { authClient } from "../auth/auth-client";
 import { SidebarNavButton } from "./SidebarNavButton";
@@ -17,7 +17,13 @@ export function HomeSidebar() {
     >
       <div className="min-w-0 text-[15px] font-semibold tracking-tight md:p-2">Portus</div>
       <div className="hidden min-h-0 flex-1 flex-col gap-0.5 overflow-y-auto md:flex md:p-2">
-        <SidebarNavButton href="/" label="Home" icon={HomeIcon} current={pathname === "/"} />
+        <SidebarNavButton
+          href="/projects"
+          label="Projects"
+          icon={FolderIcon}
+          currentIcon={FolderOpenIcon}
+          current={pathname.startsWith("/projects")}
+        />
       </div>
       <div className="flex items-center gap-2 md:flex-col md:items-stretch md:px-2">
         {data && <UserMenu name={data.user.name} email={data.user.email} image={data.user.image} />}

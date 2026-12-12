@@ -1,6 +1,8 @@
 import {
   boolean,
+  date,
   index,
+  pgEnum,
   pgTable,
   text,
   timestamp,
@@ -83,3 +85,24 @@ export const verifications = pgTable("verification", {
   createdAt: timestamp("created_at").notNull().defaultNow(),
   updatedAt: timestamp("updated_at").notNull().defaultNow(),
 });
+
+export const targetErp = pgEnum("target_erp", ["business_central"]);
+export const projectStatus = pgEnum("project_status", ["draft", "active", "archived"]);
+
+export const projects = pgTable(
+  "projects",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    // every query on projects is scoped by owner
+    ownerId: text("owner_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    client: text("client").notNull(),
+    targetErp: targetErp("target_erp").notNull().default("business_central"),
+    status: projectStatus("status").notNull().default("draft"),
+    // calendar day (yyyy-mm-dd), no time zone
+    deadline: date("deadline", { mode: "string" }),
+    createdAt: timestamp("created_at", { precision: 3 }).notNull().defaultNow(),
+    updatedAt: timestamp("updated_at", { precision: 3 }).notNull().defaultNow().$onUpdate(() => new Date()),
+  },
+  (t) => [index("projects_owner_id_idx").on(t.ownerId)],
+);

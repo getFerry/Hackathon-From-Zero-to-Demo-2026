@@ -9,8 +9,8 @@
     "typecheck": "tsc -p ."
   },
   "dependencies": {
-    "@app/db": "*",
-    "@app/dto": "*",
+    "@app/db": "workspace:*",
+    "@app/dto": "workspace:*",
     "@hono/node-server": "^1.13.0",
     "better-auth": "^1.7.30",
     "hono": "^4.6.0"
