@@ -76,6 +76,22 @@ describe("sources", () => {
   });
 });
 
+describe("mapping decisions", () => {
+  it("keeps a decision per field and undoes it", async () => {
+    const { call, upload } = setup();
+    const { upload_id } = (await (await upload("old", OLD_CSV)).json()) as { upload_id: string };
+    const put = (json: unknown) => call(`/uploads/${upload_id}/mapping`, { method: "PUT", json });
+    const body = async (res: Response) => (await res.json()) as { decisions: Record<string, string | null> };
+    assert.deepEqual((await body(await put({ field: "ean", column: "BARCODE" }))).decisions, { ean: "BARCODE" });
+    assert.deepEqual((await body(await put({ field: "unit", column: null }))).decisions, { ean: "BARCODE", unit: null });
+    assert.deepEqual((await body(await put({ field: "ean", clear: true }))).decisions, { unit: null });
+    assert.equal((await put({ field: "ean", column: "nope" })).status, 400);
+    assert.equal((await put({ field: "colour", column: "NR" })).status, 400);
+    const again = await body(await call(`/uploads/${upload_id}`));
+    assert.deepEqual(again.decisions, { unit: null });
+  });
+});
+
 describe("upload", () => {
   it("returns columns with a suggested field and a cleaning report", async () => {
     const { upload } = setup();
