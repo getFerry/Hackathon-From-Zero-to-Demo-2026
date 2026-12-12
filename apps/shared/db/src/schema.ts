@@ -1,3 +1,4 @@
+import { sql } from "drizzle-orm";
 import {
   boolean,
   customType,
@@ -6,6 +7,7 @@ import {
   jsonb,
   pgEnum,
   pgTable,
+  primaryKey,
   text,
   timestamp,
   uuid,
@@ -26,6 +28,25 @@ export const documents = pgTable(
       "hnsw",
       t.embedding.op("vector_cosine_ops"),
     ),
+  ],
+);
+
+export const matchingArticleEmbeddings = pgTable(
+  "matching_article_embeddings",
+  {
+    ownerId: text("owner_id").notNull(),
+    model: text("model").notNull(),
+    contentHash: text("content_hash").notNull(),
+    side: text("side").notNull(),
+    embedding: vector("embedding", { dimensions: 1024 }).notNull(),
+    createdAt: timestamp("created_at").notNull().defaultNow(),
+  },
+  (t) => [
+    primaryKey({ columns: [t.ownerId, t.model, t.contentHash] }),
+    index("matching_article_embeddings_owner_model_side_idx").on(t.ownerId, t.model, t.side),
+    index("matching_article_embeddings_hnsw_idx")
+      .using("hnsw", t.embedding.op("vector_cosine_ops"))
+      .where(sql`side = 'bc'`),
   ],
 );
 

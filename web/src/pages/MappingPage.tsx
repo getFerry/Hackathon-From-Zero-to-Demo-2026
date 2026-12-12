@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Button } from "../components/Button";
 import { FIELDS, FIELD_LABELS, REQUIRED_FIELDS } from "../labels";
-import { type ColumnMap, type Field, type UploadInfo, startRun } from "../model";
+import { type ColumnMap, type Field, type UploadInfo, useStartRun } from "../model";
 
 interface MappingPageProps {
   old: UploadInfo;
@@ -57,22 +57,16 @@ function MapSide({ title, info, map, onChange }: MapSideProps) {
 export function MappingPage({ old, bc, onBack, onStarted }: MappingPageProps) {
   const [oldMap, setOldMap] = useState(() => initialMap(old));
   const [bcMap, setBcMap] = useState(() => initialMap(bc));
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const startRun = useStartRun();
+  const busy = startRun.isPending;
+  const error = startRun.error?.message ?? null;
   const ready = isComplete(oldMap) && isComplete(bcMap);
 
   async function start() {
-    setBusy(true);
-    setError(null);
-    try {
-      const { run_id } = await startRun({
-        old_upload_id: old.upload_id, bc_upload_id: bc.upload_id, column_map: { old: oldMap, bc: bcMap },
-      });
-      onStarted(run_id);
-    } catch (e) {
-      setError((e as Error).message);
-      setBusy(false);
-    }
+    const { run_id } = await startRun.mutateAsync({
+      old_upload_id: old.upload_id, bc_upload_id: bc.upload_id, column_map: { old: oldMap, bc: bcMap },
+    }).catch(() => ({ run_id: null }));
+    if (run_id) onStarted(run_id);
   }
 
   return (

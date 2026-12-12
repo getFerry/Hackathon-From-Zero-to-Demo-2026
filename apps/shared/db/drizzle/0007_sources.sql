@@ -8,6 +8,7 @@ CREATE TABLE "sources" (
 	"raw" "bytea" NOT NULL,
 	"read_options" jsonb,
 	"decisions" jsonb DEFAULT '{}'::jsonb NOT NULL,
+	"mapping" jsonb DEFAULT '{"fields":{},"suggested":{}}'::jsonb NOT NULL,
 	"created_at" timestamp (3) DEFAULT now() NOT NULL
 );
 --> statement-breakpoint

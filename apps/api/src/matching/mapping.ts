@@ -2,7 +2,7 @@
 
 import { suggestField, type Table } from "./ingest";
 
-export const MAP_FIELDS: readonly string[] = ["number", "description", "ean", "unit", "weight", "category", "vendor"];
+export const MAP_FIELDS: readonly string[] = ["number", "description", "ean", "unit", "weight", "category", "vendor", "vendor_article", "price", "price_unit"];
 
 type Mappable = { table: Table; decisions: Record<string, string | null> };
 export type FieldMap = Record<string, string>;

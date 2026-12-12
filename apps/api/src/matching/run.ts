@@ -6,6 +6,7 @@ import { matchArticles } from "./engine";
 import type { Table } from "./ingest";
 import { computeMetrics } from "./metrics";
 import { buildTruth, type Truth } from "./truth";
+import { addDeepSeekAdvice } from "./judge";
 import type { Bucket, DecisionKind, Item, Metrics } from "./types";
 
 export const DECISIONS = ["confirm", "reject", "new", "undo"] as const;
@@ -21,6 +22,8 @@ export class Run {
   status: RunStatus = "running";
   progress = 0;
   error: string | null = null;
+  /** Optional steps that were skipped; the run still finished with the deterministic result. */
+  warnings: string[] = [];
   seconds = 0;
   items: Item[] = [];
   truth: Truth | null = null;
@@ -42,7 +45,25 @@ export class Run {
   private async work(): Promise<void> {
     const start = performance.now();
     try {
-      const items = await matchArticles(this.old, this.bc, (fraction) => (this.progress = Math.min(fraction, 0.99)));
+      const embeddingsRequested = process.env.MATCHING_EMBEDDINGS_ENABLED === "1";
+      const embeddings = embeddingsRequested && Boolean(process.env.PERPLEXITY_API_KEY);
+      if (embeddingsRequested && !embeddings) {
+        this.warnings.push("Embeddings staan aan, maar PERPLEXITY_API_KEY ontbreekt: de matching draaide zonder semantische kandidaten.");
+      }
+      if (embeddings) this.progress = 0.02;
+      const items = await matchArticles(
+        this.old,
+        this.bc,
+        (fraction) => (this.progress = Math.min(embeddings ? 0.15 + fraction * 0.84 : fraction, 0.99)),
+        { embeddings, ownerId: embeddings ? this.ownerId : undefined, onWarning: (message) => this.warnings.push(message) },
+      );
+      try {
+        await addDeepSeekAdvice(items);
+      } catch (error) {
+        const reason = error instanceof Error ? error.message : String(error);
+        console.warn("DeepSeek-advies overgeslagen:", reason);
+        this.warnings.push(`DeepSeek-advies ontbreekt (deels): ${reason.slice(0, 200)}. De bakken en scores zijn niet beïnvloed.`);
+      }
       this.truth = buildTruth(this.old.map((a) => a.number), this.bc.map((a) => a.number));
       this.seconds = (performance.now() - start) / 1000;
       this.items = items;

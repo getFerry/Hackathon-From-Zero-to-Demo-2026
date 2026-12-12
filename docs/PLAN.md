@@ -70,9 +70,9 @@ Een standalone repo, vandaag van nul gebouwd: een React-frontend, een kleine Pyt
 | --- | --- | --- |
 | Frontend | Vite + React + Tailwind, tabel met kolomfilters | Charles' sterkste stack, snel te bouwen |
 | API en matching | Python (FastAPI), Polars voor inlezen, numpy voor cosine | Jonas' stack; 10 tot 30 duizend artikelen past in geheugen |
-| Embeddings | OpenAI-embeddingmodel via de sponsorcredits; fallback: meertalig sentence-transformers-model lokaal | Sponsor is OpenAI; lokaal als de credits of wifi tegenvallen |
-| LLM-scheidsrechter | Klein snel OpenAI-model met gestructureerde uitvoer (enum + één zin) | Alleen voor de grijze zone, gebatcht |
-| Opslag | SQLite: beslissingen, audit, scores | Geen infra, in één bestand |
+| Embeddings | Perplexity `pplx-embed-v2-context-0.6b`, 1024 dimensies, met pgvector-cache/HNSW | Batch-API; vectors per eigenaar en model opgeslagen |
+| LLM-scheidsrechter | DeepSeek met gestructureerde uitvoer (aanbeveling + uitleg) | Alleen advies bij twijfel; verandert geen score, bak of beslissing |
+| Opslag | PostgreSQL + pgvector voor embedding-cache; SQLite blijft het oorspronkelijke lokale plan | Vector-cache per eigenaar/model |
 | Voortgang | Server-Sent Events of simpele polling | Live voortgangsbalk tijdens het matchen |
 | Draaien | Lokaal op een laptop; reservevideo van de demo | Geen deploy-risico op het event |
 

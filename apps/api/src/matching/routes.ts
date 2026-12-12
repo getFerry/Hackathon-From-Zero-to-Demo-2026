@@ -253,7 +253,7 @@ export function matchingRoutes(
     const found = run(c.req.param("id"), c.get("userId"));
     if (!found) return c.json({ message: "run niet gevonden" }, 404);
     const body = { status: found.status, progress: Math.round(found.progress * 1000) / 1000, counts: found.counts() };
-    return c.json(found.error ? { ...body, error: found.error } : body);
+    return c.json({ ...body, ...(found.error ? { error: found.error } : {}), ...(found.warnings.length ? { warnings: found.warnings } : {}) });
   });
 
   routes.get("/runs/:id/results", (c) => {

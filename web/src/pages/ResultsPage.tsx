@@ -8,7 +8,7 @@ import { ReviewPanel } from "../components/ReviewPanel";
 import { RunProgress } from "../components/RunProgress";
 import { useHotkeys } from "../hooks/useHotkeys";
 import {
-  type Bucket, type Decision, type Item, bulkConfirm, postDecision, refreshRun, useMetrics, useResults, useRunStatus,
+  type Bucket, type Decision, type Item, useBulkConfirm, useDecide, useMetrics, useResults, useRunStatus,
 } from "../model";
 
 const EMPTY_ITEMS: Item[] = [];
@@ -30,35 +30,33 @@ export function ResultsPage({ runId }: { runId: string }) {
   const [bucket, setBucket] = useState<Bucket>("doubt");
   const { data: results } = useResults(runId, bucket);
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
+  const decideMutation = useDecide(runId);
+  const bulk = useBulkConfirm(runId);
+  const busy = decideMutation.isPending || bulk.isPending;
   const [error, setError] = useState<string | null>(null);
 
   const items = results?.items ?? EMPTY_ITEMS;
   const selected = items.find((i) => i.old_key === selectedKey) ?? items.at(0) ?? null;
 
   async function perform(action: () => Promise<unknown>, afterKey?: string | null) {
-    setBusy(true);
     setError(null);
     try {
       await action();
-      await refreshRun(runId);
       if (afterKey) setSelectedKey(afterKey);
     } catch (e) {
       setError((e as Error).message);
-    } finally {
-      setBusy(false);
     }
   }
 
   function decide(decision: Decision, bcNo?: string) {
     if (!selected || busy) return;
     const next = nextUndecidedKey(items, selected.old_key);
-    return perform(() => postDecision(runId, { old_key: selected.old_key, decision, bc_no: bcNo }), next);
+    return perform(() => decideMutation.mutateAsync({ old_key: selected.old_key, decision, bc_no: bcNo }), next);
   }
 
   function undo() {
     if (!selected || busy) return;
-    return perform(() => postDecision(runId, { old_key: selected.old_key, decision: "undo" }));
+    return perform(() => decideMutation.mutateAsync({ old_key: selected.old_key, decision: "undo" }));
   }
 
   function move(delta: number) {
@@ -83,7 +81,7 @@ export function ResultsPage({ runId }: { runId: string }) {
       </div>
       {bucket === "exists" && (
         <BulkBar items={items} busy={busy}
-          onConfirm={(minScore) => perform(() => bulkConfirm(runId, bucket, minScore))} />
+          onConfirm={(minScore) => perform(() => bulk.mutateAsync({ bucket, minScore }))} />
       )}
       {error && <p role="alert" className="text-sm text-bad">{error}</p>}
       <div className="grid gap-6 lg:grid-cols-5">

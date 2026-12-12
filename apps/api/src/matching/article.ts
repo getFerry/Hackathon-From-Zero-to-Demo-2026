@@ -11,6 +11,12 @@ export type Article = {
   description: string;
   eanRaw: string;
   unitRaw: string;
+  vendorArticle: string | null;
+  weightKg: number | null;
+  pricePerUnit: number | null;
+  priceUnitSpecified: boolean;
+  embeddingHash: string | null;
+  embedding: Float32Array | null;
   ean: string | null;
   unit: string | null;
   tokens: Token[];
@@ -35,6 +41,24 @@ const columnIndex = (table: Table, map: ColumnMap, field: string): number | null
 };
 
 const cell = (row: string[], idx: number | null) => (idx === null ? "" : (row[idx] ?? "").trim());
+
+function parseNumeric(value: string): number | null {
+  const cleaned = value.replace(/[^\d,.-]/g, "");
+  if (!cleaned || !/\d/.test(cleaned)) return null;
+  const decimal = cleaned.includes(",") && cleaned.includes(".")
+    ? (cleaned.lastIndexOf(",") > cleaned.lastIndexOf(".") ? cleaned.replaceAll(".", "").replace(",", ".") : cleaned.replaceAll(",", ""))
+    : cleaned.replace(",", ".");
+  const number = Number(decimal);
+  return Number.isFinite(number) ? number : null;
+}
+
+function weightFactor(name: string, values: string[]): number {
+  const header = name.toLowerCase();
+  if (/\bkg\b|kilogram/.test(header)) return 1;
+  if (/gram|\(g\)|\bg\b/.test(header)) return 0.001;
+  const known = values.map(parseNumeric).filter((n): n is number => n !== null && n > 0).sort((a, b) => a - b);
+  return known.length && known[Math.floor(known.length / 2)] > 20 ? 0.001 : 1;
+}
 
 /** Are the descriptions cut off at a fixed length? Then many articles have exactly that length. */
 export function detectCap(descriptions: string[]): number | null {
@@ -65,9 +89,11 @@ export function buildArticles(table: Table, map: ColumnMap): Article[] {
   for (const field of ["number", "description"]) {
     if (columnIndex(table, map, field) === null) throw new IngestError(`kolom voor '${field}' ontbreekt in de kolomkoppeling`);
   }
-  const idx = Object.fromEntries(["number", "description", "ean", "unit"].map((f) => [f, columnIndex(table, map, f)]));
+  const idx = Object.fromEntries(["number", "description", "ean", "unit", "vendor_article", "weight", "price", "price_unit"].map((f) => [f, columnIndex(table, map, f)]));
+  const weightIndex = idx.weight as number | null;
+  const weightScale = weightIndex === null ? 1 : weightFactor(table.names[weightIndex], table.rows.map((r) => cell(r, weightIndex)));
   const raws = table.rows
-    .map((r) => ({ number: cell(r, idx.number), description: cell(r, idx.description), ean: cell(r, idx.ean), unit: cell(r, idx.unit) }))
+    .map((r) => ({ number: cell(r, idx.number), description: cell(r, idx.description), ean: cell(r, idx.ean), unit: cell(r, idx.unit), vendorArticle: cell(r, idx.vendor_article), weight: cell(r, idx.weight), price: cell(r, idx.price), priceUnit: cell(r, idx.price_unit) }))
     .filter((r) => r.number && r.description);
   const cap = detectCap(raws.map((r) => r.description));
   const seen = new Map<string, number>();
@@ -82,6 +108,12 @@ export function buildArticles(table: Table, map: ColumnMap): Article[] {
       description: raw.description,
       eanRaw: raw.ean,
       unitRaw: raw.unit,
+      vendorArticle: raw.vendorArticle.toLocaleLowerCase().replace(/\s+/g, " ").replace(/^0+(?=\d)/, "").length >= 3 ? raw.vendorArticle.toLocaleLowerCase().replace(/\s+/g, " ") : null,
+      weightKg: (parseNumeric(raw.weight) ?? 0) > 0 ? parseNumeric(raw.weight)! * weightScale : null,
+      pricePerUnit: (parseNumeric(raw.price) ?? 0) > 0 ? parseNumeric(raw.price)! / Math.max(parseNumeric(raw.priceUnit) ?? 1, 1) : null,
+      priceUnitSpecified: Boolean(raw.priceUnit && parseNumeric(raw.priceUnit)),
+      embeddingHash: null,
+      embedding: null,
       ean: normalizeEan(raw.ean)[0],
       unit: config.UNITS[raw.unit.toLowerCase().replace(/\.$/, "")] ?? null,
       tokens,
