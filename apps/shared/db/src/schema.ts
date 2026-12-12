@@ -1,7 +1,9 @@
 import {
   boolean,
+  customType,
   date,
   index,
+  jsonb,
   pgEnum,
   pgTable,
   text,
@@ -105,4 +107,29 @@ export const projects = pgTable(
     updatedAt: timestamp("updated_at", { precision: 3 }).notNull().defaultNow().$onUpdate(() => new Date()),
   },
   (t) => [index("projects_owner_id_idx").on(t.ownerId)],
+);
+
+const bytea = customType<{ data: Buffer }>({ dataType: () => "bytea" });
+
+export const sourceSide = pgEnum("source_side", ["old", "bc"]);
+
+/** An uploaded export: the raw file, plus what a person decided about its columns. */
+export const sources = pgTable(
+  "sources",
+  {
+    // short hex id, the one the matching runs refer to
+    id: text("id").primaryKey(),
+    ownerId: text("owner_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+    // null for a file uploaded outside a project
+    projectId: uuid("project_id").references(() => projects.id, { onDelete: "cascade" }),
+    side: sourceSide("side").notNull(),
+    filename: text("filename").notNull(),
+    raw: bytea("raw").notNull(),
+    // the encoding / delimiter a person picked when re-reading the file
+    readOptions: jsonb("read_options").$type<{ encoding?: string | null; delimiter?: string | null; hasHeader?: boolean }>(),
+    // field -> column, or null for "this file has no such column"
+    decisions: jsonb("decisions").$type<Record<string, string | null>>().notNull().default({}),
+    createdAt: timestamp("created_at", { precision: 3 }).notNull().defaultNow(),
+  },
+  (t) => [index("sources_project_id_idx").on(t.projectId)],
 );
