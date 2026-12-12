@@ -296,9 +296,11 @@ export function clean(records: string[][], hasHeader = true): { names: string[];
 
 // --- reading ---------------------------------------------------------------------------------
 
+export type ReadOptions = { encoding?: string | null; delimiter?: string | null; hasHeader?: boolean };
+
 export async function readTable(
   raw: Uint8Array,
-  options: { encoding?: string | null; delimiter?: string | null; hasHeader?: boolean } = {},
+  options: ReadOptions = {},
 ): Promise<Table> {
   const { encoding, delimiter, hasHeader = true } = options;
   if (!raw.length) throw new IngestError("het bestand is leeg");

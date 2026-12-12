@@ -59,6 +59,39 @@ function setup() {
   return { call, upload, startRun };
 }
 
+describe("sources", () => {
+  it("lists a project's files for their owner and removes them", async () => {
+    const { call } = setup();
+    const form = new FormData();
+    form.set("file", new File([BC_CSV], "bc.csv"));
+    const { upload_id } = (await (await call("/upload?side=bc&project=p1", { method: "POST", body: form })).json()) as { upload_id: string };
+    const list = async (project: string, user?: string) =>
+      (await (await call(`/sources?project=${project}`, { user })).json()) as { id: string; rows: number }[];
+    assert.deepEqual((await list("p1")).map((s) => [s.id, s.rows]), [[upload_id, 3]]);
+    assert.deepEqual(await list("p2"), []);
+    assert.deepEqual(await list("p1", "other"), []);
+    assert.equal((await call(`/uploads/${upload_id}`, { method: "DELETE", user: "other" })).status, 404);
+    assert.equal((await call(`/uploads/${upload_id}`, { method: "DELETE" })).status, 204);
+    assert.deepEqual(await list("p1"), []);
+  });
+});
+
+describe("mapping decisions", () => {
+  it("keeps a decision per field and undoes it", async () => {
+    const { call, upload } = setup();
+    const { upload_id } = (await (await upload("old", OLD_CSV)).json()) as { upload_id: string };
+    const put = (json: unknown) => call(`/uploads/${upload_id}/mapping`, { method: "PUT", json });
+    const body = async (res: Response) => (await res.json()) as { decisions: Record<string, string | null> };
+    assert.deepEqual((await body(await put({ field: "ean", column: "BARCODE" }))).decisions, { ean: "BARCODE" });
+    assert.deepEqual((await body(await put({ field: "unit", column: null }))).decisions, { ean: "BARCODE", unit: null });
+    assert.deepEqual((await body(await put({ field: "ean", clear: true }))).decisions, { unit: null });
+    assert.equal((await put({ field: "ean", column: "nope" })).status, 400);
+    assert.equal((await put({ field: "colour", column: "NR" })).status, 400);
+    const again = await body(await call(`/uploads/${upload_id}`));
+    assert.deepEqual(again.decisions, { unit: null });
+  });
+});
+
 describe("upload", () => {
   it("returns columns with a suggested field and a cleaning report", async () => {
     const { upload } = setup();

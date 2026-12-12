@@ -2,11 +2,12 @@ import type { CreateProjectDto, ProjectDto, UpdateProjectDto } from "@app/dto";
 import { useEffect, useState } from "react";
 import { api } from "../lib/api";
 
-/** Fetches on mount (and when `path` changes), so every screen shows fresh data after create/delete. */
-function useGet<T>(path: string) {
-  const [state, setState] = useState<{ path: string; data?: T; error?: unknown }>({ path });
+/** Fetches on mount (and when `path` changes), so every screen shows fresh data after create/delete. A null path fetches nothing. */
+export function useGet<T>(path: string | null) {
+  const [state, setState] = useState<{ path: string | null; data?: T; error?: unknown }>({ path });
   const [reloads, setReloads] = useState(0);
   useEffect(() => {
+    if (path === null) return;
     let live = true;
     api<T>(path).then(
       (data) => live && setState({ path, data }),
@@ -20,7 +21,7 @@ function useGet<T>(path: string) {
   return {
     data: current.data,
     error: current.error,
-    isPending: !current.data && !current.error,
+    isPending: path !== null && !current.data && !current.error,
     reload: () => setReloads((n) => n + 1),
   };
 }

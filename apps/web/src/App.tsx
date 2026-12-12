@@ -3,13 +3,15 @@ import { Navigate, Outlet, Route, Routes, useLocation } from "react-router";
 import { authClient } from "./auth/auth-client";
 import { ForgotPasswordPage } from "./auth/ForgotPasswordPage";
 import { LoginPage } from "./auth/LoginPage";
+import { MappingPage } from "./mapping/MappingPage";
 import { MatchingPage } from "./matching/MatchingPage";
 import { RunPage } from "./matching/RunPage";
 import { HomeLayout, SettingsLayout } from "./layouts/Layouts";
 import { ProjectLayout } from "./layouts/Layouts";
-import { ProjectPage } from "./projects/ProjectPage";
+import { ProjectSettingsPage } from "./projects/ProjectSettingsPage";
 import { NewProjectPage } from "./projects/NewProjectPage";
 import { ProjectsPage } from "./projects/ProjectsPage";
+import { SourcesPage } from "./projects/SourcesPage";
 import { WorkflowStepPage } from "./projects/WorkflowStepPage";
 import { AccountSettingsPage } from "./settings/AccountSettingsPage";
 
@@ -47,17 +49,14 @@ export function App() {
         <Route element={<HomeLayout />}>
           <Route index element={<Navigate to="/projects" replace />} />
           <Route path="projects" element={<ProjectsPage />} />
-          <Route path="projects/:id" element={<ProjectPage />} />
           <Route path="projects/:id/matching" element={<MatchingPage />} />
           <Route path="projects/:id/matching/:runId" element={<RunPage />} />
         </Route>
         <Route path="projects/:id" element={<ProjectLayout />}>
-          <Route index element={<ProjectPage />} />
-          <Route path="upload" element={<WorkflowStepPage title="Upload" />} />
-          <Route
-            path="mapping"
-            element={<WorkflowStepPage title="Mapping" />}
-          />
+          <Route index element={<Navigate to="sources" replace />} />
+          <Route path="settings" element={<ProjectSettingsPage />} />
+          <Route path="sources" element={<SourcesPage />} />
+          <Route path="mapping" element={<MappingPage />} />
           <Route path="review" element={<WorkflowStepPage title="Review" />} />
           <Route path="export" element={<WorkflowStepPage title="Export" />} />
         </Route>

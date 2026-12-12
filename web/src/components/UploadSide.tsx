@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { type UploadInfo, reparse, uploadFile, usePreview } from "../model";
+import { type UploadInfo, usePreview, useReparse, useUploadFile } from "../model";
 import { formatCount } from "../utils/format";
 import { reportLines } from "../utils/reportLines";
 import { UploadField } from "./UploadField";
@@ -19,6 +19,8 @@ interface UploadSideProps {
 
 export function UploadSide({ side, title, info, onInfo }: UploadSideProps) {
   const { data: preview } = usePreview(info?.upload_id ?? null);
+  const upload = useUploadFile(side);
+  const reparse = useReparse(info?.upload_id ?? "");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [encoding, setEncoding] = useState("");
@@ -39,13 +41,13 @@ export function UploadSide({ side, title, info, onInfo }: UploadSideProps) {
   function pickFile(file: File) {
     setEncoding("");
     setDelimiter("");
-    return run(() => uploadFile(side, file));
+    return run(() => upload.mutateAsync(file));
   }
 
   function changeParse(next: { encoding: string; delimiter: string }) {
     setEncoding(next.encoding);
     setDelimiter(next.delimiter);
-    if (info) run(() => reparse(info.upload_id, next));
+    if (info) run(() => reparse.mutateAsync(next));
   }
 
   const lines = info ? reportLines(info.report) : [];

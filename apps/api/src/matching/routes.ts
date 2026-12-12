@@ -4,10 +4,11 @@
 import { Hono, type MiddlewareHandler } from "hono";
 import { IngestError, readTable, suggestField, type Table } from "./ingest";
 import { DECISIONS, Run, type DecisionInput } from "./run";
+import { memoryOnly, type Upload, type UploadStore } from "./store";
 import type { Bucket } from "./types";
 
 type Env = { Variables: { userId: string } };
-type Upload = { ownerId: string; side: "old" | "bc"; filename: string; raw: Uint8Array; table: Table };
+const MAP_FIELDS: readonly string[] = ["number", "description", "ean", "unit", "weight", "category", "vendor"];
 
 const BUCKETS: readonly string[] = ["exists", "doubt", "new"];
 const isBucket = (value: unknown): value is Bucket => typeof value === "string" && BUCKETS.includes(value);
@@ -27,17 +28,39 @@ function describe(id: string, up: Upload) {
       suggested_field: suggestField(name),
     })),
     report: up.table.report,
+    decisions: up.decisions,
+  };
+}
+
+/** A file's rows that needed repair on the way in: short rows padded, rows with a stray delimiter. */
+const toCheck = (table: Table) => Number(table.report.padded_rows ?? 0) + Number(table.report.overflow_rows ?? 0);
+
+function source(id: string, up: Upload) {
+  return {
+    id,
+    filename: up.filename,
+    side: up.side,
+    rows: up.table.rows.length,
+    size_bytes: up.raw.byteLength,
+    encoding: up.table.encoding,
+    delimiter: up.table.delimiter,
+    to_check: toCheck(up.table),
+    created_at: up.createdAt,
   };
 }
 
 /** `guard` puts the user id in the context or answers 401; it is passed in so the routes stay testable. */
-export function matchingRoutes(guard: MiddlewareHandler<Env>) {
+export function matchingRoutes(
+  guard: MiddlewareHandler<Env>,
+  store: UploadStore = memoryOnly,
+  stored: Iterable<[string, Upload]> = [],
+) {
   const routes = new Hono<Env>();
-  const uploads = new Map<string, Upload>();
+  const uploads = new Map<string, Upload>(stored);
   const runs = new Map<string, Run>();
 
   // Only our own paths: this router is mounted under /api next to the auth and project routes.
-  for (const path of ["/upload", "/uploads/*", "/runs", "/runs/*"]) routes.use(path, guard);
+  for (const path of ["/upload", "/uploads/*", "/sources", "/runs", "/runs/*"]) routes.use(path, guard);
 
   const upload = (id: string, userId: string) => {
     const found = uploads.get(id);
@@ -57,7 +80,18 @@ export function matchingRoutes(guard: MiddlewareHandler<Env>) {
     try {
       const table = await readTable(raw);
       const id = crypto.randomUUID().replaceAll("-", "").slice(0, 12);
-      const entry: Upload = { ownerId: c.get("userId"), side, filename: file.name, raw, table };
+      const entry: Upload = {
+        ownerId: c.get("userId"),
+        projectId: c.req.query("project") ?? null,
+        side,
+        filename: file.name,
+        raw,
+        table,
+        createdAt: new Date().toISOString(),
+        readOptions: null,
+        decisions: {},
+      };
+      await store.insert(id, entry);
       uploads.set(id, entry);
       return c.json(describe(id, entry));
     } catch (error) {
@@ -66,21 +100,62 @@ export function matchingRoutes(guard: MiddlewareHandler<Env>) {
     }
   });
 
+  // A project's files, newest first; the project id is only a label, so someone else's id lists nothing.
+  routes.get("/sources", (c) => {
+    const project = c.req.query("project");
+    const userId = c.get("userId");
+    const mine = [...uploads].filter(([, up]) => up.ownerId === userId && up.projectId === project);
+    return c.json(mine.map(([id, up]) => source(id, up)).reverse());
+  });
+
+  routes.get("/uploads/:id", (c) => {
+    const id = c.req.param("id");
+    const up = upload(id, c.get("userId"));
+    return up ? c.json(describe(id, up)) : c.json({ message: "upload niet gevonden" }, 404);
+  });
+
+  // `{field, column}` decides a field (column null = absent), `{field, clear: true}` undoes the decision.
+  routes.put("/uploads/:id/mapping", async (c) => {
+    const id = c.req.param("id");
+    const up = upload(id, c.get("userId"));
+    if (!up) return c.json({ message: "upload niet gevonden" }, 404);
+    const body = asRecord(await c.req.json().catch(() => null));
+    const field = String(body.field ?? "");
+    if (!MAP_FIELDS.includes(field)) return c.json({ message: "onbekend veld" }, 400);
+    if (body.clear === true) delete up.decisions[field];
+    else if (body.column === null) up.decisions[field] = null;
+    else if (typeof body.column === "string" && up.table.names.includes(body.column)) up.decisions[field] = body.column;
+    else return c.json({ message: "onbekende kolom" }, 400);
+    await store.update(id, { decisions: up.decisions });
+    return c.json(describe(id, up));
+  });
+
+  routes.delete("/uploads/:id", async (c) => {
+    const id = c.req.param("id");
+    if (!upload(id, c.get("userId"))) return c.json({ message: "upload niet gevonden" }, 404);
+    await store.remove(id);
+    uploads.delete(id);
+    return c.body(null, 204);
+  });
+
   routes.post("/uploads/:id/reparse", async (c) => {
     const id = c.req.param("id");
     const up = upload(id, c.get("userId"));
     if (!up) return c.json({ message: "upload niet gevonden" }, 404);
     const body = asRecord(await c.req.json().catch(() => null));
+    const options = {
+      encoding: typeof body.encoding === "string" ? body.encoding : null,
+      delimiter: typeof body.delimiter === "string" ? body.delimiter : null,
+      hasHeader: body.has_header !== false,
+    };
     try {
-      up.table = await readTable(up.raw, {
-        encoding: typeof body.encoding === "string" ? body.encoding : null,
-        delimiter: typeof body.delimiter === "string" ? body.delimiter : null,
-        hasHeader: body.has_header !== false,
-      });
+      up.table = await readTable(up.raw, options);
+      up.readOptions = options;
     } catch (error) {
       if (error instanceof IngestError) return c.json({ message: error.message }, 422);
       throw error;
     }
+    await store.update(id, { readOptions: up.readOptions });
     return c.json(describe(id, up));
   });
 
