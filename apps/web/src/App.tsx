@@ -59,7 +59,6 @@ export function App() {
           <Route path="sources" element={<SourcesPage />} />
           <Route path="sources/:sourceId" element={<SourceDetailsPage />} />
           <Route path="mapping" element={<MappingPage />} />
-          <Route path="review" element={<WorkflowStepPage title="Review" />} />
           <Route path="export" element={<WorkflowStepPage title="Export" />} />
         </Route>
         <Route path="settings" element={<SettingsLayout />}>
