@@ -1,9 +1,11 @@
 .DEFAULT_GOAL := help
 .PHONY: help doctor setup install env up down reset logs psql migrate seed generate studio \
-	start dev web api worker typecheck build ci clean
+	start dev web api worker kill typecheck build ci clean
 
 COMPOSE := docker compose
 VENV := apps/worker/.venv
+API_PORT ?= 3000
+WEB_PORT ?= 5173
 
 help:
 	@awk 'BEGIN {FS = ":.*## "} /^[a-zA-Z_-]+:.*## / {printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -68,6 +70,13 @@ api: ## Run api
 
 worker: ## Run python worker
 	cd apps/worker && .venv/bin/python main.py
+
+kill: ## Stop api, web and worker (also orphans holding the ports)
+	-@lsof -ti tcp:$(API_PORT) -ti tcp:$(WEB_PORT) | xargs kill 2>/dev/null
+	-@pkill -f "tsx watch" 2>/dev/null
+	-@pkill -f "vite/bin/vite.js" 2>/dev/null
+	-@pkill -f "$(VENV)/bin/python main.py" 2>/dev/null
+	@echo "killed (containers keep running: make down)"
 
 typecheck: ## Typecheck all workspaces
 	pnpm typecheck

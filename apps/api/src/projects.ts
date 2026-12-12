@@ -1,10 +1,10 @@
-import { createDb, projects } from "@app/db";
+import { projects } from "@app/db";
 import { createProjectDto, type ProjectDto } from "@app/dto";
 import { and, desc, eq } from "drizzle-orm";
 import { Hono } from "hono";
 import { auth } from "./auth";
+import { db } from "./db";
 
-const db = createDb(process.env.DATABASE_URL!);
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 const toDto = ({ ownerId: _owner, ...row }: typeof projects.$inferSelect): ProjectDto => ({

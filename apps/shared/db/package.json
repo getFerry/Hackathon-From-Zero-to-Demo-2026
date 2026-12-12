@@ -11,6 +11,13 @@
     "migrate": "drizzle-kit migrate",
     "studio": "drizzle-kit studio"
   },
-  "dependencies": { "drizzle-orm": "^0.36.0", "pg": "^8.13.0" },
-  "devDependencies": { "@types/pg": "^8.11.0", "drizzle-kit": "^0.28.0" }
+  "dependencies": {
+    "drizzle-orm": "^0.45.4",
+    "pg": "^8.13.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "@types/pg": "^8.11.0",
+    "drizzle-kit": "^0.31.11"
+  }
 }
