@@ -1,9 +1,11 @@
 import { Spinner } from "@app/ui/components/spinner/Spinner";
-import { Navigate, Route, Routes, useLocation } from "react-router";
+import { Navigate, Outlet, Route, Routes, useLocation } from "react-router";
 import { authClient } from "./auth/auth-client";
 import { ForgotPasswordPage } from "./auth/ForgotPasswordPage";
 import { LoginPage } from "./auth/LoginPage";
-import { Health } from "./components/Health";
+import { HomeLayout, SettingsLayout } from "./layouts/Layouts";
+import { HomePage } from "./pages/HomePage";
+import { AccountSettingsPage } from "./settings/AccountSettingsPage";
 
 /** Sends visitors without a session to /login, remembering where they were going. */
 function RequireAuth({ children }: { children: React.ReactNode }) {
@@ -30,13 +32,20 @@ export function App() {
       <Route path="/login" element={<LoginPage />} />
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       <Route
-        path="/"
         element={
           <RequireAuth>
-            <Health />
+            <Outlet />
           </RequireAuth>
         }
-      />
+      >
+        <Route element={<HomeLayout />}>
+          <Route index element={<HomePage />} />
+        </Route>
+        <Route path="settings" element={<SettingsLayout />}>
+          <Route index element={<Navigate to="account" replace />} />
+          <Route path="account" element={<AccountSettingsPage />} />
+        </Route>
+      </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

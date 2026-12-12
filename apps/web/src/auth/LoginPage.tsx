@@ -1,4 +1,4 @@
-import { CheckIcon } from "lucide-react";
+import { CheckIcon, LogOutIcon } from "lucide-react";
 import { Navigate, useSearchParams } from "react-router";
 import { Alert } from "@app/ui/components/alert/Alert";
 import { authClient } from "./auth-client";
@@ -8,6 +8,7 @@ import { nextPath } from "./next-path";
 
 export function LoginPage() {
   const [params] = useSearchParams();
+  const reason = params.get("reason");
   const { data } = authClient.useSession();
   if (data) return <Navigate to={nextPath(params.get("next"))} replace />;
   return (
@@ -18,9 +19,14 @@ export function LoginPage() {
             Sign in to Portus
           </h1>
         </div>
-        {params.get("reason") === "password-reset" && (
+        {reason === "password-reset" && (
           <Alert tone="success" icon={<CheckIcon className="size-4" />}>
             Your password was changed. Sign in with your new password.
+          </Alert>
+        )}
+        {reason === "signed-out" && (
+          <Alert tone="neutral" icon={<LogOutIcon className="size-4" />}>
+            You are signed out. See you next time.
           </Alert>
         )}
         <LoginForm />

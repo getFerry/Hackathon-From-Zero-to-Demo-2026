@@ -35,11 +35,19 @@ const COPY = {
   },
 } as const;
 
-export function ResetPasswordForm() {
+export function ResetPasswordForm({
+  account,
+  onDone,
+  onCancel,
+}: {
+  account?: string;
+  onDone?: () => void;
+  onCancel?: () => void;
+}) {
   const navigate = useNavigate();
   const toast = useToast();
   const [step, setStep] = useState<Step>("email");
-  const [email, setEmail] = useState("");
+  const [email, setEmail] = useState(account ?? "");
   const [code, setCode] = useState("");
   const [codeError, setCodeError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
@@ -104,7 +112,7 @@ export function ResetPasswordForm() {
         otp: code,
         password,
       });
-      if (!error) navigate("/login?reason=password-reset");
+      if (!error) (onDone ? onDone() : navigate("/login?reason=password-reset"));
       else if (!codeRejected(error.code))
         toast.error("Portus could not save your password. Try again.");
     });
@@ -129,6 +137,7 @@ export function ResetPasswordForm() {
                 required
                 autoComplete="email"
                 defaultValue={email}
+                readOnly={!!account}
                 placeholder="Enter your email"
                 autoFocus
               />
@@ -204,9 +213,15 @@ export function ResetPasswordForm() {
       )}
 
       <div className="flex items-center justify-between gap-3">
-        <BaseButton asChild variant="link" size="inline">
-          <Link to="/login">Back to sign in</Link>
-        </BaseButton>
+        {onCancel ? (
+          <Button variant="link" size="inline" onClick={onCancel}>
+            Cancel
+          </Button>
+        ) : (
+          <BaseButton asChild variant="link" size="inline">
+            <Link to="/login">Back to sign in</Link>
+          </BaseButton>
+        )}
         {step === "code" && (
           <Button
             variant="link"
