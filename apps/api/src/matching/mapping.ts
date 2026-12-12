@@ -71,6 +71,27 @@ export function resolveMap({ table, decisions }: Mappable): FieldMap {
   return map;
 }
 
+/**
+ * An old file's map, through the Business Central columns its columns were mapped onto: a column mapped onto
+ * the BC column that holds a field fills that field. Decided columns go before suggested ones; a column
+ * decided as "no field" fills none.
+ */
+export function mapThroughTargets(
+  mapping: { fields: Record<string, string | null>; suggested: Record<string, FieldSuggestion> },
+  targets: readonly { id: string; map: FieldMap }[],
+): FieldMap {
+  const fieldOf = new Map(
+    targets.flatMap(({ id, map }) => Object.entries(map).map(([field, column]) => [fieldKey(id, column), field])),
+  );
+  const map: FieldMap = {};
+  for (const column of new Set([...Object.keys(mapping.fields), ...Object.keys(mapping.suggested)])) {
+    const key = column in mapping.fields ? mapping.fields[column] : mapping.suggested[column]?.field;
+    const field = key ? fieldOf.get(key) : undefined;
+    if (field && !map[field]) map[field] = column;
+  }
+  return map;
+}
+
 /** A run needs at least an item number and a description. */
 export const isRunnable = (map: FieldMap) => Boolean(map.number && map.description);
 
@@ -113,12 +134,21 @@ function overlap(a: Set<string>, b: Set<string>, how: "dice" | "jaccard"): numbe
 const valuesOf = (table: Table, j: number) =>
   new Set(table.rows.slice(0, VALUE_ROWS).map((r) => (r[j] ?? "").trim().toLowerCase()).filter(Boolean));
 
+/** A column as text for an embedding: its name and a few of its values. */
+export const columnText = (table: Table, j: number) =>
+  `kolom ${table.names[j]} | voorbeelden: ${[...valuesOf(table, j)].slice(0, 5).join(", ")}`;
+
 /**
  * Per source column the Business Central field that looks most like it, over all target files at once:
- * by the names, or by the values they share. A field goes to one column, its best.
- * shortcut: character overlap, to be replaced by embeddings.
+ * by the names, by the values they share, or by meaning (`semantic`, from embeddings, when available).
+ * A field goes to one column, its best.
+ * shortcut: semantic is the raw cosine against the same thresholds as the overlap scores; calibrate on real files.
  */
-export function suggestFields(source: Table, targets: readonly TargetTable[]): Record<string, FieldSuggestion> {
+export function suggestFields(
+  source: Table,
+  targets: readonly TargetTable[],
+  semantic: (column: number, field: string) => number = () => 0,
+): Record<string, FieldSuggestion> {
   const names = source.names.map((n) => trigrams(clean(n)));
   const values = source.names.map((_, j) => valuesOf(source, j));
   const pairs = targets.flatMap(({ id, table }) =>
@@ -128,7 +158,8 @@ export function suggestFields(source: Table, targets: readonly TargetTable[]): R
       return source.names.map((column, s) => {
         const byValues =
           fieldValues.size >= 2 && values[s]!.size >= 2 ? 0.9 * overlap(fieldValues, values[s]!, "jaccard") : 0;
-        return { key: fieldKey(id, field), column, score: Math.max(overlap(fieldName, names[s]!, "dice"), byValues) };
+        const key = fieldKey(id, field);
+        return { key, column, score: Math.max(overlap(fieldName, names[s]!, "dice"), byValues, semantic(s, key)) };
       });
     }),
   );

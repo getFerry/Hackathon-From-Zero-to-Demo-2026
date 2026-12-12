@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { fieldKey, isRunnable, resolveMap, suggestFields, suggestMap } from "./mapping";
+import { fieldKey, isRunnable, mapThroughTargets, resolveMap, suggestFields, suggestMap } from "./mapping";
 import { ean13, tableOf } from "./test-helpers";
 
 const rows = (n: number) =>
@@ -39,5 +39,33 @@ describe("suggestFields", () => {
     assert.equal(map.Omschrijving?.field, fieldKey("items", "Description"));
     const fields = Object.values(map).map((s) => s.field);
     assert.equal(new Set(fields).size, fields.length);
+  });
+
+  it("lets meaning place a column whose name and values share nothing with the field", () => {
+    const source = { ...tableOf(rows(6)), names: ["x", "Benaming", "y", "z"] };
+    const items = { ...tableOf(rows(6).map(([nr]) => [nr!, "andere tekst"])), names: ["No.", "Description"] };
+    const description = fieldKey("items", "Description");
+    assert.equal(suggestFields(source, [{ id: "items", table: items }]).Benaming, undefined);
+    const map = suggestFields(source, [{ id: "items", table: items }], (column, field) => (column === 1 && field === description ? 0.83 : 0));
+    assert.deepEqual(map.Benaming, { field: description, score: 0.83 });
+  });
+});
+
+describe("mapThroughTargets", () => {
+  it("gives an old column the field of the BC column it was mapped onto, decided before suggested", () => {
+    const targets = [{ id: "items", map: { number: "No.", description: "Description", ean: "GTIN" } }];
+    const map = mapThroughTargets(
+      {
+        fields: { Nr: fieldKey("items", "No."), Barcode: null },
+        suggested: {
+          Omschr: { field: fieldKey("items", "Description"), score: 0.7 },
+          Code: { field: fieldKey("items", "No."), score: 0.9 },
+          Barcode: { field: fieldKey("items", "GTIN"), score: 0.9 },
+          Kleur: { field: fieldKey("items", "Color"), score: 0.6 },
+        },
+      },
+      targets,
+    );
+    assert.deepEqual(map, { number: "Nr", description: "Omschr" });
   });
 });

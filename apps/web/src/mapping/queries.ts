@@ -13,5 +13,12 @@ export const decideField = (uploadId: string, column: string, field: string | nu
 export const clearField = (uploadId: string, column: string) =>
   api<MappedUpload>(`/uploads/${uploadId}/mapping`, { method: "PUT", body: { column, clear: true } });
 
+/** Match the articles: the old files against the Business Central files, through the mapping. */
+export const startProjectRun = (projectId: string, oldIds: string[], bcIds: string[]) =>
+  api<{ run_id: string }>("/runs", {
+    method: "POST",
+    body: { project_id: projectId, old_upload_ids: oldIds, bc_upload_ids: bcIds },
+  });
+
 /** The automatic mapping of one file: a suggested Business Central field for every column. */
 export const autoMap = (uploadId: string) => api<MappedUpload>(`/uploads/${uploadId}/auto-map`, { method: "POST" });

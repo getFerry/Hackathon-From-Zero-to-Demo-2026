@@ -4,7 +4,19 @@
 import { Hono, type MiddlewareHandler } from "hono";
 import { IngestError, readTable, type Table } from "./ingest";
 import { DECISIONS, Run, type DecisionInput } from "./run";
-import { fieldKey, isRunnable, mergeTables, resolveMap, suggestFields, suggestMap, MAP_FIELDS } from "./mapping";
+import { textSimilarity } from "./embeddings";
+import {
+  columnText,
+  fieldKey,
+  isRunnable,
+  mapThroughTargets,
+  mergeTables,
+  resolveMap,
+  suggestFields,
+  suggestMap,
+  MAP_FIELDS,
+  type TargetTable,
+} from "./mapping";
 import { memoryOnly, type Upload, type UploadStore } from "./store";
 import type { Bucket } from "./types";
 
@@ -38,6 +50,23 @@ function describe(id: string, up: Upload) {
     report: up.table.report,
     decisions: up.decisions,
   };
+}
+
+/**
+ * How alike a source column and a Business Central field are in meaning, from embeddings. Without them
+ * (switched off, no key, service down) every pair scores 0 and the suggestions use names and values only.
+ */
+async function semanticScores(source: Table, targets: TargetTable[]) {
+  if (process.env.MATCHING_EMBEDDINGS_ENABLED !== "1" || !process.env.PERPLEXITY_API_KEY) return undefined;
+  const fields = targets.flatMap(({ id, table }) => table.names.map((name, j) => ({ key: fieldKey(id, name), text: columnText(table, j) })));
+  try {
+    const similarity = await textSimilarity(source.names.map((_, j) => columnText(source, j)), fields.map((f) => f.text));
+    const at = new Map(fields.map((f, i) => [f.key, i]));
+    return (column: number, field: string) => similarity[column]?.[at.get(field) ?? -1] ?? 0;
+  } catch (error) {
+    console.warn("Embeddings voor de kolomkoppeling overgeslagen:", error instanceof Error ? error.message : error);
+    return undefined;
+  }
 }
 
 /** A file's rows that needed repair on the way in: short rows padded, rows with a stray delimiter. */
@@ -171,7 +200,7 @@ export function matchingRoutes(
     if (!up) return c.json({ message: "upload niet gevonden" }, 404);
     if (up.side !== "old") return c.json({ message: "alleen een bestand uit het oude ERP wordt gemapt" }, 400);
     const targets = targetsOf(id, up).map(([tid, t]) => ({ id: tid, table: t.table }));
-    up.mapping.suggested = suggestFields(up.table, targets);
+    up.mapping.suggested = suggestFields(up.table, targets, await semanticScores(up.table, targets));
     await store.update(id, { mapping: up.mapping });
     return c.json(mappingView(id, up));
   });
@@ -216,11 +245,13 @@ export function matchingRoutes(
     const userId = c.get("userId");
     const body = asRecord(await c.req.json().catch(() => null));
     if (Array.isArray(body.old_upload_ids) && Array.isArray(body.bc_upload_ids)) {
-      // files named by id: each file's columns come from what was decided about it
-      const side = (ids: unknown[]) => ids.map((id) => upload(String(id), userId));
+      // files named by id: a BC file's columns by their names, an old file's through the BC columns it was mapped onto
+      const side = (ids: unknown[]) => ids.map((id) => [String(id), upload(String(id), userId)] as const);
       const [olds, bcs] = [side(body.old_upload_ids), side(body.bc_upload_ids)];
-      if ([...olds, ...bcs].some((up) => !up)) return c.json({ message: "upload niet gevonden" }, 404);
-      const parts = [olds, bcs].map((ups) => ups.map((up) => ({ table: up!.table, map: resolveMap(up!) })));
+      if ([...olds, ...bcs].some(([, up]) => !up)) return c.json({ message: "upload niet gevonden" }, 404);
+      const bcParts = bcs.map(([id, up]) => ({ id, table: up!.table, map: resolveMap(up!) }));
+      const oldParts = olds.map(([, up]) => ({ table: up!.table, map: mapThroughTargets(up!.mapping, bcParts) }));
+      const parts = [oldParts, bcParts];
       if (parts.some((items) => items.length === 0 || items.some((i) => !isRunnable(i.map))))
         return c.json({ message: "elk bestand heeft een kolom voor artikelnummer en omschrijving nodig" }, 422);
       const [oldSide, bcSide] = parts.map((items) => mergeTables(items)) as [ReturnType<typeof mergeTables>, ReturnType<typeof mergeTables>];

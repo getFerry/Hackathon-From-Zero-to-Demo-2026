@@ -64,10 +64,12 @@ describe("run from several files", () => {
     const { call, upload } = setup();
     const id = async (side: "old" | "bc", csv: string) =>
       ((await (await upload(side, csv)).json()) as { upload_id: string }).upload_id;
-    const [old1, old2, bc] = [await id("old", OLD_CSV), await id("old", OLD_CSV), await id("bc", BC_CSV)];
-    // "OMSCHR" is not recognised as a description by its name, so a person decides it
+    const [old1, old2, unmapped, bc] = [await id("old", OLD_CSV), await id("old", OLD_CSV), await id("old", OLD_CSV), await id("bc", BC_CSV)];
+    // an old file's columns reach the run through the BC columns a person mapped them onto
     for (const old of [old1, old2]) {
-      await call(`/uploads/${old}/mapping`, { method: "PUT", json: { field: "description", column: "OMSCHR" } });
+      for (const [column, target] of [["NR", "ARTNR"], ["OMSCHR", "OMSCHR1"]]) {
+        await call(`/uploads/${old}/mapping`, { method: "PUT", json: { column, field: `${bc}:${target}` } });
+      }
     }
     const start = (old_upload_ids: string[], bc_upload_ids: string[]) =>
       call("/runs", { method: "POST", json: { old_upload_ids, bc_upload_ids } });
@@ -83,6 +85,7 @@ describe("run from several files", () => {
       await new Promise((r) => setTimeout(r, 10));
     }
     assert.equal((await start([], [bc])).status, 422);
+    assert.equal((await start([unmapped], [bc])).status, 422);
     assert.equal((await start(["nope"], [bc])).status, 404);
   });
 });

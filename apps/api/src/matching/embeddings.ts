@@ -100,6 +100,17 @@ async function embedBatch(side: Side, texts: string[]): Promise<Float32Array[]> 
   throw new Error("Perplexity Embeddings API kon na meerdere pogingen geen embeddings leveren.");
 }
 
+/** Cosine similarity of every source text with every target text (the vectors are unit length). */
+export async function textSimilarity(sources: string[], targets: string[]): Promise<number[][]> {
+  const embed = async (side: Side, texts: string[]) => {
+    const vectors: Float32Array[] = [];
+    for (let i = 0; i < texts.length; i += API_BATCH_SIZE) vectors.push(...(await embedBatch(side, texts.slice(i, i + API_BATCH_SIZE))));
+    return vectors;
+  };
+  const [from, to] = [await embed("old", sources), await embed("bc", targets)];
+  return from.map((a) => to.map((b) => a.reduce((sum, x, i) => sum + x * b[i]!, 0)));
+}
+
 /** Fill article vectors, reusing this user's pgvector cache and returning HNSW matches per old article. */
 export async function prepareEmbeddings(
   old: Article[],

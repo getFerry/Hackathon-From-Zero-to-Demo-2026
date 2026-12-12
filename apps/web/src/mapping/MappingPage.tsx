@@ -1,6 +1,6 @@
-import { ArrowDownUpIcon, ChevronLeftIcon, ChevronRightIcon, FileUpIcon, PlayIcon, SparklesIcon } from "lucide-react";
-import { useState } from "react";
-import { Link, useParams, useSearchParams } from "react-router";
+import { ArrowDownUpIcon, ChevronLeftIcon, ChevronRightIcon, FileUpIcon, PlayIcon, SparklesIcon, WorkflowIcon } from "lucide-react";
+import { useState, useTransition } from "react";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router";
 import { Alert } from "@app/ui/components/alert/Alert";
 import { BaseButton } from "@app/ui/components/button/BaseButton";
 import { Button } from "@app/ui/components/button/Button";
@@ -17,7 +17,8 @@ import { MappingFilter } from "./MappingFilter";
 import { MappingProgress } from "./MappingProgress";
 import { MatchDialog, type MatchPhase } from "./MatchDialog";
 import { matchPlan } from "./plan";
-import { autoMap, clearField, decideField, useMappedUpload } from "./queries";
+import { errorMessage } from "../matching/format";
+import { autoMap, clearField, decideField, startProjectRun, useMappedUpload } from "./queries";
 import { columnRows, currentFilter, filterRows, NO_FIELD, pickerOptions, rowCounts, sortRows, targetFields } from "./rows";
 
 const SORT_OPTIONS = ROW_SORTS.map((value) => ({ value, label: SORT_LABEL[value] }));
@@ -26,7 +27,9 @@ const SURE = 0.8;
 export function MappingPage() {
   const { id = "" } = useParams();
   const toast = useToast();
+  const navigate = useNavigate();
   const [params, setParams] = useSearchParams();
+  const [matching, startMatching] = useTransition();
   const [filter, setFilter] = useState<Filter | null>(null);
   const [sort, setSort] = useState<RowSort>("file");
   const [mode, setMode] = useState<MatchMode>("current");
@@ -37,7 +40,8 @@ export function MappingPage() {
   // old ERP files are mapped onto the fields of every Business Central file
   const all = sources ?? [];
   const files = all.filter((f) => f.side === "old");
-  const targets = all.filter((f) => f.side === "bc").length;
+  const bcFiles = all.filter((f) => f.side === "bc");
+  const targets = bcFiles.length;
   const file = files.find((f) => f.id === params.get("file")) ?? files[0];
   const shown = useMappedUpload(file?.id ?? null);
   const info = shown.data;
@@ -85,6 +89,17 @@ export function MappingPage() {
     setPhase({ state: "done", files: plan.length - failed, suggested, sure, failed });
   }
 
+  const matchArticles = () =>
+    startMatching(async () => {
+      try {
+        const ids = (list: typeof all) => list.map((f) => f.id);
+        const { run_id } = await startProjectRun(id, ids(files), ids(bcFiles));
+        navigate(`/projects/${id}/matching/${run_id}`);
+      } catch (e) {
+        toast.error(errorMessage(e));
+      }
+    });
+
   const openMatch = () => {
     setPhase({ state: "idle" });
     setMatchOpen(true);
@@ -108,6 +123,15 @@ export function MappingPage() {
                 onClick={openMatch}
               >
                 Start matching
+              </Button>
+              <Button
+                variant="secondary"
+                iconLeft={<WorkflowIcon />}
+                loading={matching}
+                disabled={targets === 0 || running}
+                onClick={matchArticles}
+              >
+                Match articles
               </Button>
             </div>
           )
