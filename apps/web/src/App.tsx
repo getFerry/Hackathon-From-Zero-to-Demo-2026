@@ -4,13 +4,12 @@ import { authClient } from "./auth/auth-client";
 import { ForgotPasswordPage } from "./auth/ForgotPasswordPage";
 import { LoginPage } from "./auth/LoginPage";
 import { MappingPage } from "./mapping/MappingPage";
-import { MatchingPage } from "./matching/MatchingPage";
-import { RunPage } from "./matching/RunPage";
 import { HomeLayout, SettingsLayout } from "./layouts/Layouts";
 import { ProjectLayout } from "./layouts/Layouts";
 import { ProjectSettingsPage } from "./projects/ProjectSettingsPage";
 import { NewProjectPage } from "./projects/NewProjectPage";
 import { ProjectsPage } from "./projects/ProjectsPage";
+import { SourceDetailsPage } from "./projects/SourceDetailsPage";
 import { SourcesPage } from "./projects/SourcesPage";
 import { WorkflowStepPage } from "./projects/WorkflowStepPage";
 import { AccountSettingsPage } from "./settings/AccountSettingsPage";
@@ -54,10 +53,8 @@ export function App() {
           <Route index element={<Navigate to="sources" replace />} />
           <Route path="settings" element={<ProjectSettingsPage />} />
           <Route path="sources" element={<SourcesPage />} />
+          <Route path="sources/:sourceId" element={<SourceDetailsPage />} />
           <Route path="mapping" element={<MappingPage />} />
-          <Route path="matching" element={<MatchingPage />} />
-          <Route path="matching/:runId" element={<RunPage />} />
-          <Route path="review" element={<WorkflowStepPage title="Review" />} />
           <Route path="export" element={<WorkflowStepPage title="Export" />} />
         </Route>
         <Route path="settings" element={<SettingsLayout />}>

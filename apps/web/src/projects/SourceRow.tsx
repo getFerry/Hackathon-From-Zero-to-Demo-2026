@@ -1,4 +1,5 @@
 import { CheckIcon, CircleDashedIcon, FileSpreadsheetIcon, FileTextIcon, Trash2Icon } from "lucide-react";
+import { Link } from "react-router";
 import { BaseButton } from "@app/ui/components/button/BaseButton";
 import { CheckBox } from "@app/ui/components/checkbox/CheckBox";
 import { ConfirmRemove } from "@app/ui/components/confirm-remove/ConfirmRemove";
@@ -33,7 +34,13 @@ export function SourceRow({ source, selected, onToggle, onRemoved }: SourceRowPr
       </div>
       <h3 className="flex min-w-0 flex-1 flex-row items-center gap-3">
         <Icon className="size-4 shrink-0 text-subtle" />
-        <span className="truncate text-[13px] font-medium text-ink">{source.filename}</span>
+        <Link
+          to={source.id}
+          draggable={false}
+          className="truncate text-[13px] font-medium text-ink after:absolute after:inset-0"
+        >
+          {source.filename}
+        </Link>
       </h3>
       <span className="w-28 shrink-0 text-right text-[12px] text-subtle tabular-nums">
         {source.rows.toLocaleString("en")} rows

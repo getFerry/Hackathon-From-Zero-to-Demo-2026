@@ -1,4 +1,4 @@
-import { DownloadIcon, ListChecksIcon, TableIcon, UploadIcon, type LucideIcon } from "lucide-react";
+import { DownloadIcon, TableIcon, UploadIcon, type LucideIcon } from "lucide-react";
 import { useLocation, useParams } from "react-router";
 import { NavSection } from "@app/ui/components/sidebar/NavSection";
 import { authClient } from "../auth/auth-client";
@@ -11,7 +11,6 @@ const SIDEBAR_WIDTH = 256;
 const WORKFLOW: { path: string; label: string; icon: LucideIcon }[] = [
   { path: "sources", label: "Sources", icon: UploadIcon },
   { path: "mapping", label: "Mapping", icon: TableIcon },
-  { path: "review", label: "Review", icon: ListChecksIcon },
   { path: "export", label: "Export", icon: DownloadIcon },
 ];
 

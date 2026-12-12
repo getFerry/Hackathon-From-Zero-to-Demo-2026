@@ -6,7 +6,8 @@ Basis: `http://localhost:8000/api`. Met `MOCK=1` antwoordt de API uit `api/app/m
 | --- | --- | --- |
 | `POST /upload?side=old\|bc` (multipart `file`) | Bestand inlezen | `{upload_id, filename, encoding, delimiter (";", "\t", ",", "|", "fixed" of null voor xlsx), rows, columns:[{name, samples:[3 strings], suggested_field}], report:{title_rows, page_lines, repeated_headers, total_rows, blank_rows, empty_columns, padded_rows, overflow_rows, mojibake_fixed}}` |
 | `POST /uploads/{id}/reparse` `{encoding?, delimiter?, has_header?}` | Opnieuw inlezen als de detectie ernaast zit | zelfde als `/upload` |
-| `GET /uploads/{id}/preview?limit=10` | Eerste rijen na het opschonen | `{names:[...], rows:[[...]]}` |
+| `GET /uploads/{id}/preview?limit=10&offset=0` | Rijen na het opschonen, vanaf `offset` | `{names:[...], rows:[[...]], total}` |
+| `GET /uploads/{id}/columns` | Profiel per kolom (vulling, patronen, topwaarden) | `[{name, index, profile}]` |
 | `POST /runs` `{old_upload_id, bc_upload_id, column_map:{old:{veld:kolom}, bc:{veld:kolom}}}` | Matching starten | `{run_id}` |
 | `GET /runs/{id}` | Voortgang | `{status:"running\|done\|failed", progress:0..1, counts:{exists, doubt, new}, error?:string, warnings?:[string]}`. `warnings` staat er alleen als een optionele stap is overgeslagen (embeddings of DeepSeek-advies, bijvoorbeeld bij een ontbrekende sleutel of een onbereikbare dienst); het resultaat is dan de deterministische matching en blijft geldig. |
 | `GET /runs/{id}/results?bucket=exists\|doubt\|new&offset&limit` | Resultaten | `{total, items:[Item]}` |
