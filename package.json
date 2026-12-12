@@ -1,0 +1,21 @@
+{
+  "name": "zero-to-demo",
+  "private": true,
+  "workspaces": [
+    "apps/api",
+    "apps/web",
+    "apps/shared/*"
+  ],
+  "scripts": {
+    "infra": "docker compose up -d",
+    "dev:api": "npm run dev -w @app/api",
+    "dev:web": "npm run dev -w @app/web",
+    "dev:worker": "cd apps/worker && python main.py",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^6.0.3"
+  }
+}
