@@ -25,7 +25,7 @@ import { StatusPill } from "./StatusPill";
 import { ERP_LABEL, formatDate, formatDay } from "./format";
 import { deleteProject, useProject } from "./queries";
 
-export function ProjectPage() {
+export function ProjectSettingsPage() {
   const { id = "" } = useParams();
   const navigate = useNavigate();
   const toast = useToast();

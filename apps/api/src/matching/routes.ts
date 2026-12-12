@@ -7,7 +7,15 @@ import { DECISIONS, Run, type DecisionInput } from "./run";
 import type { Bucket } from "./types";
 
 type Env = { Variables: { userId: string } };
-type Upload = { ownerId: string; side: "old" | "bc"; filename: string; raw: Uint8Array; table: Table };
+type Upload = {
+  ownerId: string;
+  projectId: string | null;
+  side: "old" | "bc";
+  filename: string;
+  raw: Uint8Array;
+  table: Table;
+  createdAt: string;
+};
 
 const BUCKETS: readonly string[] = ["exists", "doubt", "new"];
 const isBucket = (value: unknown): value is Bucket => typeof value === "string" && BUCKETS.includes(value);
@@ -30,6 +38,23 @@ function describe(id: string, up: Upload) {
   };
 }
 
+/** A file's rows that needed repair on the way in: short rows padded, rows with a stray delimiter. */
+const toCheck = (table: Table) => Number(table.report.padded_rows ?? 0) + Number(table.report.overflow_rows ?? 0);
+
+function source(id: string, up: Upload) {
+  return {
+    id,
+    filename: up.filename,
+    side: up.side,
+    rows: up.table.rows.length,
+    size_bytes: up.raw.byteLength,
+    encoding: up.table.encoding,
+    delimiter: up.table.delimiter,
+    to_check: toCheck(up.table),
+    created_at: up.createdAt,
+  };
+}
+
 /** `guard` puts the user id in the context or answers 401; it is passed in so the routes stay testable. */
 export function matchingRoutes(guard: MiddlewareHandler<Env>) {
   const routes = new Hono<Env>();
@@ -37,7 +62,7 @@ export function matchingRoutes(guard: MiddlewareHandler<Env>) {
   const runs = new Map<string, Run>();
 
   // Only our own paths: this router is mounted under /api next to the auth and project routes.
-  for (const path of ["/upload", "/uploads/*", "/runs", "/runs/*"]) routes.use(path, guard);
+  for (const path of ["/upload", "/uploads/*", "/sources", "/runs", "/runs/*"]) routes.use(path, guard);
 
   const upload = (id: string, userId: string) => {
     const found = uploads.get(id);
@@ -57,13 +82,36 @@ export function matchingRoutes(guard: MiddlewareHandler<Env>) {
     try {
       const table = await readTable(raw);
       const id = crypto.randomUUID().replaceAll("-", "").slice(0, 12);
-      const entry: Upload = { ownerId: c.get("userId"), side, filename: file.name, raw, table };
+      const entry: Upload = {
+        ownerId: c.get("userId"),
+        projectId: c.req.query("project") ?? null,
+        side,
+        filename: file.name,
+        raw,
+        table,
+        createdAt: new Date().toISOString(),
+      };
       uploads.set(id, entry);
       return c.json(describe(id, entry));
     } catch (error) {
       if (error instanceof IngestError) return c.json({ message: error.message }, 422);
       throw error;
     }
+  });
+
+  // A project's files, newest first; the project id is only a label, so someone else's id lists nothing.
+  routes.get("/sources", (c) => {
+    const project = c.req.query("project");
+    const userId = c.get("userId");
+    const mine = [...uploads].filter(([, up]) => up.ownerId === userId && up.projectId === project);
+    return c.json(mine.map(([id, up]) => source(id, up)).reverse());
+  });
+
+  routes.delete("/uploads/:id", (c) => {
+    const id = c.req.param("id");
+    if (!upload(id, c.get("userId"))) return c.json({ message: "upload niet gevonden" }, 404);
+    uploads.delete(id);
+    return c.body(null, 204);
   });
 
   routes.post("/uploads/:id/reparse", async (c) => {

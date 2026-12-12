@@ -59,6 +59,23 @@ function setup() {
   return { call, upload, startRun };
 }
 
+describe("sources", () => {
+  it("lists a project's files for their owner and removes them", async () => {
+    const { call } = setup();
+    const form = new FormData();
+    form.set("file", new File([BC_CSV], "bc.csv"));
+    const { upload_id } = (await (await call("/upload?side=bc&project=p1", { method: "POST", body: form })).json()) as { upload_id: string };
+    const list = async (project: string, user?: string) =>
+      (await (await call(`/sources?project=${project}`, { user })).json()) as { id: string; rows: number }[];
+    assert.deepEqual((await list("p1")).map((s) => [s.id, s.rows]), [[upload_id, 3]]);
+    assert.deepEqual(await list("p2"), []);
+    assert.deepEqual(await list("p1", "other"), []);
+    assert.equal((await call(`/uploads/${upload_id}`, { method: "DELETE", user: "other" })).status, 404);
+    assert.equal((await call(`/uploads/${upload_id}`, { method: "DELETE" })).status, 204);
+    assert.deepEqual(await list("p1"), []);
+  });
+});
+
 describe("upload", () => {
   it("returns columns with a suggested field and a cleaning report", async () => {
     const { upload } = setup();

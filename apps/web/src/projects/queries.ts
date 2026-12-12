@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { api } from "../lib/api";
 
 /** Fetches on mount (and when `path` changes), so every screen shows fresh data after create/delete. */
-function useGet<T>(path: string) {
+export function useGet<T>(path: string) {
   const [state, setState] = useState<{ path: string; data?: T; error?: unknown }>({ path });
   const [reloads, setReloads] = useState(0);
   useEffect(() => {
