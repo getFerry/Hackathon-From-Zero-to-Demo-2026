@@ -29,3 +29,27 @@ def test_utf16_tab_and_cp1252_semicolon():
 def test_suggest_field():
     assert suggest_field("Artikelnr") == "number"
     assert suggest_field("EAN-code") == "ean"
+
+
+def test_title_row_is_skipped():
+    t = read_table("Artikellijst - KTG - 24/10/2026\n\nARTNR;OMSCHR1;EAN\n000001;Buis;4048188857531\n".encode("cp1252"))
+    assert t.names == ["ARTNR", "OMSCHR1", "EAN"] and t.rows[0][0] == "000001"
+
+
+def test_ktg_files():
+    from pathlib import Path
+    base = Path(__file__).parents[2] / "data" / "ktg" / "bronnen"
+    for rel, enc in [("erp_be/artikelen.csv", "cp1252"), ("erp_nl/artikelen.txt", "utf-16-le"),
+                     ("erp_wallonie/articles.csv", None), ("webshop/products.csv", None)]:
+        f = base / rel
+        if not f.exists():
+            continue
+        t = read_table(f.read_bytes())
+        assert len(t.rows) > 1000 and len(t.names) > 3, rel
+        if enc:
+            assert t.encoding.startswith(enc.split("-")[0]), (rel, t.encoding)
+
+
+def test_footer_row_is_skipped():
+    t = read_table("A;B;C\n1;x;y\n2;z;w\nAantal records: 2;;\n".encode("cp1252"))
+    assert len(t.rows) == 2

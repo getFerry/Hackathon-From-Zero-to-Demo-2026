@@ -1,0 +1,1182 @@
+type,id1,id2,toelichting
+name_collision,C000001,C002162,zelfde naam 'Termo-Group' maar andere stad/BTW (Kortrijk vs Namur) - GEEN duplicaat
+name_collision,C000001,C004048,zelfde naam 'Termo-Group' maar andere stad/BTW (Kortrijk vs Elsene) - GEEN duplicaat
+name_collision,C000008,C001373,zelfde naam 'Visser en Zonen' maar andere stad/BTW (Hasselt vs Roeselare) - GEEN duplicaat
+name_collision,C000008,C002397,zelfde naam 'Visser en Zonen' maar andere stad/BTW (Hasselt vs Breda) - GEEN duplicaat
+name_collision,C000008,C003376,zelfde naam 'Visser en Zonen' maar andere stad/BTW (Hasselt vs Turnhout) - GEEN duplicaat
+name_collision,C000014,C001310,zelfde naam 'Dakwerken Bogaerts' maar andere stad/BTW (Breda vs Dendermonde) - GEEN duplicaat
+name_collision,C000018,C002854,zelfde naam 'Laurent Techniques Spéciales' maar andere stad/BTW (Esch-sur-Alzette vs Brussel) - GEEN duplicaat
+name_collision,C000018,C004591,zelfde naam 'Laurent Techniques Spéciales' maar andere stad/BTW (Esch-sur-Alzette vs Elsene) - GEEN duplicaat
+name_collision,C000021,C002883,zelfde naam 'VoltPro' maar andere stad/BTW (Helmond vs Gent) - GEEN duplicaat
+name_collision,C000021,C003465,zelfde naam 'VoltPro' maar andere stad/BTW (Helmond vs Beringen) - GEEN duplicaat
+name_collision,C000021,C003767,zelfde naam 'VoltPro' maar andere stad/BTW (Helmond vs Turnhout) - GEEN duplicaat
+name_collision,C000021,C004059,zelfde naam 'VoltPro' maar andere stad/BTW (Helmond vs Roermond) - GEEN duplicaat
+name_collision,C000021,C004300,zelfde naam 'VoltPro' maar andere stad/BTW (Helmond vs Oud-Turnhout) - GEEN duplicaat
+name_collision,C000028,C002519,zelfde naam 'Clima-Pro' maar andere stad/BTW (Liège vs Seraing) - GEEN duplicaat
+name_collision,C000029,C001396,zelfde naam 'Rudi De Smet' maar andere stad/BTW (Amsterdam vs Retie) - GEEN duplicaat
+name_collision,C000033,C003793,zelfde naam 'Coppens en Zonen' maar andere stad/BTW (Tongeren vs Rotterdam) - GEEN duplicaat
+name_collision,C000034,C000042,zelfde naam 'Janssens en Zonen' maar andere stad/BTW (Genk vs Mol) - GEEN duplicaat
+name_collision,C000034,C001081,zelfde naam 'Janssens en Zonen' maar andere stad/BTW (Genk vs Utrecht) - GEEN duplicaat
+name_collision,C000034,C003667,zelfde naam 'Janssens en Zonen' maar andere stad/BTW (Genk vs Roermond) - GEEN duplicaat
+name_collision,C000039,C000151,zelfde naam 'Heylen Aannemingen' maar andere stad/BTW (Roeselare vs Geel) - GEEN duplicaat
+name_collision,C000039,C000822,zelfde naam 'Heylen Aannemingen' maar andere stad/BTW (Roeselare vs Rotterdam) - GEEN duplicaat
+name_collision,C000039,C001170,zelfde naam 'Heylen Aannemingen' maar andere stad/BTW (Roeselare vs Breda) - GEEN duplicaat
+name_collision,C000039,C001728,zelfde naam 'Heylen Aannemingen' maar andere stad/BTW (Roeselare vs Helmond) - GEEN duplicaat
+name_collision,C000040,C002628,zelfde naam 'Delvaux & Fils' maar andere stad/BTW (Anderlecht vs Nivelles) - GEEN duplicaat
+name_collision,C000040,C005052,zelfde naam 'Delvaux & Fils' maar andere stad/BTW (Anderlecht vs Esch-sur-Alzette) - GEEN duplicaat
+name_collision,C000041,C003385,zelfde naam 'VoltTech' maar andere stad/BTW (Gent vs Boom) - GEEN duplicaat
+name_collision,C000041,C003791,zelfde naam 'VoltTech' maar andere stad/BTW (Gent vs Aachen) - GEEN duplicaat
+name_collision,C000048,C001211,zelfde naam 'Bakker en Zonen' maar andere stad/BTW (Kontich vs Tilburg) - GEEN duplicaat
+name_collision,C000048,C001502,zelfde naam 'Bakker en Zonen' maar andere stad/BTW (Kontich vs Gent) - GEEN duplicaat
+name_collision,C000048,C001692,zelfde naam 'Bakker en Zonen' maar andere stad/BTW (Kontich vs Helmond) - GEEN duplicaat
+name_collision,C000048,C001853,zelfde naam 'Bakker en Zonen' maar andere stad/BTW (Kontich vs Pelt) - GEEN duplicaat
+name_collision,C000048,C002644,zelfde naam 'Bakker en Zonen' maar andere stad/BTW (Kontich vs Turnhout) - GEEN duplicaat
+name_collision,C000048,C003151,zelfde naam 'Bakker en Zonen' maar andere stad/BTW (Kontich vs Gent) - GEEN duplicaat
+name_collision,C000051,C000674,zelfde naam 'TecnoLine' maar andere stad/BTW (Roeselare vs Dendermonde) - GEEN duplicaat
+name_collision,C000051,C001049,zelfde naam 'TecnoLine' maar andere stad/BTW (Roeselare vs Beerse) - GEEN duplicaat
+name_collision,C000051,C003278,zelfde naam 'TecnoLine' maar andere stad/BTW (Roeselare vs Kontich) - GEEN duplicaat
+name_collision,C000051,C003758,zelfde naam 'TecnoLine' maar andere stad/BTW (Roeselare vs Heerlen) - GEEN duplicaat
+name_collision,C000051,C004853,zelfde naam 'TecnoLine' maar andere stad/BTW (Roeselare vs Leuven) - GEEN duplicaat
+name_collision,C000054,C001603,zelfde naam 'TermoTech' maar andere stad/BTW (Mol vs Roermond) - GEEN duplicaat
+name_collision,C000054,C003090,zelfde naam 'TermoTech' maar andere stad/BTW (Mol vs Antwerpen) - GEEN duplicaat
+name_collision,C000054,C003626,zelfde naam 'TermoTech' maar andere stad/BTW (Mol vs Sittard) - GEEN duplicaat
+name_collision,C000054,C004493,zelfde naam 'TermoTech' maar andere stad/BTW (Mol vs Herentals) - GEEN duplicaat
+name_collision,C000056,C001799,zelfde naam 'Lejeune Chauffage' maar andere stad/BTW (Anderlecht vs Charleroi) - GEEN duplicaat
+name_collision,C000056,C005029,zelfde naam 'Lejeune Chauffage' maar andere stad/BTW (Anderlecht vs Charleroi) - GEEN duplicaat
+name_collision,C000057,C003818,zelfde naam 'Kuijpers Bouwbedrijf' maar andere stad/BTW (Lommel vs 's-Hertogenbosch) - GEEN duplicaat
+name_collision,C000061,C000281,zelfde naam 'Termo-Plus' maar andere stad/BTW (Herentals vs Turnhout) - GEEN duplicaat
+name_collision,C000061,C001890,zelfde naam 'Termo-Plus' maar andere stad/BTW (Herentals vs Venlo) - GEEN duplicaat
+name_collision,C000061,C004293,zelfde naam 'Termo-Plus' maar andere stad/BTW (Herentals vs Lommel) - GEEN duplicaat
+name_collision,C000061,C004975,zelfde naam 'Termo-Plus' maar andere stad/BTW (Herentals vs Hasselt) - GEEN duplicaat
+name_collision,C000062,C003102,zelfde naam 'Kempen Airco' maar andere stad/BTW (Boom vs Weert) - GEEN duplicaat
+name_collision,C000068,C000241,zelfde naam 'Luyten en Zonen' maar andere stad/BTW (Arendonk vs Weert) - GEEN duplicaat
+name_collision,C000068,C002371,zelfde naam 'Luyten en Zonen' maar andere stad/BTW (Arendonk vs Aalst) - GEEN duplicaat
+name_collision,C000068,C003243,zelfde naam 'Luyten en Zonen' maar andere stad/BTW (Arendonk vs Hoboken) - GEEN duplicaat
+name_collision,C000068,C003493,zelfde naam 'Luyten en Zonen' maar andere stad/BTW (Arendonk vs Tilburg) - GEEN duplicaat
+name_collision,C000074,C001103,zelfde naam 'Clima-Pro' maar andere stad/BTW (Lommel vs Schoten) - GEEN duplicaat
+name_collision,C000074,C001333,zelfde naam 'Clima-Pro' maar andere stad/BTW (Lommel vs Roermond) - GEEN duplicaat
+name_collision,C000074,C002493,zelfde naam 'Clima-Pro' maar andere stad/BTW (Lommel vs Eindhoven) - GEEN duplicaat
+name_collision,C000075,C002228,zelfde naam 'TecnoGroup' maar andere stad/BTW (Aalst vs Mortsel) - GEEN duplicaat
+name_collision,C000076,C000759,zelfde naam 'Visser Installatie' maar andere stad/BTW (Kortrijk vs Oud-Turnhout) - GEEN duplicaat
+name_collision,C000078,C004779,zelfde naam 'Benelux Installatiebedrijf' maar andere stad/BTW (Helmond vs Venlo) - GEEN duplicaat
+name_collision,C000079,C001748,zelfde naam 'Lambrechts en Zonen' maar andere stad/BTW (Geel vs 's-Hertogenbosch) - GEEN duplicaat
+name_collision,C000081,C001952,zelfde naam 'Oostende Aannemingen' maar andere stad/BTW (Oostende vs Mol) - GEEN duplicaat
+name_collision,C000084,C002605,zelfde naam 'Collard Plomberie' maar andere stad/BTW (Brussel vs Namur) - GEEN duplicaat
+name_collision,C000092,C003861,zelfde naam 'Prima Installatiebedrijf' maar andere stad/BTW (Oss vs Antwerpen) - GEEN duplicaat
+name_collision,C000093,C000969,zelfde naam 'Vandeput Bouw' maar andere stad/BTW (Pelt vs Sittard) - GEEN duplicaat
+name_collision,C000095,C003298,zelfde naam 'Verwarming Luyten' maar andere stad/BTW (Turnhout vs Geel) - GEEN duplicaat
+name_collision,C000097,C001429,zelfde naam 'Technieken Vanhoof' maar andere stad/BTW (Eindhoven vs Geel) - GEEN duplicaat
+name_collision,C000101,C002766,zelfde naam 'Stijn Michiels' maar andere stad/BTW (Aarschot vs Lommel) - GEEN duplicaat
+name_collision,C000102,C004155,zelfde naam 'EcoService' maar andere stad/BTW (Esch-sur-Alzette vs Namur) - GEEN duplicaat
+name_collision,C000102,C004815,zelfde naam 'EcoService' maar andere stad/BTW (Esch-sur-Alzette vs Tournai) - GEEN duplicaat
+name_collision,C000104,C001677,zelfde naam 'Willems en Zonen' maar andere stad/BTW (Bree vs Tilburg) - GEEN duplicaat
+name_collision,C000106,C000989,zelfde naam 'Verhoeven Totaalbouw' maar andere stad/BTW (Roosendaal vs Venlo) - GEEN duplicaat
+name_collision,C000107,C001250,zelfde naam 'Dupont & Fils' maar andere stad/BTW (Luxembourg vs Seraing) - GEEN duplicaat
+name_collision,C000107,C002054,zelfde naam 'Dupont & Fils' maar andere stad/BTW (Luxembourg vs La Louvière) - GEEN duplicaat
+name_collision,C000107,C002088,zelfde naam 'Dupont & Fils' maar andere stad/BTW (Luxembourg vs Namur) - GEEN duplicaat
+name_collision,C000109,C002399,zelfde naam 'Op de Beeck Klimaat' maar andere stad/BTW (Maaseik vs Weert) - GEEN duplicaat
+name_collision,C000110,C002200,zelfde naam 'Campina Schrijnwerk' maar andere stad/BTW (Bergen op Zoom vs Geel) - GEEN duplicaat
+name_collision,C000119,C000702,zelfde naam 'Lemmens Aannemingen' maar andere stad/BTW (Aalst vs Mol) - GEEN duplicaat
+name_collision,C000119,C003430,zelfde naam 'Lemmens Aannemingen' maar andere stad/BTW (Aalst vs Maastricht) - GEEN duplicaat
+name_collision,C000125,C002652,zelfde naam 'Cools Tuinaanleg' maar andere stad/BTW (Tilburg vs Sittard) - GEEN duplicaat
+name_collision,C000128,C000453,zelfde naam 'Isolatie Hermans' maar andere stad/BTW (Turnhout vs Schoten) - GEEN duplicaat
+name_collision,C000129,C002728,zelfde naam 'Tecno-Plus' maar andere stad/BTW (Heerlen vs Hasselt) - GEEN duplicaat
+name_collision,C000129,C003223,zelfde naam 'Tecno-Plus' maar andere stad/BTW (Heerlen vs Oss) - GEEN duplicaat
+name_collision,C000133,C000857,zelfde naam 'Volt-Service' maar andere stad/BTW (Kortrijk vs Oud-Turnhout) - GEEN duplicaat
+name_collision,C000133,C001350,zelfde naam 'Volt-Service' maar andere stad/BTW (Kortrijk vs Antwerpen) - GEEN duplicaat
+name_collision,C000133,C002014,zelfde naam 'Volt-Service' maar andere stad/BTW (Kortrijk vs Helmond) - GEEN duplicaat
+name_collision,C000133,C003907,zelfde naam 'Volt-Service' maar andere stad/BTW (Kortrijk vs Breda) - GEEN duplicaat
+name_collision,C000134,C001304,zelfde naam 'Leuven Zinkwerken' maar andere stad/BTW (Leuven vs Leuven) - GEEN duplicaat
+name_collision,C000136,C003187,zelfde naam 'Bakker en Zonen' maar andere stad/BTW (Eindhoven vs Nijmegen) - GEEN duplicaat
+name_collision,C000137,C001027,zelfde naam 'Sanitair Nijs' maar andere stad/BTW (Wilrijk vs Heerlen) - GEEN duplicaat
+name_collision,C000150,C002176,zelfde naam 'Leclercq & Fils' maar andere stad/BTW (Schaarbeek vs Liège) - GEEN duplicaat
+name_collision,C000152,C000629,zelfde naam 'Op de Beeck en Zonen' maar andere stad/BTW (Pelt vs Namur) - GEEN duplicaat
+name_collision,C000152,C001662,zelfde naam 'Op de Beeck en Zonen' maar andere stad/BTW (Pelt vs Venlo) - GEEN duplicaat
+name_collision,C000152,C002813,zelfde naam 'Op de Beeck en Zonen' maar andere stad/BTW (Pelt vs Sittard) - GEEN duplicaat
+name_collision,C000152,C003194,zelfde naam 'Op de Beeck en Zonen' maar andere stad/BTW (Pelt vs 's-Hertogenbosch) - GEEN duplicaat
+name_collision,C000156,C000585,zelfde naam 'Visser en Zonen' maar andere stad/BTW (Nijmegen vs Maastricht) - GEEN duplicaat
+name_collision,C000156,C001305,zelfde naam 'Visser en Zonen' maar andere stad/BTW (Nijmegen vs Sittard) - GEEN duplicaat
+name_collision,C000156,C003289,zelfde naam 'Visser en Zonen' maar andere stad/BTW (Nijmegen vs Aachen) - GEEN duplicaat
+name_collision,C000156,C003399,zelfde naam 'Visser en Zonen' maar andere stad/BTW (Nijmegen vs Roermond) - GEEN duplicaat
+name_collision,C000168,C003814,zelfde naam 'Meijer en Zonen' maar andere stad/BTW (Antwerpen vs Genk) - GEEN duplicaat
+name_collision,C000169,C000634,zelfde naam 'Hendrickx en Zonen' maar andere stad/BTW (Mol vs Mechelen) - GEEN duplicaat
+name_collision,C000169,C001634,zelfde naam 'Hendrickx en Zonen' maar andere stad/BTW (Mol vs Retie) - GEEN duplicaat
+name_collision,C000169,C004338,zelfde naam 'Hendrickx en Zonen' maar andere stad/BTW (Mol vs Tilburg) - GEEN duplicaat
+name_collision,C000172,C004600,zelfde naam 'Jacobs Tuinaanleg' maar andere stad/BTW (Herentals vs Tienen) - GEEN duplicaat
+name_collision,C000173,C002648,zelfde naam 'Francois & Fils' maar andere stad/BTW (Namur vs Namur) - GEEN duplicaat
+name_collision,C000173,C004452,zelfde naam 'Francois & Fils' maar andere stad/BTW (Namur vs Nivelles) - GEEN duplicaat
+name_collision,C000173,C005041,zelfde naam 'Francois & Fils' maar andere stad/BTW (Namur vs Gembloux) - GEEN duplicaat
+name_collision,C000178,C004524,zelfde naam 'Vermeulen en Zonen' maar andere stad/BTW (Heerlen vs Sint-Niklaas) - GEEN duplicaat
+name_collision,C000180,C002913,zelfde naam 'Thierry Piron' maar andere stad/BTW (Nivelles vs Elsene) - GEEN duplicaat
+name_collision,C000182,C001042,zelfde naam 'Airco Segers' maar andere stad/BTW (Gent vs Geel) - GEEN duplicaat
+name_collision,C000185,C003634,zelfde naam 'Eco-Service' maar andere stad/BTW (La Louvière vs Seraing) - GEEN duplicaat
+name_collision,C000189,C001404,zelfde naam 'Vermeulen Aannemingen' maar andere stad/BTW (Mechelen vs Utrecht) - GEEN duplicaat
+name_collision,C000196,C002425,zelfde naam 'Bastin Chauffage' maar andere stad/BTW (Anderlecht vs Namur) - GEEN duplicaat
+name_collision,C000200,C000720,zelfde naam 'Remacle & Fils' maar andere stad/BTW (Esch-sur-Alzette vs Eupen) - GEEN duplicaat
+name_collision,C000200,C000953,zelfde naam 'Remacle & Fils' maar andere stad/BTW (Esch-sur-Alzette vs La Louvière) - GEEN duplicaat
+name_collision,C000200,C002284,zelfde naam 'Remacle & Fils' maar andere stad/BTW (Esch-sur-Alzette vs Anderlecht) - GEEN duplicaat
+name_collision,C000207,C003678,zelfde naam 'Pierre Francois' maar andere stad/BTW (Gembloux vs Charleroi) - GEEN duplicaat
+name_collision,C000209,C001424,zelfde naam 'Termo-Pro' maar andere stad/BTW (Geel vs Genk) - GEEN duplicaat
+name_collision,C000209,C001954,zelfde naam 'Termo-Pro' maar andere stad/BTW (Geel vs Eindhoven) - GEEN duplicaat
+name_collision,C000209,C002783,zelfde naam 'Termo-Pro' maar andere stad/BTW (Geel vs Eindhoven) - GEEN duplicaat
+name_collision,C000209,C005170,zelfde naam 'Termo-Pro' maar andere stad/BTW (Geel vs Amsterdam) - GEEN duplicaat
+name_collision,C000213,C002411,zelfde naam 'Claes Technieken' maar andere stad/BTW (Seraing vs Oss) - GEEN duplicaat
+name_collision,C000215,C002408,zelfde naam 'Visser Metaalbouw' maar andere stad/BTW (Bilzen vs Kontich) - GEEN duplicaat
+name_collision,C000218,C001557,zelfde naam 'Peeters Bouwbedrijf' maar andere stad/BTW (Kortrijk vs Tongeren) - GEEN duplicaat
+name_collision,C000221,C002531,zelfde naam 'Oost Renovatie' maar andere stad/BTW (Eindhoven vs Dendermonde) - GEEN duplicaat
+name_collision,C000224,C004523,zelfde naam 'Van den Broeck Technics' maar andere stad/BTW (Diest vs Eindhoven) - GEEN duplicaat
+name_collision,C000225,C000491,zelfde naam 'Van den Broeck Metaalbouw' maar andere stad/BTW (Roeselare vs Menen) - GEEN duplicaat
+name_collision,C000225,C004126,zelfde naam 'Van den Broeck Metaalbouw' maar andere stad/BTW (Roeselare vs Breda) - GEEN duplicaat
+name_collision,C000229,C001804,zelfde naam 'VoltPlus' maar andere stad/BTW (Tienen vs Maaseik) - GEEN duplicaat
+name_collision,C000229,C002318,zelfde naam 'VoltPlus' maar andere stad/BTW (Tienen vs Utrecht) - GEEN duplicaat
+name_collision,C000229,C003073,zelfde naam 'VoltPlus' maar andere stad/BTW (Tienen vs Gent) - GEEN duplicaat
+name_collision,C000229,C005001,zelfde naam 'VoltPlus' maar andere stad/BTW (Tienen vs Oud-Turnhout) - GEEN duplicaat
+name_collision,C000233,C001528,zelfde naam 'Limburg Bouwbedrijf' maar andere stad/BTW (Tilburg vs Oudenaarde) - GEEN duplicaat
+name_collision,C000233,C004919,zelfde naam 'Limburg Bouwbedrijf' maar andere stad/BTW (Tilburg vs Oudenaarde) - GEEN duplicaat
+name_collision,C000235,C001762,zelfde naam 'Piron & Fils' maar andere stad/BTW (Liège vs Wavre) - GEEN duplicaat
+name_collision,C000235,C003599,zelfde naam 'Piron & Fils' maar andere stad/BTW (Liège vs Dinant) - GEEN duplicaat
+name_collision,C000237,C001755,zelfde naam 'Tecno-Service' maar andere stad/BTW (Oostende vs Charleroi) - GEEN duplicaat
+name_collision,C000237,C004555,zelfde naam 'Tecno-Service' maar andere stad/BTW (Oostende vs Herentals) - GEEN duplicaat
+name_collision,C000248,C004706,zelfde naam 'De Vries Isolatie' maar andere stad/BTW (Venlo vs Maastricht) - GEEN duplicaat
+name_collision,C000255,C000370,zelfde naam 'Meuse Verwarming' maar andere stad/BTW (Ieper vs Nijmegen) - GEEN duplicaat
+name_collision,C000255,C000914,zelfde naam 'Meuse Verwarming' maar andere stad/BTW (Ieper vs Diest) - GEEN duplicaat
+name_collision,C000255,C002072,zelfde naam 'Meuse Verwarming' maar andere stad/BTW (Ieper vs 's-Hertogenbosch) - GEEN duplicaat
+name_collision,C000256,C004788,zelfde naam 'Ardenne Metaalbouw' maar andere stad/BTW (Eindhoven vs Leuven) - GEEN duplicaat
+name_collision,C000258,C004357,zelfde naam 'Bart Peeters' maar andere stad/BTW (Gent vs Aalst) - GEEN duplicaat
+name_collision,C000268,C005190,zelfde naam 'EcoGroup' maar andere stad/BTW (Deurne vs Sint-Niklaas) - GEEN duplicaat
+name_collision,C000270,C001911,zelfde naam 'VoltGroup' maar andere stad/BTW (Mol vs Nijmegen) - GEEN duplicaat
+name_collision,C000270,C003470,zelfde naam 'VoltGroup' maar andere stad/BTW (Mol vs Aarschot) - GEEN duplicaat
+name_collision,C000270,C003580,zelfde naam 'VoltGroup' maar andere stad/BTW (Mol vs Venlo) - GEEN duplicaat
+name_collision,C000270,C004154,zelfde naam 'VoltGroup' maar andere stad/BTW (Mol vs Tienen) - GEEN duplicaat
+name_collision,C000276,C001514,zelfde naam 'Vandeput en Zonen' maar andere stad/BTW (Tilburg vs Beringen) - GEEN duplicaat
+name_collision,C000276,C001754,zelfde naam 'Vandeput en Zonen' maar andere stad/BTW (Tilburg vs Leuven) - GEEN duplicaat
+name_collision,C000277,C001099,zelfde naam 'Mertens en Zonen' maar andere stad/BTW (Weert vs Eindhoven) - GEEN duplicaat
+name_collision,C000277,C002506,zelfde naam 'Mertens en Zonen' maar andere stad/BTW (Weert vs Antwerpen) - GEEN duplicaat
+name_collision,C000277,C003479,zelfde naam 'Mertens en Zonen' maar andere stad/BTW (Weert vs Nijmegen) - GEEN duplicaat
+name_collision,C000279,C000746,zelfde naam 'Wouters Zinkwerken' maar andere stad/BTW (Turnhout vs 's-Hertogenbosch) - GEEN duplicaat
+name_collision,C000280,C002514,zelfde naam 'TermoPro' maar andere stad/BTW (Gent vs Mol) - GEEN duplicaat
+name_collision,C000280,C003127,zelfde naam 'TermoPro' maar andere stad/BTW (Gent vs Roosendaal) - GEEN duplicaat
+name_collision,C000280,C004466,zelfde naam 'TermoPro' maar andere stad/BTW (Gent vs Kapellen) - GEEN duplicaat
+name_collision,C000284,C002466,zelfde naam 'Bosmans Bouwbedrijf' maar andere stad/BTW (Vilvoorde vs Vilvoorde) - GEEN duplicaat
+name_collision,C000287,C001832,zelfde naam 'Noord Installatiebedrijf' maar andere stad/BTW (Lommel vs Köln) - GEEN duplicaat
+name_collision,C000292,C002510,zelfde naam 'Hendrickx en Zonen' maar andere stad/BTW (Mechelen vs Brussel) - GEEN duplicaat
+name_collision,C000295,C004510,zelfde naam 'Tim Schoofs' maar andere stad/BTW (Tienen vs Maasmechelen) - GEEN duplicaat
+name_collision,C000298,C001213,zelfde naam 'Tilburg Loodgieterswerken' maar andere stad/BTW (Tilburg vs Tilburg) - GEEN duplicaat
+name_collision,C000299,C003584,zelfde naam 'Benelux Verwarming' maar andere stad/BTW (Hasselt vs Utrecht) - GEEN duplicaat
+name_collision,C000300,C002501,zelfde naam 'Optimaal Metaalbouw' maar andere stad/BTW (Mol vs Helmond) - GEEN duplicaat
+name_collision,C000313,C004377,zelfde naam 'Termo-Service' maar andere stad/BTW (Geel vs Geel) - GEEN duplicaat
+name_collision,C000313,C004580,zelfde naam 'Termo-Service' maar andere stad/BTW (Geel vs Mechelen) - GEEN duplicaat
+name_collision,C000315,C004157,zelfde naam 'Willems Bouw' maar andere stad/BTW (Antwerpen vs Oostende) - GEEN duplicaat
+name_collision,C000318,C002533,zelfde naam 'Hendrickx Aannemingen' maar andere stad/BTW (Beerse vs Roosendaal) - GEEN duplicaat
+name_collision,C000320,C000725,zelfde naam 'TermoService' maar andere stad/BTW (Schoten vs Waregem) - GEEN duplicaat
+name_collision,C000320,C000987,zelfde naam 'TermoService' maar andere stad/BTW (Schoten vs Halle) - GEEN duplicaat
+name_collision,C000320,C001619,zelfde naam 'TermoService' maar andere stad/BTW (Schoten vs Genk) - GEEN duplicaat
+name_collision,C000320,C002190,zelfde naam 'TermoService' maar andere stad/BTW (Schoten vs Lanaken) - GEEN duplicaat
+name_collision,C000320,C002254,zelfde naam 'TermoService' maar andere stad/BTW (Schoten vs Roeselare) - GEEN duplicaat
+name_collision,C000320,C004824,zelfde naam 'TermoService' maar andere stad/BTW (Schoten vs Köln) - GEEN duplicaat
+name_collision,C000322,C004544,zelfde naam 'De Vries Aannemingen' maar andere stad/BTW (Eindhoven vs Luxembourg) - GEEN duplicaat
+name_collision,C000323,C001535,zelfde naam 'Hanssens Isolation' maar andere stad/BTW (Lanaken vs Luxembourg) - GEEN duplicaat
+name_collision,C000324,C000682,zelfde naam 'Aqua-Tech' maar andere stad/BTW (Mechelen vs Sittard) - GEEN duplicaat
+name_collision,C000324,C004596,zelfde naam 'Aqua-Tech' maar andere stad/BTW (Mechelen vs Beringen) - GEEN duplicaat
+name_collision,C000327,C003862,zelfde naam 'Clima-Tech' maar andere stad/BTW (Düsseldorf vs Sittard) - GEEN duplicaat
+name_collision,C000329,C000841,zelfde naam 'EcoTech' maar andere stad/BTW (Utrecht vs Deurne) - GEEN duplicaat
+name_collision,C000336,C000972,zelfde naam 'Vanhoof Centrale Verwarming' maar andere stad/BTW (Kontich vs Vilvoorde) - GEEN duplicaat
+name_collision,C000345,C001503,zelfde naam 'Hanssens & Fils' maar andere stad/BTW (Liège vs Ottignies) - GEEN duplicaat
+name_collision,C000345,C003655,zelfde naam 'Hanssens & Fils' maar andere stad/BTW (Liège vs Elsene) - GEEN duplicaat
+name_collision,C000346,C003794,zelfde naam 'EcoGroup' maar andere stad/BTW (Roermond vs Bergen op Zoom) - GEEN duplicaat
+name_collision,C000350,C003345,zelfde naam 'Gillet Construction' maar andere stad/BTW (Namur vs Esch-sur-Alzette) - GEEN duplicaat
+name_collision,C000357,C002867,zelfde naam 'Tecno-Line' maar andere stad/BTW (Genk vs Lommel) - GEEN duplicaat
+name_collision,C000357,C003257,zelfde naam 'Tecno-Line' maar andere stad/BTW (Genk vs Aalst) - GEEN duplicaat
+name_collision,C000357,C003397,zelfde naam 'Tecno-Line' maar andere stad/BTW (Genk vs Kapellen) - GEEN duplicaat
+name_collision,C000357,C004065,zelfde naam 'Tecno-Line' maar andere stad/BTW (Genk vs Roermond) - GEEN duplicaat
+name_collision,C000357,C004140,zelfde naam 'Tecno-Line' maar andere stad/BTW (Genk vs Lier) - GEEN duplicaat
+name_collision,C000361,C001945,zelfde naam 'Installatie Bosmans' maar andere stad/BTW (Wilrijk vs Beringen) - GEEN duplicaat
+name_collision,C000361,C003674,zelfde naam 'Installatie Bosmans' maar andere stad/BTW (Wilrijk vs Deurne) - GEEN duplicaat
+name_collision,C000362,C001078,zelfde naam 'Aannemingen Nijs' maar andere stad/BTW (Maasmechelen vs Tilburg) - GEEN duplicaat
+name_collision,C000362,C003750,zelfde naam 'Aannemingen Nijs' maar andere stad/BTW (Maasmechelen vs Nijmegen) - GEEN duplicaat
+name_collision,C000366,C002041,zelfde naam 'De Wit Klimaat' maar andere stad/BTW (Mechelen vs Beringen) - GEEN duplicaat
+name_collision,C000366,C002295,zelfde naam 'De Wit Klimaat' maar andere stad/BTW (Mechelen vs Brasschaat) - GEEN duplicaat
+name_collision,C000372,C002587,zelfde naam 'TecnoPro' maar andere stad/BTW (Herentals vs 's-Hertogenbosch) - GEEN duplicaat
+name_collision,C000372,C003060,zelfde naam 'TecnoPro' maar andere stad/BTW (Herentals vs Roermond) - GEEN duplicaat
+name_collision,C000372,C003763,zelfde naam 'TecnoPro' maar andere stad/BTW (Herentals vs Oostende) - GEEN duplicaat
+name_collision,C000372,C003801,zelfde naam 'TecnoPro' maar andere stad/BTW (Herentals vs Deurne) - GEEN duplicaat
+name_collision,C000372,C004295,zelfde naam 'TecnoPro' maar andere stad/BTW (Herentals vs Retie) - GEEN duplicaat
+name_collision,C000373,C004995,zelfde naam 'Gent Loodgieterswerken' maar andere stad/BTW (Elsene vs Gent) - GEEN duplicaat
+name_collision,C000380,C004990,zelfde naam 'Tecno-Pro' maar andere stad/BTW (Lommel vs 's-Hertogenbosch) - GEEN duplicaat
+name_collision,C000382,C000721,zelfde naam 'EcoPlus' maar andere stad/BTW (Mol vs Waregem) - GEEN duplicaat
+name_collision,C000382,C001225,zelfde naam 'EcoPlus' maar andere stad/BTW (Mol vs Amsterdam) - GEEN duplicaat
+name_collision,C000382,C002133,zelfde naam 'EcoPlus' maar andere stad/BTW (Mol vs Mechelen) - GEEN duplicaat
+name_collision,C000382,C002756,zelfde naam 'EcoPlus' maar andere stad/BTW (Mol vs Turnhout) - GEEN duplicaat
+name_collision,C000386,C001711,zelfde naam 'Expert Loodgieterswerken' maar andere stad/BTW (Lier vs Kapellen) - GEEN duplicaat
+name_collision,C000386,C002571,zelfde naam 'Expert Loodgieterswerken' maar andere stad/BTW (Lier vs Beerse) - GEEN duplicaat
+name_collision,C000389,C002921,zelfde naam 'Sander De Smet' maar andere stad/BTW (Tilburg vs Roermond) - GEEN duplicaat
+name_collision,C000393,C002869,zelfde naam 'Expert Elektro' maar andere stad/BTW (Pelt vs Bree) - GEEN duplicaat
+name_collision,C000394,C001746,zelfde naam 'De Smet en Zonen' maar andere stad/BTW (Aalst vs Mechelen) - GEEN duplicaat
+name_collision,C000394,C004335,zelfde naam 'De Smet en Zonen' maar andere stad/BTW (Aalst vs Hasselt) - GEEN duplicaat
+name_collision,C000394,C005076,zelfde naam 'De Smet en Zonen' maar andere stad/BTW (Aalst vs Mol) - GEEN duplicaat
+name_collision,C000402,C004289,zelfde naam 'Vandeput Tuinaanleg' maar andere stad/BTW (Leopoldsburg vs Köln) - GEEN duplicaat
+name_collision,C000418,C001616,zelfde naam 'Mertens Bouwbedrijf' maar andere stad/BTW (Venlo vs Düsseldorf) - GEEN duplicaat
+name_collision,C000425,C000728,zelfde naam 'Smeets en Zonen' maar andere stad/BTW (Wilrijk vs Lommel) - GEEN duplicaat
+name_collision,C000425,C004119,zelfde naam 'Smeets en Zonen' maar andere stad/BTW (Wilrijk vs Pelt) - GEEN duplicaat
+name_collision,C000428,C001098,zelfde naam 'Lambrechts Bouw' maar andere stad/BTW (Antwerpen vs Leuven) - GEEN duplicaat
+name_collision,C000430,C002847,zelfde naam 'Mechelen Bouwbedrijf' maar andere stad/BTW (Mechelen vs Mechelen) - GEEN duplicaat
+name_collision,C000433,C000500,zelfde naam 'ClimaTech' maar andere stad/BTW (Rotterdam vs Rotterdam) - GEEN duplicaat
+name_collision,C000433,C001554,zelfde naam 'ClimaTech' maar andere stad/BTW (Rotterdam vs Düsseldorf) - GEEN duplicaat
+name_collision,C000433,C004189,zelfde naam 'ClimaTech' maar andere stad/BTW (Rotterdam vs Mol) - GEEN duplicaat
+name_collision,C000438,C001021,zelfde naam 'Vanhoof Isolatie' maar andere stad/BTW (Tongeren vs Antwerpen) - GEEN duplicaat
+name_collision,C000447,C003222,zelfde naam 'Op 't Eynde Renovatie' maar andere stad/BTW (Geel vs Berchem) - GEEN duplicaat
+name_collision,C000456,C004787,zelfde naam 'Schelde Isolatie' maar andere stad/BTW (Kortrijk vs Berchem) - GEEN duplicaat
+name_collision,C000467,C002468,zelfde naam 'Aqua-Plus' maar andere stad/BTW (Amsterdam vs Oss) - GEEN duplicaat
+name_collision,C000467,C002699,zelfde naam 'Aqua-Plus' maar andere stad/BTW (Amsterdam vs Sittard) - GEEN duplicaat
+name_collision,C000467,C003843,zelfde naam 'Aqua-Plus' maar andere stad/BTW (Amsterdam vs Berchem) - GEEN duplicaat
+name_collision,C000467,C004122,zelfde naam 'Aqua-Plus' maar andere stad/BTW (Amsterdam vs Tienen) - GEEN duplicaat
+name_collision,C000470,C000719,zelfde naam 'Coppens & Vandeput Verwarming' maar andere stad/BTW (Berchem vs Pelt) - GEEN duplicaat
+name_collision,C000477,C001864,zelfde naam 'Johan Claes' maar andere stad/BTW (Maastricht vs Mechelen) - GEEN duplicaat
+name_collision,C000477,C002879,zelfde naam 'Johan Claes' maar andere stad/BTW (Maastricht vs Leopoldsburg) - GEEN duplicaat
+name_collision,C000485,C000696,zelfde naam 'Francois Installations' maar andere stad/BTW (Schaarbeek vs Charleroi) - GEEN duplicaat
+name_collision,C000493,C001802,zelfde naam 'Wouters & Vos Dakwerken' maar andere stad/BTW (Leopoldsburg vs Eindhoven) - GEEN duplicaat
+name_collision,C000496,C002115,zelfde naam 'Isolation Remacle' maar andere stad/BTW (Anderlecht vs Mons) - GEEN duplicaat
+name_collision,C000496,C002590,zelfde naam 'Isolation Remacle' maar andere stad/BTW (Anderlecht vs Liège) - GEEN duplicaat
+name_collision,C000509,C004349,zelfde naam 'Van den Broeck Schrijnwerk' maar andere stad/BTW ('s-Hertogenbosch vs Sint-Truiden) - GEEN duplicaat
+name_collision,C000510,C004111,zelfde naam 'Segers Technics' maar andere stad/BTW (Beringen vs Tienen) - GEEN duplicaat
+name_collision,C000510,C005049,zelfde naam 'Segers Technics' maar andere stad/BTW (Beringen vs Hasselt) - GEEN duplicaat
+name_collision,C000511,C002776,zelfde naam 'Thomas Heylen' maar andere stad/BTW (Geel vs Hasselt) - GEEN duplicaat
+name_collision,C000511,C003354,zelfde naam 'Thomas Heylen' maar andere stad/BTW (Geel vs Lier) - GEEN duplicaat
+name_collision,C000516,C003696,zelfde naam 'De Backer Klimaat' maar andere stad/BTW (Aalst vs Eindhoven) - GEEN duplicaat
+name_collision,C000518,C000726,zelfde naam 'TecnoService' maar andere stad/BTW (Maastricht vs Tilburg) - GEEN duplicaat
+name_collision,C000518,C000777,zelfde naam 'TecnoService' maar andere stad/BTW (Maastricht vs Boom) - GEEN duplicaat
+name_collision,C000518,C000955,zelfde naam 'TecnoService' maar andere stad/BTW (Maastricht vs Mol) - GEEN duplicaat
+name_collision,C000518,C003287,zelfde naam 'TecnoService' maar andere stad/BTW (Maastricht vs Gent) - GEEN duplicaat
+name_collision,C000518,C004055,zelfde naam 'TecnoService' maar andere stad/BTW (Maastricht vs Roeselare) - GEEN duplicaat
+name_collision,C000520,C002958,zelfde naam 'Dakwerken Dubois' maar andere stad/BTW (Aachen vs 's-Hertogenbosch) - GEEN duplicaat
+name_collision,C000522,C003869,zelfde naam 'Hendrickx Loodgieterswerken' maar andere stad/BTW (Arendonk vs Aalst) - GEEN duplicaat
+name_collision,C000526,C003672,zelfde naam 'Oost Dakwerken' maar andere stad/BTW (Kortrijk vs Roosendaal) - GEEN duplicaat
+name_collision,C000529,C002111,zelfde naam 'Benelux Metaalbouw' maar andere stad/BTW (Roeselare vs Oudenaarde) - GEEN duplicaat
+name_collision,C000531,C003675,zelfde naam 'Gillet Chauffage' maar andere stad/BTW (Dinant vs Esch-sur-Alzette) - GEEN duplicaat
+name_collision,C000533,C002449,zelfde naam 'Katrien Wijnen' maar andere stad/BTW (Genk vs Tilburg) - GEEN duplicaat
+name_collision,C000537,C003188,zelfde naam 'Koen Goossens' maar andere stad/BTW (Turnhout vs Boom) - GEEN duplicaat
+name_collision,C000556,C002360,zelfde naam 'Vanderstraeten en Zonen' maar andere stad/BTW (Pelt vs Tongeren) - GEEN duplicaat
+name_collision,C000568,C003737,zelfde naam 'Namur Rénovation' maar andere stad/BTW (Namur vs Namur) - GEEN duplicaat
+name_collision,C000573,C002059,zelfde naam 'Leysen Bouwbedrijf' maar andere stad/BTW (Aalst vs Peer) - GEEN duplicaat
+name_collision,C000579,C000843,zelfde naam 'AquaGroup' maar andere stad/BTW (Kortrijk vs Roermond) - GEEN duplicaat
+name_collision,C000579,C000984,zelfde naam 'AquaGroup' maar andere stad/BTW (Kortrijk vs Düsseldorf) - GEEN duplicaat
+name_collision,C000579,C002563,zelfde naam 'AquaGroup' maar andere stad/BTW (Kortrijk vs Tilburg) - GEEN duplicaat
+name_collision,C000582,C004477,zelfde naam 'Wijnen & Hermans Verwarming' maar andere stad/BTW (Roermond vs Brussel) - GEEN duplicaat
+name_collision,C000584,C002438,zelfde naam 'TecnoGroup' maar andere stad/BTW (Tournai vs Charleroi) - GEEN duplicaat
+name_collision,C000588,C001897,zelfde naam 'Collard Électricité' maar andere stad/BTW (Esch-sur-Alzette vs Gembloux) - GEEN duplicaat
+name_collision,C000588,C002186,zelfde naam 'Collard Électricité' maar andere stad/BTW (Esch-sur-Alzette vs Ottignies) - GEEN duplicaat
+name_collision,C000588,C002942,zelfde naam 'Collard Électricité' maar andere stad/BTW (Esch-sur-Alzette vs Wavre) - GEEN duplicaat
+name_collision,C000589,C004857,zelfde naam 'Vandeput Zinkwerken' maar andere stad/BTW ('s-Hertogenbosch vs Weert) - GEEN duplicaat
+name_collision,C000591,C003033,zelfde naam 'Op 't Eynde Installatiebedrijf' maar andere stad/BTW (Herentals vs Roermond) - GEEN duplicaat
+name_collision,C000595,C000745,zelfde naam 'Expert Technics' maar andere stad/BTW (Herentals vs Antwerpen) - GEEN duplicaat
+name_collision,C000595,C001928,zelfde naam 'Expert Technics' maar andere stad/BTW (Herentals vs Mortsel) - GEEN duplicaat
+name_collision,C000595,C004022,zelfde naam 'Expert Technics' maar andere stad/BTW (Herentals vs Lier) - GEEN duplicaat
+name_collision,C000603,C002709,zelfde naam 'Aerts en Zonen' maar andere stad/BTW (Leuven vs Rotterdam) - GEEN duplicaat
+name_collision,C000605,C003333,zelfde naam 'Maes en Zonen' maar andere stad/BTW (Heerlen vs Deurne) - GEEN duplicaat
+name_collision,C000605,C004236,zelfde naam 'Maes en Zonen' maar andere stad/BTW (Heerlen vs Eindhoven) - GEEN duplicaat
+name_collision,C000610,C002604,zelfde naam 'Vandeput Totaalbouw' maar andere stad/BTW (Maasmechelen vs Nijmegen) - GEEN duplicaat
+name_collision,C000611,C000722,zelfde naam 'Gillet Chauffage' maar andere stad/BTW (Mons vs Aalst) - GEEN duplicaat
+name_collision,C000611,C001416,zelfde naam 'Gillet Chauffage' maar andere stad/BTW (Mons vs Verviers) - GEEN duplicaat
+name_collision,C000611,C002703,zelfde naam 'Gillet Chauffage' maar andere stad/BTW (Mons vs Verviers) - GEEN duplicaat
+name_collision,C000611,C005141,zelfde naam 'Gillet Chauffage' maar andere stad/BTW (Mons vs Arlon) - GEEN duplicaat
+name_collision,C000617,C001652,zelfde naam 'Verwarming Cools' maar andere stad/BTW (Lommel vs Sint-Truiden) - GEEN duplicaat
+name_collision,C000618,C002967,zelfde naam 'Raeymaekers en Zonen' maar andere stad/BTW (Sint-Niklaas vs Genk) - GEEN duplicaat
+name_collision,C000619,C000818,zelfde naam 'Clima-Group' maar andere stad/BTW (Roeselare vs Turnhout) - GEEN duplicaat
+name_collision,C000623,C004470,zelfde naam 'Construction Remacle' maar andere stad/BTW (Geel vs Charleroi) - GEEN duplicaat
+name_collision,C000625,C003042,zelfde naam 'Timmermans Installatie' maar andere stad/BTW (Beerse vs Tilburg) - GEEN duplicaat
+name_collision,C000627,C000642,zelfde naam 'Kevin Claes' maar andere stad/BTW (Dendermonde vs Helmond) - GEEN duplicaat
+name_collision,C000638,C001180,zelfde naam 'Wijnen Klimaat' maar andere stad/BTW (Tongeren vs Tongeren) - GEEN duplicaat
+name_collision,C000638,C004748,zelfde naam 'Wijnen Klimaat' maar andere stad/BTW (Tongeren vs Dendermonde) - GEEN duplicaat
+name_collision,C000639,C004699,zelfde naam 'Moons Verwarming' maar andere stad/BTW (Deurne vs Köln) - GEEN duplicaat
+name_collision,C000640,C002215,zelfde naam 'Van Gestel Renovatie' maar andere stad/BTW (Nijmegen vs Leuven) - GEEN duplicaat
+name_collision,C000640,C004437,zelfde naam 'Van Gestel Renovatie' maar andere stad/BTW (Nijmegen vs Breda) - GEEN duplicaat
+name_collision,C000640,C004961,zelfde naam 'Van Gestel Renovatie' maar andere stad/BTW (Nijmegen vs Genk) - GEEN duplicaat
+name_collision,C000641,C003889,zelfde naam 'Termo-Line' maar andere stad/BTW (Breda vs Berchem) - GEEN duplicaat
+name_collision,C000641,C004113,zelfde naam 'Termo-Line' maar andere stad/BTW (Breda vs Eindhoven) - GEEN duplicaat
+name_collision,C000641,C004375,zelfde naam 'Termo-Line' maar andere stad/BTW (Breda vs Utrecht) - GEEN duplicaat
+name_collision,C000641,C004451,zelfde naam 'Termo-Line' maar andere stad/BTW (Breda vs Hasselt) - GEEN duplicaat
+name_collision,C000644,C000939,zelfde naam 'Philippe Leclercq' maar andere stad/BTW (Liège vs Seraing) - GEEN duplicaat
+name_collision,C000650,C001043,zelfde naam 'Termo-Tech' maar andere stad/BTW (Diest vs Hasselt) - GEEN duplicaat
+name_collision,C000652,C002934,zelfde naam 'Jansen en Zonen' maar andere stad/BTW (Bree vs Tongeren) - GEEN duplicaat
+name_collision,C000652,C004832,zelfde naam 'Jansen en Zonen' maar andere stad/BTW (Bree vs Amsterdam) - GEEN duplicaat
+name_collision,C000654,C003420,zelfde naam 'Raeymaekers Bouwbedrijf' maar andere stad/BTW (Maaseik vs Maaseik) - GEEN duplicaat
+name_collision,C000654,C005125,zelfde naam 'Raeymaekers Bouwbedrijf' maar andere stad/BTW (Maaseik vs Antwerpen) - GEEN duplicaat
+name_collision,C000658,C001214,zelfde naam 'Jansen Airco' maar andere stad/BTW (Leuven vs Maastricht) - GEEN duplicaat
+name_collision,C000658,C001767,zelfde naam 'Jansen Airco' maar andere stad/BTW (Leuven vs Oudenaarde) - GEEN duplicaat
+name_collision,C000665,C001255,zelfde naam 'TermoPlus' maar andere stad/BTW (Roermond vs Kortrijk) - GEEN duplicaat
+name_collision,C000665,C003969,zelfde naam 'TermoPlus' maar andere stad/BTW (Roermond vs Nijmegen) - GEEN duplicaat
+name_collision,C000668,C002779,zelfde naam 'Heidi Van Hoof' maar andere stad/BTW (Antwerpen vs Ieper) - GEEN duplicaat
+name_collision,C000672,C003940,zelfde naam 'Bram Lemmens' maar andere stad/BTW (Maastricht vs Amsterdam) - GEEN duplicaat
+name_collision,C000677,C003516,zelfde naam 'De Smet Metaalbouw' maar andere stad/BTW (Amsterdam vs Genk) - GEEN duplicaat
+name_collision,C000679,C003534,zelfde naam 'Bogaerts en Zonen' maar andere stad/BTW (Bilzen vs Mechelen) - GEEN duplicaat
+name_collision,C000679,C003552,zelfde naam 'Bogaerts en Zonen' maar andere stad/BTW (Bilzen vs Gent) - GEEN duplicaat
+name_collision,C000680,C003498,zelfde naam 'Delvaux Rénovation' maar andere stad/BTW (Mons vs Nivelles) - GEEN duplicaat
+name_collision,C000686,C000713,zelfde naam 'Smeets Renovatie' maar andere stad/BTW (Maastricht vs Berchem) - GEEN duplicaat
+name_collision,C000687,C005119,zelfde naam 'Demer Verwarming' maar andere stad/BTW (Hasselt vs Lommel) - GEEN duplicaat
+name_collision,C000691,C003903,zelfde naam 'Klimaat Timmermans' maar andere stad/BTW (Gent vs Lommel) - GEEN duplicaat
+name_collision,C000700,C000810,zelfde naam 'Topline Schrijnwerk' maar andere stad/BTW (Brugge vs Roeselare) - GEEN duplicaat
+name_collision,C000700,C001464,zelfde naam 'Topline Schrijnwerk' maar andere stad/BTW (Brugge vs Pelt) - GEEN duplicaat
+name_collision,C000709,C001737,zelfde naam 'Termo-Plus' maar andere stad/BTW (Bree vs Halle) - GEEN duplicaat
+name_collision,C000710,C000826,zelfde naam 'Van den Broeck Sanitair' maar andere stad/BTW (Heerlen vs Venlo) - GEEN duplicaat
+name_collision,C000710,C005193,zelfde naam 'Van den Broeck Sanitair' maar andere stad/BTW (Heerlen vs Herentals) - GEEN duplicaat
+name_collision,C000729,C000918,zelfde naam 'Laurent Climatisation' maar andere stad/BTW (Dinant vs Ottignies) - GEEN duplicaat
+name_collision,C000732,C002288,zelfde naam 'Goossens Schrijnwerk' maar andere stad/BTW (Maaseik vs 's-Hertogenbosch) - GEEN duplicaat
+name_collision,C000732,C003910,zelfde naam 'Goossens Schrijnwerk' maar andere stad/BTW (Maaseik vs Brugge) - GEEN duplicaat
+name_collision,C000735,C003340,zelfde naam 'De Backer en Zonen' maar andere stad/BTW (Oud-Turnhout vs Aalst) - GEEN duplicaat
+name_collision,C000736,C001413,zelfde naam 'Optimaal Schrijnwerk' maar andere stad/BTW (Heerlen vs Sittard) - GEEN duplicaat
+name_collision,C000741,C004153,zelfde naam 'Vos Zinkwerken' maar andere stad/BTW (Aarschot vs Rotterdam) - GEEN duplicaat
+name_collision,C000742,C003028,zelfde naam 'Collard & Fils' maar andere stad/BTW (Namur vs Liège) - GEEN duplicaat
+name_collision,C000748,C001235,zelfde naam 'West Bouwbedrijf' maar andere stad/BTW (Düsseldorf vs Antwerpen) - GEEN duplicaat
+name_collision,C000751,C001770,zelfde naam 'Meijer en Zonen' maar andere stad/BTW (Venlo vs Geel) - GEEN duplicaat
+name_collision,C000752,C001731,zelfde naam 'Cools en Zonen' maar andere stad/BTW (Tilburg vs Hasselt) - GEEN duplicaat
+name_collision,C000752,C004711,zelfde naam 'Cools en Zonen' maar andere stad/BTW (Tilburg vs Helmond) - GEEN duplicaat
+name_collision,C000752,C005182,zelfde naam 'Cools en Zonen' maar andere stad/BTW (Tilburg vs Weert) - GEEN duplicaat
+name_collision,C000753,C003893,zelfde naam 'Sofie Verbruggen' maar andere stad/BTW (Heerlen vs Helmond) - GEEN duplicaat
+name_collision,C000754,C003072,zelfde naam 'Maas Centrale Verwarming' maar andere stad/BTW (Utrecht vs Mechelen) - GEEN duplicaat
+name_collision,C000754,C003309,zelfde naam 'Maas Centrale Verwarming' maar andere stad/BTW (Utrecht vs Hoboken) - GEEN duplicaat
+name_collision,C000767,C001041,zelfde naam 'Mathijs en Zonen' maar andere stad/BTW (Mol vs Tongeren) - GEEN duplicaat
+name_collision,C000767,C002645,zelfde naam 'Mathijs en Zonen' maar andere stad/BTW (Mol vs Hasselt) - GEEN duplicaat
+name_collision,C000767,C003107,zelfde naam 'Mathijs en Zonen' maar andere stad/BTW (Mol vs Weert) - GEEN duplicaat
+name_collision,C000782,C000833,zelfde naam 'Heylen Tuinaanleg' maar andere stad/BTW (Brasschaat vs Bergen op Zoom) - GEEN duplicaat
+name_collision,C000783,C005115,zelfde naam 'Koen Wijnen' maar andere stad/BTW (Hasselt vs Geel) - GEEN duplicaat
+name_collision,C000791,C002926,zelfde naam 'Luc Bosmans' maar andere stad/BTW (Turnhout vs Roeselare) - GEEN duplicaat
+name_collision,C000797,C003519,zelfde naam 'Maas Totaalbouw' maar andere stad/BTW (Lommel vs Mechelen) - GEEN duplicaat
+name_collision,C000798,C002618,zelfde naam 'Aannemingen Op 't Eynde' maar andere stad/BTW (Aalst vs Venlo) - GEEN duplicaat
+name_collision,C000804,C001882,zelfde naam 'Bogaerts Loodgieterswerken' maar andere stad/BTW (Peer vs Maastricht) - GEEN duplicaat
+name_collision,C000804,C004286,zelfde naam 'Bogaerts Loodgieterswerken' maar andere stad/BTW (Peer vs Venlo) - GEEN duplicaat
+name_collision,C000807,C002125,zelfde naam 'Schrijnwerk Janssens' maar andere stad/BTW (Genk vs Maaseik) - GEEN duplicaat
+name_collision,C000811,C003018,zelfde naam 'Van Looy en Zonen' maar andere stad/BTW (Amsterdam vs Maastricht) - GEEN duplicaat
+name_collision,C000811,C003795,zelfde naam 'Van Looy en Zonen' maar andere stad/BTW (Amsterdam vs Gent) - GEEN duplicaat
+name_collision,C000815,C004843,zelfde naam 'Eco-Service' maar andere stad/BTW (Weert vs Mol) - GEEN duplicaat
+name_collision,C000815,C005072,zelfde naam 'Eco-Service' maar andere stad/BTW (Weert vs Lommel) - GEEN duplicaat
+name_collision,C000823,C002441,zelfde naam 'Tecno-Pro' maar andere stad/BTW (Genk vs Tilburg) - GEEN duplicaat
+name_collision,C000823,C005091,zelfde naam 'Tecno-Pro' maar andere stad/BTW (Genk vs Mechelen) - GEEN duplicaat
+name_collision,C000825,C004615,zelfde naam 'Van Dijk Installatie' maar andere stad/BTW (Oss vs Aarschot) - GEEN duplicaat
+name_collision,C000830,C001474,zelfde naam 'Claessens en Zonen' maar andere stad/BTW (Brussel vs Bree) - GEEN duplicaat
+name_collision,C000830,C002160,zelfde naam 'Claessens en Zonen' maar andere stad/BTW (Brussel vs Herentals) - GEEN duplicaat
+name_collision,C000830,C003982,zelfde naam 'Claessens en Zonen' maar andere stad/BTW (Brussel vs Roeselare) - GEEN duplicaat
+name_collision,C000835,C002058,zelfde naam 'Sanitaire Martin' maar andere stad/BTW (Mons vs Tournai) - GEEN duplicaat
+name_collision,C000837,C001450,zelfde naam 'Van Hoof en Zonen' maar andere stad/BTW ('s-Hertogenbosch vs Heerlen) - GEEN duplicaat
+name_collision,C000837,C002409,zelfde naam 'Van Hoof en Zonen' maar andere stad/BTW ('s-Hertogenbosch vs Roeselare) - GEEN duplicaat
+name_collision,C000837,C003632,zelfde naam 'Van Hoof en Zonen' maar andere stad/BTW ('s-Hertogenbosch vs Weert) - GEEN duplicaat
+name_collision,C000837,C003645,zelfde naam 'Van Hoof en Zonen' maar andere stad/BTW ('s-Hertogenbosch vs Heusden-Zolder) - GEEN duplicaat
+name_collision,C000839,C004721,zelfde naam 'Oost Klimaat' maar andere stad/BTW (Hasselt vs Breda) - GEEN duplicaat
+name_collision,C000840,C001892,zelfde naam 'Tom Kuijpers' maar andere stad/BTW (Neerpelt vs Breda) - GEEN duplicaat
+name_collision,C000846,C002123,zelfde naam 'Zinkwerken Mertens' maar andere stad/BTW (Ieper vs Herentals) - GEEN duplicaat
+name_collision,C000852,C002865,zelfde naam 'Bastin Électricité' maar andere stad/BTW (Namur vs Tournai) - GEEN duplicaat
+name_collision,C000856,C000934,zelfde naam 'Van Hoof Zinkwerken' maar andere stad/BTW (Hasselt vs Eindhoven) - GEEN duplicaat
+name_collision,C000859,C004789,zelfde naam 'Verhoeven Sanitair' maar andere stad/BTW (Amsterdam vs Nijmegen) - GEEN duplicaat
+name_collision,C000860,C001363,zelfde naam 'Clima-Line' maar andere stad/BTW (Roermond vs Oss) - GEEN duplicaat
+name_collision,C000860,C002660,zelfde naam 'Clima-Line' maar andere stad/BTW (Roermond vs Aalst) - GEEN duplicaat
+name_collision,C000860,C002669,zelfde naam 'Clima-Line' maar andere stad/BTW (Roermond vs Genk) - GEEN duplicaat
+name_collision,C000860,C003279,zelfde naam 'Clima-Line' maar andere stad/BTW (Roermond vs Maastricht) - GEEN duplicaat
+name_collision,C000860,C003315,zelfde naam 'Clima-Line' maar andere stad/BTW (Roermond vs Merksem) - GEEN duplicaat
+name_collision,C000860,C003568,zelfde naam 'Clima-Line' maar andere stad/BTW (Roermond vs Eindhoven) - GEEN duplicaat
+name_collision,C000864,C003375,zelfde naam 'De Vries & De Vries Verwarming' maar andere stad/BTW (Eindhoven vs Deurne) - GEEN duplicaat
+name_collision,C000873,C002375,zelfde naam 'Aqua-Line' maar andere stad/BTW (Brugge vs Mol) - GEEN duplicaat
+name_collision,C000873,C003917,zelfde naam 'Aqua-Line' maar andere stad/BTW (Brugge vs Eindhoven) - GEEN duplicaat
+name_collision,C000873,C004016,zelfde naam 'Aqua-Line' maar andere stad/BTW (Brugge vs Oud-Turnhout) - GEEN duplicaat
+name_collision,C000873,C005064,zelfde naam 'Aqua-Line' maar andere stad/BTW (Brugge vs Breda) - GEEN duplicaat
+name_collision,C000873,C005160,zelfde naam 'Aqua-Line' maar andere stad/BTW (Brugge vs Pelt) - GEEN duplicaat
+name_collision,C000876,C003684,zelfde naam 'TecnoPro' maar andere stad/BTW (Genk vs Herentals) - GEEN duplicaat
+name_collision,C000877,C001122,zelfde naam 'Schelde Tuinaanleg' maar andere stad/BTW (Boom vs Sint-Niklaas) - GEEN duplicaat
+name_collision,C000877,C004004,zelfde naam 'Schelde Tuinaanleg' maar andere stad/BTW (Boom vs Maastricht) - GEEN duplicaat
+name_collision,C000878,C002222,zelfde naam 'An Smets' maar andere stad/BTW (Halle vs Genk) - GEEN duplicaat
+name_collision,C000882,C001999,zelfde naam 'Termo-Group' maar andere stad/BTW (Bree vs Gent) - GEEN duplicaat
+name_collision,C000882,C002382,zelfde naam 'Termo-Group' maar andere stad/BTW (Bree vs Roermond) - GEEN duplicaat
+name_collision,C000882,C004560,zelfde naam 'Termo-Group' maar andere stad/BTW (Bree vs 's-Hertogenbosch) - GEEN duplicaat
+name_collision,C000882,C004933,zelfde naam 'Termo-Group' maar andere stad/BTW (Bree vs Mechelen) - GEEN duplicaat
+name_collision,C000882,C005024,zelfde naam 'Termo-Group' maar andere stad/BTW (Bree vs Berchem) - GEEN duplicaat
+name_collision,C000885,C001400,zelfde naam 'Verwarming Geerts' maar andere stad/BTW (Mechelen vs Eindhoven) - GEEN duplicaat
+name_collision,C000888,C003324,zelfde naam 'Schelde Rénovation' maar andere stad/BTW (Liège vs Wavre) - GEEN duplicaat
+name_collision,C000889,C005095,zelfde naam 'Termo-Tech' maar andere stad/BTW (Eupen vs Liège) - GEEN duplicaat
+name_collision,C000894,C003650,zelfde naam 'Coppens en Zonen' maar andere stad/BTW (Geel vs Utrecht) - GEEN duplicaat
+name_collision,C000895,C003604,zelfde naam 'Tecno-Tech' maar andere stad/BTW (Schoten vs Eindhoven) - GEEN duplicaat
+name_collision,C000895,C004146,zelfde naam 'Tecno-Tech' maar andere stad/BTW (Schoten vs Brasschaat) - GEEN duplicaat
+name_collision,C000895,C004253,zelfde naam 'Tecno-Tech' maar andere stad/BTW (Schoten vs Kortrijk) - GEEN duplicaat
+name_collision,C000900,C004072,zelfde naam 'Schelde Bouwbedrijf' maar andere stad/BTW (Gent vs Lommel) - GEEN duplicaat
+name_collision,C000903,C002754,zelfde naam 'Vos Bouwbedrijf' maar andere stad/BTW (Liège vs Vilvoorde) - GEEN duplicaat
+name_collision,C000903,C002935,zelfde naam 'Vos Bouwbedrijf' maar andere stad/BTW (Liège vs Turnhout) - GEEN duplicaat
+name_collision,C000907,C004039,zelfde naam 'Volt-Group' maar andere stad/BTW (Ieper vs Lommel) - GEEN duplicaat
+name_collision,C000912,C003269,zelfde naam 'Aqua-Service' maar andere stad/BTW (Brugge vs 's-Hertogenbosch) - GEEN duplicaat
+name_collision,C000916,C002139,zelfde naam 'Airco Claessens' maar andere stad/BTW (Oud-Turnhout vs Brugge) - GEEN duplicaat
+name_collision,C000916,C002413,zelfde naam 'Airco Claessens' maar andere stad/BTW (Oud-Turnhout vs Turnhout) - GEEN duplicaat
+name_collision,C000917,C002828,zelfde naam 'Bart Claes' maar andere stad/BTW (Heerlen vs Utrecht) - GEEN duplicaat
+name_collision,C000922,C003370,zelfde naam 'Thomas Lenaerts' maar andere stad/BTW (Bree vs Tilburg) - GEEN duplicaat
+name_collision,C000922,C003883,zelfde naam 'Thomas Lenaerts' maar andere stad/BTW (Bree vs Diepenbeek) - GEEN duplicaat
+name_collision,C000923,C003220,zelfde naam 'Jacobs en Zonen' maar andere stad/BTW (Boom vs Köln) - GEEN duplicaat
+name_collision,C000923,C004495,zelfde naam 'Jacobs en Zonen' maar andere stad/BTW (Boom vs Nijmegen) - GEEN duplicaat
+name_collision,C000924,C001408,zelfde naam 'TecnoPro' maar andere stad/BTW (Anderlecht vs Namur) - GEEN duplicaat
+name_collision,C000928,C003472,zelfde naam 'De Smet Technieken' maar andere stad/BTW (Boom vs Weert) - GEEN duplicaat
+name_collision,C000930,C005086,zelfde naam 'Maarten Vandeput' maar andere stad/BTW (Amsterdam vs Kortrijk) - GEEN duplicaat
+name_collision,C000942,C001673,zelfde naam 'Toitures Delvaux' maar andere stad/BTW (Liège vs Anderlecht) - GEEN duplicaat
+name_collision,C000946,C001729,zelfde naam 'Euro Verwarming' maar andere stad/BTW (Turnhout vs Waregem) - GEEN duplicaat
+name_collision,C000946,C002631,zelfde naam 'Euro Verwarming' maar andere stad/BTW (Turnhout vs Maastricht) - GEEN duplicaat
+name_collision,C000946,C003142,zelfde naam 'Euro Verwarming' maar andere stad/BTW (Turnhout vs Leopoldsburg) - GEEN duplicaat
+name_collision,C000950,C003133,zelfde naam 'Johan Op de Beeck' maar andere stad/BTW (Venlo vs Leuven) - GEEN duplicaat
+name_collision,C000951,C002156,zelfde naam 'Oost Installatiebedrijf' maar andere stad/BTW (Merksem vs Breda) - GEEN duplicaat
+name_collision,C000954,C002421,zelfde naam 'Willems en Zonen' maar andere stad/BTW (Heusden-Zolder vs Roosendaal) - GEEN duplicaat
+name_collision,C000954,C002718,zelfde naam 'Willems en Zonen' maar andere stad/BTW (Heusden-Zolder vs Geel) - GEEN duplicaat
+name_collision,C000954,C003928,zelfde naam 'Willems en Zonen' maar andere stad/BTW (Heusden-Zolder vs Düsseldorf) - GEEN duplicaat
+name_collision,C000954,C004142,zelfde naam 'Willems en Zonen' maar andere stad/BTW (Heusden-Zolder vs Brussel) - GEEN duplicaat
+name_collision,C000956,C001930,zelfde naam 'Kuijpers Renovatie' maar andere stad/BTW (Brugge vs Hasselt) - GEEN duplicaat
+name_collision,C000959,C002034,zelfde naam 'Piron Installations' maar andere stad/BTW (Schaarbeek vs Brussel) - GEEN duplicaat
+name_collision,C000960,C004537,zelfde naam 'Heylen Technieken' maar andere stad/BTW (Herentals vs Geel) - GEEN duplicaat
+name_collision,C000970,C002127,zelfde naam 'Dubois Technieken' maar andere stad/BTW (Genk vs Maastricht) - GEEN duplicaat
+name_collision,C000970,C004230,zelfde naam 'Dubois Technieken' maar andere stad/BTW (Genk vs Eeklo) - GEEN duplicaat
+name_collision,C000979,C001732,zelfde naam 'Oost Installatie' maar andere stad/BTW (Utrecht vs Geel) - GEEN duplicaat
+name_collision,C000983,C004340,zelfde naam 'Claes Schrijnwerk' maar andere stad/BTW (Herentals vs Retie) - GEEN duplicaat
+name_collision,C000991,C002345,zelfde naam 'De Backer Centrale Verwarming' maar andere stad/BTW (Tilburg vs Brugge) - GEEN duplicaat
+name_collision,C000992,C001549,zelfde naam 'TermoService' maar andere stad/BTW (Geel vs Oudenaarde) - GEEN duplicaat
+name_collision,C000996,C003744,zelfde naam 'Hermans Totaalbouw' maar andere stad/BTW (Eindhoven vs Roeselare) - GEEN duplicaat
+name_collision,C000997,C001806,zelfde naam 'Aqua-Plus' maar andere stad/BTW (Pelt vs Pelt) - GEEN duplicaat
+name_collision,C001002,C002272,zelfde naam 'Wijnen en Zonen' maar andere stad/BTW (Tilburg vs Brussel) - GEEN duplicaat
+name_collision,C001002,C004395,zelfde naam 'Wijnen en Zonen' maar andere stad/BTW (Tilburg vs Lommel) - GEEN duplicaat
+name_collision,C001004,C002784,zelfde naam 'Jan Michiels' maar andere stad/BTW (Antwerpen vs Menen) - GEEN duplicaat
+name_collision,C001010,C001236,zelfde naam 'Timmermans Elektro' maar andere stad/BTW (Turnhout vs Roermond) - GEEN duplicaat
+name_collision,C001018,C004559,zelfde naam 'Jan Stevens' maar andere stad/BTW (Rotterdam vs Genk) - GEEN duplicaat
+name_collision,C001025,C003755,zelfde naam 'Isolatie Leysen' maar andere stad/BTW (Bree vs Waregem) - GEEN duplicaat
+name_collision,C001039,C001055,zelfde naam 'Lenaerts en Zonen' maar andere stad/BTW (Sittard vs Brugge) - GEEN duplicaat
+name_collision,C001039,C002282,zelfde naam 'Lenaerts en Zonen' maar andere stad/BTW (Sittard vs Helmond) - GEEN duplicaat
+name_collision,C001039,C004274,zelfde naam 'Lenaerts en Zonen' maar andere stad/BTW (Sittard vs Sint-Truiden) - GEEN duplicaat
+name_collision,C001046,C003358,zelfde naam 'Hermans en Zonen' maar andere stad/BTW (Aalst vs Gent) - GEEN duplicaat
+name_collision,C001047,C002751,zelfde naam 'Verbruggen en Zonen' maar andere stad/BTW (Nijmegen vs Deurne) - GEEN duplicaat
+name_collision,C001059,C003020,zelfde naam 'De Wit en Zonen' maar andere stad/BTW (Utrecht vs Utrecht) - GEEN duplicaat
+name_collision,C001059,C004114,zelfde naam 'De Wit en Zonen' maar andere stad/BTW (Utrecht vs Tilburg) - GEEN duplicaat
+name_collision,C001060,C004084,zelfde naam 'Leysen Centrale Verwarming' maar andere stad/BTW (Hasselt vs Lanaken) - GEEN duplicaat
+name_collision,C001062,C004662,zelfde naam 'Cuyvers en Zonen' maar andere stad/BTW (Maastricht vs Antwerpen) - GEEN duplicaat
+name_collision,C001065,C003318,zelfde naam 'Mertens Renovatie' maar andere stad/BTW (Bilzen vs Lommel) - GEEN duplicaat
+name_collision,C001067,C003457,zelfde naam 'Van Gestel Schrijnwerk' maar andere stad/BTW (Lanaken vs Berchem) - GEEN duplicaat
+name_collision,C001077,C003577,zelfde naam 'Climatisation Martin' maar andere stad/BTW (Elsene vs Charleroi) - GEEN duplicaat
+name_collision,C001080,C001343,zelfde naam 'Limburg Isolatie' maar andere stad/BTW (Kortrijk vs Maaseik) - GEEN duplicaat
+name_collision,C001083,C001251,zelfde naam 'Volt-Line' maar andere stad/BTW (Charleroi vs Elsene) - GEEN duplicaat
+name_collision,C001093,C001198,zelfde naam 'Maarten Verhoeven' maar andere stad/BTW (Breda vs Heusden-Zolder) - GEEN duplicaat
+name_collision,C001095,C004526,zelfde naam 'AquaPlus' maar andere stad/BTW (Maaseik vs Roermond) - GEEN duplicaat
+name_collision,C001096,C001703,zelfde naam 'Luyten Aannemingen' maar andere stad/BTW (Sint-Niklaas vs Neerpelt) - GEEN duplicaat
+name_collision,C001100,C001696,zelfde naam 'Van Dijk en Zonen' maar andere stad/BTW (Gent vs Breda) - GEEN duplicaat
+name_collision,C001105,C003619,zelfde naam 'Eco-Pro' maar andere stad/BTW (Maastricht vs Düsseldorf) - GEEN duplicaat
+name_collision,C001105,C004086,zelfde naam 'Eco-Pro' maar andere stad/BTW (Maastricht vs Tienen) - GEEN duplicaat
+name_collision,C001112,C002178,zelfde naam 'Op de Beeck Isolatie' maar andere stad/BTW (Eindhoven vs Vilvoorde) - GEEN duplicaat
+name_collision,C001112,C003451,zelfde naam 'Op de Beeck Isolatie' maar andere stad/BTW (Eindhoven vs Oss) - GEEN duplicaat
+name_collision,C001113,C001510,zelfde naam 'Tecno-Plus' maar andere stad/BTW (Anderlecht vs Gembloux) - GEEN duplicaat
+name_collision,C001113,C002352,zelfde naam 'Tecno-Plus' maar andere stad/BTW (Anderlecht vs Schaarbeek) - GEEN duplicaat
+name_collision,C001115,C004245,zelfde naam 'Bouwbedrijf Stevens' maar andere stad/BTW (Herentals vs Hasselt) - GEEN duplicaat
+name_collision,C001117,C003643,zelfde naam 'Wellens Schrijnwerk' maar andere stad/BTW (Antwerpen vs Tilburg) - GEEN duplicaat
+name_collision,C001128,C003967,zelfde naam 'Claes en Zonen' maar andere stad/BTW (Tilburg vs Lommel) - GEEN duplicaat
+name_collision,C001133,C003533,zelfde naam 'Helmond Elektro' maar andere stad/BTW (Helmond vs Helmond) - GEEN duplicaat
+name_collision,C001135,C002459,zelfde naam 'Antwerpen Loodgieterswerken' maar andere stad/BTW (Antwerpen vs Antwerpen) - GEEN duplicaat
+name_collision,C001137,C001841,zelfde naam 'TermoGroup' maar andere stad/BTW (Nijmegen vs Hoboken) - GEEN duplicaat
+name_collision,C001137,C003056,zelfde naam 'TermoGroup' maar andere stad/BTW (Nijmegen vs Kapellen) - GEEN duplicaat
+name_collision,C001144,C002558,zelfde naam 'Verwarming Hendrickx' maar andere stad/BTW (Breda vs Venlo) - GEEN duplicaat
+name_collision,C001148,C004628,zelfde naam 'Mathieu Climatisation' maar andere stad/BTW (Seraing vs Elsene) - GEEN duplicaat
+name_collision,C001158,C002063,zelfde naam 'Eco-Service' maar andere stad/BTW (Mol vs Mechelen) - GEEN duplicaat
+name_collision,C001158,C002374,zelfde naam 'Eco-Service' maar andere stad/BTW (Mol vs Eindhoven) - GEEN duplicaat
+name_collision,C001158,C004170,zelfde naam 'Eco-Service' maar andere stad/BTW (Mol vs Diest) - GEEN duplicaat
+name_collision,C001169,C002203,zelfde naam 'Francois Toitures' maar andere stad/BTW (Namur vs La Louvière) - GEEN duplicaat
+name_collision,C001174,C005073,zelfde naam 'Totaalbouw Martens' maar andere stad/BTW (Geel vs Köln) - GEEN duplicaat
+name_collision,C001189,C002325,zelfde naam 'Hoekstra en Zonen' maar andere stad/BTW (Berchem vs Sint-Truiden) - GEEN duplicaat
+name_collision,C001196,C002097,zelfde naam 'TecnoTech' maar andere stad/BTW (Beringen vs Waregem) - GEEN duplicaat
+name_collision,C001196,C003713,zelfde naam 'TecnoTech' maar andere stad/BTW (Beringen vs Eindhoven) - GEEN duplicaat
+name_collision,C001197,C003392,zelfde naam 'Nete Tuinaanleg' maar andere stad/BTW (Beringen vs Antwerpen) - GEEN duplicaat
+name_collision,C001206,C001484,zelfde naam 'West Totaalbouw' maar andere stad/BTW (Geel vs Genk) - GEEN duplicaat
+name_collision,C001206,C002717,zelfde naam 'West Totaalbouw' maar andere stad/BTW (Geel vs Utrecht) - GEEN duplicaat
+name_collision,C001207,C003444,zelfde naam 'Ilse Timmermans' maar andere stad/BTW (Turnhout vs Sittard) - GEEN duplicaat
+name_collision,C001208,C003011,zelfde naam 'Kempen Aannemingen' maar andere stad/BTW (Genk vs Heusden-Zolder) - GEEN duplicaat
+name_collision,C001208,C004392,zelfde naam 'Kempen Aannemingen' maar andere stad/BTW (Genk vs Utrecht) - GEEN duplicaat
+name_collision,C001210,C003024,zelfde naam 'Hanssens Sanitaire' maar andere stad/BTW (Namur vs Elsene) - GEEN duplicaat
+name_collision,C001216,C004886,zelfde naam 'Smets Verwarming' maar andere stad/BTW (Roermond vs Schoten) - GEEN duplicaat
+name_collision,C001219,C001280,zelfde naam 'Moons Bouwbedrijf' maar andere stad/BTW (Weert vs Geel) - GEEN duplicaat
+name_collision,C001224,C002881,zelfde naam 'Goossens Bouw' maar andere stad/BTW (Hasselt vs Merksem) - GEEN duplicaat
+name_collision,C001224,C004062,zelfde naam 'Goossens Bouw' maar andere stad/BTW (Hasselt vs Genk) - GEEN duplicaat
+name_collision,C001227,C003624,zelfde naam 'VoltService' maar andere stad/BTW (Gent vs Mol) - GEEN duplicaat
+name_collision,C001227,C005090,zelfde naam 'VoltService' maar andere stad/BTW (Gent vs Nijmegen) - GEEN duplicaat
+name_collision,C001232,C002949,zelfde naam 'Expert Totaalbouw' maar andere stad/BTW (Brugge vs Mol) - GEEN duplicaat
+name_collision,C001232,C003308,zelfde naam 'Expert Totaalbouw' maar andere stad/BTW (Brugge vs Heerlen) - GEEN duplicaat
+name_collision,C001234,C001272,zelfde naam 'Mons Rénovation' maar andere stad/BTW (Mons vs Turnhout) - GEEN duplicaat
+name_collision,C001237,C002159,zelfde naam 'Breda Schrijnwerk' maar andere stad/BTW (Breda vs Breda) - GEEN duplicaat
+name_collision,C001237,C002833,zelfde naam 'Breda Schrijnwerk' maar andere stad/BTW (Breda vs Breda) - GEEN duplicaat
+name_collision,C001238,C003059,zelfde naam 'Mathijs Isolatie' maar andere stad/BTW (Brasschaat vs Oostende) - GEEN duplicaat
+name_collision,C001243,C003886,zelfde naam 'Geerts Verwarming' maar andere stad/BTW (Diest vs Hasselt) - GEEN duplicaat
+name_collision,C001259,C001377,zelfde naam 'Ardenne Loodgieterswerken' maar andere stad/BTW (Weert vs Antwerpen) - GEEN duplicaat
+name_collision,C001262,C003337,zelfde naam 'Raeymaekers Loodgieterswerken' maar andere stad/BTW (Retie vs Ieper) - GEEN duplicaat
+name_collision,C001262,C003731,zelfde naam 'Raeymaekers Loodgieterswerken' maar andere stad/BTW (Retie vs Mol) - GEEN duplicaat
+name_collision,C001263,C002535,zelfde naam 'Technics Op 't Eynde' maar andere stad/BTW (Geel vs Arendonk) - GEEN duplicaat
+name_collision,C001266,C001932,zelfde naam 'Van Hoof Aannemingen' maar andere stad/BTW (Antwerpen vs Mechelen) - GEEN duplicaat
+name_collision,C001266,C005151,zelfde naam 'Van Hoof Aannemingen' maar andere stad/BTW (Antwerpen vs Hoboken) - GEEN duplicaat
+name_collision,C001267,C001745,zelfde naam 'ClimaLine' maar andere stad/BTW (Leuven vs Geel) - GEEN duplicaat
+name_collision,C001267,C002957,zelfde naam 'ClimaLine' maar andere stad/BTW (Leuven vs Hoboken) - GEEN duplicaat
+name_collision,C001267,C004019,zelfde naam 'ClimaLine' maar andere stad/BTW (Leuven vs Brugge) - GEEN duplicaat
+name_collision,C001267,C005198,zelfde naam 'ClimaLine' maar andere stad/BTW (Leuven vs Heerlen) - GEEN duplicaat
+name_collision,C001269,C002303,zelfde naam 'Vandeput Isolatie' maar andere stad/BTW (Breda vs Gent) - GEEN duplicaat
+name_collision,C001274,C004100,zelfde naam 'Smets Centrale Verwarming' maar andere stad/BTW (Hasselt vs Tilburg) - GEEN duplicaat
+name_collision,C001283,C003780,zelfde naam 'Vlaanderen Sanitaire' maar andere stad/BTW (Arlon vs Eupen) - GEEN duplicaat
+name_collision,C001283,C004200,zelfde naam 'Vlaanderen Sanitaire' maar andere stad/BTW (Arlon vs Luxembourg) - GEEN duplicaat
+name_collision,C001283,C004382,zelfde naam 'Vlaanderen Sanitaire' maar andere stad/BTW (Arlon vs Namur) - GEEN duplicaat
+name_collision,C001286,C003535,zelfde naam 'Liesbeth Moons' maar andere stad/BTW (Leuven vs Herentals) - GEEN duplicaat
+name_collision,C001288,C001933,zelfde naam 'Claes Metaalbouw' maar andere stad/BTW (Oud-Turnhout vs Beringen) - GEEN duplicaat
+name_collision,C001293,C002376,zelfde naam 'De Wit Zinkwerken' maar andere stad/BTW (Gent vs Geel) - GEEN duplicaat
+name_collision,C001299,C001499,zelfde naam 'Goossens Sanitair' maar andere stad/BTW (Merksem vs Antwerpen) - GEEN duplicaat
+name_collision,C001299,C001757,zelfde naam 'Goossens Sanitair' maar andere stad/BTW (Merksem vs Deurne) - GEEN duplicaat
+name_collision,C001315,C001705,zelfde naam 'Hermans en Zonen' maar andere stad/BTW (Lommel vs Kontich) - GEEN duplicaat
+name_collision,C001315,C001956,zelfde naam 'Hermans en Zonen' maar andere stad/BTW (Lommel vs Aalst) - GEEN duplicaat
+name_collision,C001315,C002281,zelfde naam 'Hermans en Zonen' maar andere stad/BTW (Lommel vs Hasselt) - GEEN duplicaat
+name_collision,C001315,C003189,zelfde naam 'Hermans en Zonen' maar andere stad/BTW (Lommel vs Bergen op Zoom) - GEEN duplicaat
+name_collision,C001317,C003582,zelfde naam 'Clima-Group' maar andere stad/BTW (Tongeren vs Sint-Truiden) - GEEN duplicaat
+name_collision,C001326,C002224,zelfde naam 'Eco-Line' maar andere stad/BTW (Leopoldsburg vs Genk) - GEEN duplicaat
+name_collision,C001332,C001488,zelfde naam 'ClimaLine' maar andere stad/BTW (Luxembourg vs Anderlecht) - GEEN duplicaat
+name_collision,C001332,C001684,zelfde naam 'ClimaLine' maar andere stad/BTW (Luxembourg vs Verviers) - GEEN duplicaat
+name_collision,C001332,C001906,zelfde naam 'ClimaLine' maar andere stad/BTW (Luxembourg vs Namur) - GEEN duplicaat
+name_collision,C001334,C002937,zelfde naam 'Volt-Tech' maar andere stad/BTW (Kortrijk vs Diepenbeek) - GEEN duplicaat
+name_collision,C001335,C001522,zelfde naam 'Van Dijk en Zonen' maar andere stad/BTW (Peer vs Neerpelt) - GEEN duplicaat
+name_collision,C001335,C001998,zelfde naam 'Van Dijk en Zonen' maar andere stad/BTW (Peer vs Pelt) - GEEN duplicaat
+name_collision,C001335,C002191,zelfde naam 'Van Dijk en Zonen' maar andere stad/BTW (Peer vs Aarschot) - GEEN duplicaat
+name_collision,C001335,C003251,zelfde naam 'Van Dijk en Zonen' maar andere stad/BTW (Peer vs Breda) - GEEN duplicaat
+name_collision,C001340,C003384,zelfde naam 'Heylen Klimaat' maar andere stad/BTW (Roosendaal vs Köln) - GEEN duplicaat
+name_collision,C001351,C002287,zelfde naam 'Clima-Service' maar andere stad/BTW (Vilvoorde vs Brugge) - GEEN duplicaat
+name_collision,C001351,C004635,zelfde naam 'Clima-Service' maar andere stad/BTW (Vilvoorde vs Mortsel) - GEEN duplicaat
+name_collision,C001351,C004960,zelfde naam 'Clima-Service' maar andere stad/BTW (Vilvoorde vs Bilzen) - GEEN duplicaat
+name_collision,C001352,C001669,zelfde naam 'AquaLine' maar andere stad/BTW (Amsterdam vs Brugge) - GEEN duplicaat
+name_collision,C001352,C002157,zelfde naam 'AquaLine' maar andere stad/BTW (Amsterdam vs Herentals) - GEEN duplicaat
+name_collision,C001352,C002924,zelfde naam 'AquaLine' maar andere stad/BTW (Amsterdam vs Sint-Truiden) - GEEN duplicaat
+name_collision,C001352,C003145,zelfde naam 'AquaLine' maar andere stad/BTW (Amsterdam vs Brussel) - GEEN duplicaat
+name_collision,C001352,C003900,zelfde naam 'AquaLine' maar andere stad/BTW (Amsterdam vs Amsterdam) - GEEN duplicaat
+name_collision,C001352,C004782,zelfde naam 'AquaLine' maar andere stad/BTW (Amsterdam vs Roosendaal) - GEEN duplicaat
+name_collision,C001364,C003205,zelfde naam 'Koen Bakker' maar andere stad/BTW (Berchem vs Kortrijk) - GEEN duplicaat
+name_collision,C001365,C001989,zelfde naam 'Verbruggen Metaalbouw' maar andere stad/BTW (Heerlen vs Genk) - GEEN duplicaat
+name_collision,C001376,C003273,zelfde naam 'Volt-Plus' maar andere stad/BTW (Nijmegen vs 's-Hertogenbosch) - GEEN duplicaat
+name_collision,C001376,C004854,zelfde naam 'Volt-Plus' maar andere stad/BTW (Nijmegen vs Beerse) - GEEN duplicaat
+name_collision,C001379,C003558,zelfde naam 'Maes Elektro' maar andere stad/BTW (Hasselt vs Diepenbeek) - GEEN duplicaat
+name_collision,C001384,C003557,zelfde naam 'Wijnen Technieken' maar andere stad/BTW (Mortsel vs Mol) - GEEN duplicaat
+name_collision,C001387,C001918,zelfde naam 'EcoLine' maar andere stad/BTW (Nijmegen vs Antwerpen) - GEEN duplicaat
+name_collision,C001387,C002948,zelfde naam 'EcoLine' maar andere stad/BTW (Nijmegen vs Brasschaat) - GEEN duplicaat
+name_collision,C001388,C004474,zelfde naam 'Bouw Moons' maar andere stad/BTW (Aarschot vs Helmond) - GEEN duplicaat
+name_collision,C001389,C001837,zelfde naam 'Demer Metaalbouw' maar andere stad/BTW (Beringen vs Schoten) - GEEN duplicaat
+name_collision,C001395,C001854,zelfde naam 'De Vries en Zonen' maar andere stad/BTW ('s-Hertogenbosch vs Lommel) - GEEN duplicaat
+name_collision,C001395,C004192,zelfde naam 'De Vries en Zonen' maar andere stad/BTW ('s-Hertogenbosch vs Lanaken) - GEEN duplicaat
+name_collision,C001395,C004907,zelfde naam 'De Vries en Zonen' maar andere stad/BTW ('s-Hertogenbosch vs Helmond) - GEEN duplicaat
+name_collision,C001397,C002825,zelfde naam 'Thiry & Leclercq Techniques Spéciales' maar andere stad/BTW (Dinant vs Heusden-Zolder) - GEEN duplicaat
+name_collision,C001407,C002573,zelfde naam 'Gillet Installations' maar andere stad/BTW (Wavre vs Seraing) - GEEN duplicaat
+name_collision,C001409,C001736,zelfde naam 'Op de Beeck Airco' maar andere stad/BTW (Gent vs Hasselt) - GEEN duplicaat
+name_collision,C001411,C002806,zelfde naam 'Mathieu Installations' maar andere stad/BTW (La Louvière vs Wavre) - GEEN duplicaat
+name_collision,C001418,C003019,zelfde naam 'Schrijnwerk Vermeulen' maar andere stad/BTW (Amsterdam vs Arendonk) - GEEN duplicaat
+name_collision,C001422,C004767,zelfde naam 'Cools Klimaat' maar andere stad/BTW (Eindhoven vs Halle) - GEEN duplicaat
+name_collision,C001430,C004077,zelfde naam 'Vlaanderen Tuinaanleg' maar andere stad/BTW (Mol vs Breda) - GEEN duplicaat
+name_collision,C001438,C005088,zelfde naam 'Dumont & Fils' maar andere stad/BTW (Mons vs Wavre) - GEEN duplicaat
+name_collision,C001443,C002260,zelfde naam 'Installatie Smeets' maar andere stad/BTW (Mol vs Neerpelt) - GEEN duplicaat
+name_collision,C001443,C003332,zelfde naam 'Installatie Smeets' maar andere stad/BTW (Mol vs Mol) - GEEN duplicaat
+name_collision,C001452,C001665,zelfde naam 'Rudi Dubois' maar andere stad/BTW (Ieper vs Tongeren) - GEEN duplicaat
+name_collision,C001453,C003091,zelfde naam 'VoltService' maar andere stad/BTW (Tournai vs La Louvière) - GEEN duplicaat
+name_collision,C001459,C002036,zelfde naam 'Moons Technics' maar andere stad/BTW (Brussel vs 's-Hertogenbosch) - GEEN duplicaat
+name_collision,C001459,C002552,zelfde naam 'Moons Technics' maar andere stad/BTW (Brussel vs Sittard) - GEEN duplicaat
+name_collision,C001459,C004965,zelfde naam 'Moons Technics' maar andere stad/BTW (Brussel vs Deurne) - GEEN duplicaat
+name_collision,C001466,C003190,zelfde naam 'Mertens Loodgieterswerken' maar andere stad/BTW (Hoboken vs Genk) - GEEN duplicaat
+name_collision,C001466,C003724,zelfde naam 'Mertens Loodgieterswerken' maar andere stad/BTW (Hoboken vs Heusden-Zolder) - GEEN duplicaat
+name_collision,C001483,C001568,zelfde naam 'Volt-Line' maar andere stad/BTW (Schoten vs Bilzen) - GEEN duplicaat
+name_collision,C001483,C002933,zelfde naam 'Volt-Line' maar andere stad/BTW (Schoten vs 's-Hertogenbosch) - GEEN duplicaat
+name_collision,C001483,C003709,zelfde naam 'Volt-Line' maar andere stad/BTW (Schoten vs Mortsel) - GEEN duplicaat
+name_collision,C001483,C003769,zelfde naam 'Volt-Line' maar andere stad/BTW (Schoten vs Roosendaal) - GEEN duplicaat
+name_collision,C001483,C003854,zelfde naam 'Volt-Line' maar andere stad/BTW (Schoten vs Sittard) - GEEN duplicaat
+name_collision,C001483,C005114,zelfde naam 'Volt-Line' maar andere stad/BTW (Schoten vs Diest) - GEEN duplicaat
+name_collision,C001486,C003050,zelfde naam 'Aqua-Pro' maar andere stad/BTW (Helmond vs Vilvoorde) - GEEN duplicaat
+name_collision,C001489,C004436,zelfde naam 'Renard Techniques Spéciales' maar andere stad/BTW (Dinant vs Liège) - GEEN duplicaat
+name_collision,C001493,C005101,zelfde naam 'Aqua-Tech' maar andere stad/BTW (Berchem vs Beringen) - GEEN duplicaat
+name_collision,C001495,C001511,zelfde naam 'Vermeulen Centrale Verwarming' maar andere stad/BTW (Hasselt vs Eindhoven) - GEEN duplicaat
+name_collision,C001495,C002276,zelfde naam 'Vermeulen Centrale Verwarming' maar andere stad/BTW (Hasselt vs Genk) - GEEN duplicaat
+name_collision,C001507,C003291,zelfde naam 'Ardenne Schrijnwerk' maar andere stad/BTW (Mortsel vs Aalst) - GEEN duplicaat
+name_collision,C001508,C002810,zelfde naam 'Plomberie Delvaux' maar andere stad/BTW (Charleroi vs Arlon) - GEEN duplicaat
+name_collision,C001516,C004461,zelfde naam 'Schelde Schrijnwerk' maar andere stad/BTW (Sint-Niklaas vs Brugge) - GEEN duplicaat
+name_collision,C001521,C001575,zelfde naam 'ClimaPro' maar andere stad/BTW (Mol vs Utrecht) - GEEN duplicaat
+name_collision,C001521,C003899,zelfde naam 'ClimaPro' maar andere stad/BTW (Mol vs Leopoldsburg) - GEEN duplicaat
+name_collision,C001527,C002688,zelfde naam 'Verhoeven en Zonen' maar andere stad/BTW (Boom vs Weert) - GEEN duplicaat
+name_collision,C001555,C002791,zelfde naam 'Van Looy Klimaat' maar andere stad/BTW (Herentals vs Leopoldsburg) - GEEN duplicaat
+name_collision,C001555,C004075,zelfde naam 'Van Looy Klimaat' maar andere stad/BTW (Herentals vs Herentals) - GEEN duplicaat
+name_collision,C001560,C002117,zelfde naam 'Klimaat Claes' maar andere stad/BTW (Pelt vs Roosendaal) - GEEN duplicaat
+name_collision,C001567,C004239,zelfde naam 'Michiels Airco' maar andere stad/BTW (Hasselt vs Heerlen) - GEEN duplicaat
+name_collision,C001580,C001825,zelfde naam 'Nick Segers' maar andere stad/BTW (Eindhoven vs Amsterdam) - GEEN duplicaat
+name_collision,C001586,C002188,zelfde naam 'ClimaGroup' maar andere stad/BTW (Herentals vs Roermond) - GEEN duplicaat
+name_collision,C001586,C003262,zelfde naam 'ClimaGroup' maar andere stad/BTW (Herentals vs Roermond) - GEEN duplicaat
+name_collision,C001586,C004249,zelfde naam 'ClimaGroup' maar andere stad/BTW (Herentals vs Helmond) - GEEN duplicaat
+name_collision,C001592,C002363,zelfde naam 'Els Raeymaekers' maar andere stad/BTW (Turnhout vs Turnhout) - GEEN duplicaat
+name_collision,C001594,C001996,zelfde naam 'Vandeput Technieken' maar andere stad/BTW (Brasschaat vs Turnhout) - GEEN duplicaat
+name_collision,C001594,C004252,zelfde naam 'Vandeput Technieken' maar andere stad/BTW (Brasschaat vs Weert) - GEEN duplicaat
+name_collision,C001598,C003433,zelfde naam 'Stevens Schrijnwerk' maar andere stad/BTW (Antwerpen vs Sint-Truiden) - GEEN duplicaat
+name_collision,C001599,C004124,zelfde naam 'Lars Coppens' maar andere stad/BTW (Peer vs Maastricht) - GEEN duplicaat
+name_collision,C001605,C002642,zelfde naam 'Renovatie Jansen' maar andere stad/BTW (Antwerpen vs Roermond) - GEEN duplicaat
+name_collision,C001606,C004592,zelfde naam 'Mathijs Sanitair' maar andere stad/BTW (Sittard vs Antwerpen) - GEEN duplicaat
+name_collision,C001609,C002960,zelfde naam 'Heylen en Zonen' maar andere stad/BTW (Leuven vs Maasmechelen) - GEEN duplicaat
+name_collision,C001609,C004409,zelfde naam 'Heylen en Zonen' maar andere stad/BTW (Leuven vs Heusden-Zolder) - GEEN duplicaat
+name_collision,C001609,C005163,zelfde naam 'Heylen en Zonen' maar andere stad/BTW (Leuven vs Weert) - GEEN duplicaat
+name_collision,C001611,C001648,zelfde naam 'Michiels Bouw' maar andere stad/BTW (Diepenbeek vs Geel) - GEEN duplicaat
+name_collision,C001611,C003226,zelfde naam 'Michiels Bouw' maar andere stad/BTW (Diepenbeek vs Pelt) - GEEN duplicaat
+name_collision,C001617,C001901,zelfde naam 'Francois Rénovation' maar andere stad/BTW (Gembloux vs Liège) - GEEN duplicaat
+name_collision,C001621,C004352,zelfde naam 'Lambrechts Aannemingen' maar andere stad/BTW (Amsterdam vs Utrecht) - GEEN duplicaat
+name_collision,C001624,C004805,zelfde naam 'Bart Van Looy' maar andere stad/BTW (Maasmechelen vs Oss) - GEEN duplicaat
+name_collision,C001628,C004418,zelfde naam 'Lars Op de Beeck' maar andere stad/BTW (Brussel vs Breda) - GEEN duplicaat
+name_collision,C001630,C004358,zelfde naam 'Techniques Spéciales Francois' maar andere stad/BTW (Wavre vs Seraing) - GEEN duplicaat
+name_collision,C001632,C003844,zelfde naam 'Ardenne Zinkwerken' maar andere stad/BTW (Venlo vs Mol) - GEEN duplicaat
+name_collision,C001639,C005183,zelfde naam 'Airco Smets' maar andere stad/BTW (Brussel vs Pelt) - GEEN duplicaat
+name_collision,C001644,C003238,zelfde naam 'Vanderstraeten Airco' maar andere stad/BTW (Antwerpen vs Vilvoorde) - GEEN duplicaat
+name_collision,C001646,C004723,zelfde naam 'Aqua-Pro' maar andere stad/BTW (Diest vs Kortrijk) - GEEN duplicaat
+name_collision,C001661,C004952,zelfde naam 'Vlaanderen Zinkwerken' maar andere stad/BTW (Utrecht vs Beerse) - GEEN duplicaat
+name_collision,C001664,C004535,zelfde naam 'Timmermans Metaalbouw' maar andere stad/BTW (Köln vs Geel) - GEEN duplicaat
+name_collision,C001671,C004650,zelfde naam 'Martin Toitures' maar andere stad/BTW (Dinant vs Schaarbeek) - GEEN duplicaat
+name_collision,C001676,C002476,zelfde naam 'Thierry Remacle' maar andere stad/BTW (Luxembourg vs Schaarbeek) - GEEN duplicaat
+name_collision,C001679,C004761,zelfde naam 'Jansen Sanitair' maar andere stad/BTW (Wilrijk vs Kortrijk) - GEEN duplicaat
+name_collision,C001681,C003766,zelfde naam 'Klimaat Lambrechts' maar andere stad/BTW (Venlo vs Lommel) - GEEN duplicaat
+name_collision,C001681,C004083,zelfde naam 'Klimaat Lambrechts' maar andere stad/BTW (Venlo vs Weert) - GEEN duplicaat
+name_collision,C001688,C004205,zelfde naam 'Topline Aannemingen' maar andere stad/BTW (Lanaken vs Tilburg) - GEEN duplicaat
+name_collision,C001690,C002079,zelfde naam 'Kuijpers en Zonen' maar andere stad/BTW (Pelt vs Mol) - GEEN duplicaat
+name_collision,C001690,C002954,zelfde naam 'Kuijpers en Zonen' maar andere stad/BTW (Pelt vs Brugge) - GEEN duplicaat
+name_collision,C001700,C003742,zelfde naam 'Ardenne Isolatie' maar andere stad/BTW (Maaseik vs Brugge) - GEEN duplicaat
+name_collision,C001708,C004679,zelfde naam 'Vos Tuinaanleg' maar andere stad/BTW (Gent vs Bergen op Zoom) - GEEN duplicaat
+name_collision,C001715,C004616,zelfde naam 'Oost Schrijnwerk' maar andere stad/BTW (Roermond vs Mol) - GEEN duplicaat
+name_collision,C001726,C002461,zelfde naam 'Nete Klimaat' maar andere stad/BTW (Roermond vs Diepenbeek) - GEEN duplicaat
+name_collision,C001726,C002990,zelfde naam 'Nete Klimaat' maar andere stad/BTW (Roermond vs Merksem) - GEEN duplicaat
+name_collision,C001726,C003698,zelfde naam 'Nete Klimaat' maar andere stad/BTW (Roermond vs Roosendaal) - GEEN duplicaat
+name_collision,C001730,C005128,zelfde naam 'Centrale Verwarming Wellens' maar andere stad/BTW (Eindhoven vs Wilrijk) - GEEN duplicaat
+name_collision,C001744,C003176,zelfde naam 'Volt-Pro' maar andere stad/BTW (Pelt vs Eindhoven) - GEEN duplicaat
+name_collision,C001744,C004819,zelfde naam 'Volt-Pro' maar andere stad/BTW (Pelt vs Mortsel) - GEEN duplicaat
+name_collision,C001749,C003284,zelfde naam 'Topline Totaalbouw' maar andere stad/BTW (Lommel vs Turnhout) - GEEN duplicaat
+name_collision,C001750,C003023,zelfde naam 'Oost Sanitair' maar andere stad/BTW (Leopoldsburg vs Nijmegen) - GEEN duplicaat
+name_collision,C001759,C002315,zelfde naam 'Van Looy Airco' maar andere stad/BTW (Heerlen vs Ieper) - GEEN duplicaat
+name_collision,C001759,C003754,zelfde naam 'Van Looy Airco' maar andere stad/BTW (Heerlen vs Mechelen) - GEEN duplicaat
+name_collision,C001763,C003029,zelfde naam 'Van Gestel en Zonen' maar andere stad/BTW (Oudenaarde vs Turnhout) - GEEN duplicaat
+name_collision,C001766,C004660,zelfde naam 'Lemmens Verwarming' maar andere stad/BTW (Amsterdam vs Neerpelt) - GEEN duplicaat
+name_collision,C001774,C004175,zelfde naam 'Peeters en Zonen' maar andere stad/BTW (Aachen vs Leopoldsburg) - GEEN duplicaat
+name_collision,C001785,C001981,zelfde naam 'Dirk Schoofs' maar andere stad/BTW (Breda vs Merksem) - GEEN duplicaat
+name_collision,C001787,C004139,zelfde naam 'Wouters Loodgieterswerken' maar andere stad/BTW (Aarschot vs Aalst) - GEEN duplicaat
+name_collision,C001797,C003250,zelfde naam 'Smeets Verwarming' maar andere stad/BTW (Diest vs Geel) - GEEN duplicaat
+name_collision,C001798,C003000,zelfde naam 'Brabant Airco' maar andere stad/BTW (Utrecht vs Lanaken) - GEEN duplicaat
+name_collision,C001800,C004386,zelfde naam 'An Kuijpers' maar andere stad/BTW (Maasmechelen vs Utrecht) - GEEN duplicaat
+name_collision,C001808,C003639,zelfde naam 'Vos Technieken' maar andere stad/BTW (Eindhoven vs Tilburg) - GEEN duplicaat
+name_collision,C001809,C004389,zelfde naam 'TermoLine' maar andere stad/BTW (Eindhoven vs Hasselt) - GEEN duplicaat
+name_collision,C001811,C004772,zelfde naam 'Nete Dakwerken' maar andere stad/BTW (Heerlen vs Oss) - GEEN duplicaat
+name_collision,C001812,C001872,zelfde naam 'Martens en Zonen' maar andere stad/BTW (Roermond vs Leuven) - GEEN duplicaat
+name_collision,C001812,C003824,zelfde naam 'Martens en Zonen' maar andere stad/BTW (Roermond vs Brugge) - GEEN duplicaat
+name_collision,C001812,C004278,zelfde naam 'Martens en Zonen' maar andere stad/BTW (Roermond vs Venlo) - GEEN duplicaat
+name_collision,C001820,C004863,zelfde naam 'Eddy Leysen' maar andere stad/BTW (Roeselare vs 's-Hertogenbosch) - GEEN duplicaat
+name_collision,C001821,C002015,zelfde naam 'Limburg Technieken' maar andere stad/BTW (Geel vs Maastricht) - GEEN duplicaat
+name_collision,C001821,C002509,zelfde naam 'Limburg Technieken' maar andere stad/BTW (Geel vs Roeselare) - GEEN duplicaat
+name_collision,C001826,C003484,zelfde naam 'Euro Airco' maar andere stad/BTW (Dendermonde vs Hasselt) - GEEN duplicaat
+name_collision,C001827,C004529,zelfde naam 'Claes Sanitair' maar andere stad/BTW (Aalst vs Sint-Truiden) - GEEN duplicaat
+name_collision,C001828,C003048,zelfde naam 'Meuse Renovatie' maar andere stad/BTW (Ieper vs Oss) - GEEN duplicaat
+name_collision,C001828,C004785,zelfde naam 'Meuse Renovatie' maar andere stad/BTW (Ieper vs Leuven) - GEEN duplicaat
+name_collision,C001828,C004899,zelfde naam 'Meuse Renovatie' maar andere stad/BTW (Ieper vs Kortrijk) - GEEN duplicaat
+name_collision,C001842,C002108,zelfde naam 'Brugge Sanitair' maar andere stad/BTW (Neerpelt vs Brugge) - GEEN duplicaat
+name_collision,C001851,C002979,zelfde naam 'EcoService' maar andere stad/BTW (Mol vs Eindhoven) - GEEN duplicaat
+name_collision,C001851,C005199,zelfde naam 'EcoService' maar andere stad/BTW (Mol vs Beringen) - GEEN duplicaat
+name_collision,C001871,C002916,zelfde naam 'Lambert Chauffage' maar andere stad/BTW (Nijmegen vs Verviers) - GEEN duplicaat
+name_collision,C001891,C004862,zelfde naam 'Van Dijk Zinkwerken' maar andere stad/BTW (Heerlen vs Beerse) - GEEN duplicaat
+name_collision,C001902,C002599,zelfde naam 'Bakker Centrale Verwarming' maar andere stad/BTW (Brugge vs Hoboken) - GEEN duplicaat
+name_collision,C001903,C005069,zelfde naam 'Van Gestel Verwarming' maar andere stad/BTW (Genk vs Heerlen) - GEEN duplicaat
+name_collision,C001904,C003193,zelfde naam 'Gillet Construction' maar andere stad/BTW (Namur vs Charleroi) - GEEN duplicaat
+name_collision,C001904,C003359,zelfde naam 'Gillet Construction' maar andere stad/BTW (Namur vs Dinant) - GEEN duplicaat
+name_collision,C001905,C002359,zelfde naam 'Piron Toitures' maar andere stad/BTW (Nivelles vs La Louvière) - GEEN duplicaat
+name_collision,C001923,C003266,zelfde naam 'Hoekstra Airco' maar andere stad/BTW (Oudenaarde vs Venlo) - GEEN duplicaat
+name_collision,C001929,C005006,zelfde naam 'EcoPro' maar andere stad/BTW (Tilburg vs Gent) - GEEN duplicaat
+name_collision,C001936,C003897,zelfde naam 'Campina Technics' maar andere stad/BTW (Pelt vs Düsseldorf) - GEEN duplicaat
+name_collision,C001938,C002830,zelfde naam 'De Smet Klimaat' maar andere stad/BTW (Lommel vs Menen) - GEEN duplicaat
+name_collision,C001940,C003808,zelfde naam 'AquaService' maar andere stad/BTW (Liège vs Luxembourg) - GEEN duplicaat
+name_collision,C001950,C003829,zelfde naam 'Johan Van Gestel' maar andere stad/BTW (Sittard vs Aarschot) - GEEN duplicaat
+name_collision,C001951,C002266,zelfde naam 'Maas Isolatie' maar andere stad/BTW (Venlo vs 's-Hertogenbosch) - GEEN duplicaat
+name_collision,C001951,C003046,zelfde naam 'Maas Isolatie' maar andere stad/BTW (Venlo vs Gent) - GEEN duplicaat
+name_collision,C001953,C003304,zelfde naam 'Wellens en Zonen' maar andere stad/BTW (Kapellen vs Hasselt) - GEEN duplicaat
+name_collision,C001953,C004422,zelfde naam 'Wellens en Zonen' maar andere stad/BTW (Kapellen vs Oostende) - GEEN duplicaat
+name_collision,C001960,C002520,zelfde naam 'Op 't Eynde Airco' maar andere stad/BTW (Kontich vs Pelt) - GEEN duplicaat
+name_collision,C001960,C004483,zelfde naam 'Op 't Eynde Airco' maar andere stad/BTW (Kontich vs Tienen) - GEEN duplicaat
+name_collision,C001960,C004602,zelfde naam 'Op 't Eynde Airco' maar andere stad/BTW (Kontich vs Mol) - GEEN duplicaat
+name_collision,C001963,C005126,zelfde naam 'Visser Elektro' maar andere stad/BTW (Sint-Niklaas vs Brugge) - GEEN duplicaat
+name_collision,C001968,C003290,zelfde naam 'Zuid Tuinaanleg' maar andere stad/BTW (Eindhoven vs Oud-Turnhout) - GEEN duplicaat
+name_collision,C001973,C003949,zelfde naam 'Lenaerts Bouwbedrijf' maar andere stad/BTW (Lier vs Hoboken) - GEEN duplicaat
+name_collision,C001978,C002614,zelfde naam 'Lejeune Installations' maar andere stad/BTW (Liège vs Tournai) - GEEN duplicaat
+name_collision,C001979,C004666,zelfde naam 'Michiels en Zonen' maar andere stad/BTW (Oss vs Oostende) - GEEN duplicaat
+name_collision,C001979,C005113,zelfde naam 'Michiels en Zonen' maar andere stad/BTW (Oss vs Turnhout) - GEEN duplicaat
+name_collision,C001985,C004279,zelfde naam 'Brabant Metaalbouw' maar andere stad/BTW (Arendonk vs 's-Hertogenbosch) - GEEN duplicaat
+name_collision,C001990,C003593,zelfde naam 'Lambert Construction' maar andere stad/BTW (Charleroi vs Gembloux) - GEEN duplicaat
+name_collision,C001991,C002396,zelfde naam 'Hanssens Chauffage' maar andere stad/BTW (Mons vs Seraing) - GEEN duplicaat
+name_collision,C001995,C003547,zelfde naam 'De Backer Schrijnwerk' maar andere stad/BTW (Gent vs Lier) - GEEN duplicaat
+name_collision,C002000,C004429,zelfde naam 'Campina Isolation' maar andere stad/BTW (Namur vs Elsene) - GEEN duplicaat
+name_collision,C002006,C003400,zelfde naam 'Martens Elektro' maar andere stad/BTW (Brugge vs Hoboken) - GEEN duplicaat
+name_collision,C002007,C003347,zelfde naam 'Martens Elektro' maar andere stad/BTW (Brugge vs Sint-Truiden) - GEEN duplicaat
+name_collision,C002007,C003362,zelfde naam 'Martens Elektro' maar andere stad/BTW (Brugge vs Brugge) - GEEN duplicaat
+name_collision,C002027,C003172,zelfde naam 'Maas Verwarming' maar andere stad/BTW (Leuven vs Helmond) - GEEN duplicaat
+name_collision,C002027,C005089,zelfde naam 'Maas Verwarming' maar andere stad/BTW (Leuven vs Peer) - GEEN duplicaat
+name_collision,C002030,C004942,zelfde naam 'Kuijpers en Zonen' maar andere stad/BTW (Amsterdam vs Aalst) - GEEN duplicaat
+name_collision,C002032,C003850,zelfde naam 'Meuse Centrale Verwarming' maar andere stad/BTW (Breda vs Lommel) - GEEN duplicaat
+name_collision,C002037,C003995,zelfde naam 'Installatie Michiels' maar andere stad/BTW (Neerpelt vs Kortrijk) - GEEN duplicaat
+name_collision,C002038,C005036,zelfde naam 'Nete Aannemingen' maar andere stad/BTW (Leopoldsburg vs Helmond) - GEEN duplicaat
+name_collision,C002039,C002797,zelfde naam 'Vandeput Bouwbedrijf' maar andere stad/BTW (Mechelen vs Breda) - GEEN duplicaat
+name_collision,C002039,C005022,zelfde naam 'Vandeput Bouwbedrijf' maar andere stad/BTW (Mechelen vs Breda) - GEEN duplicaat
+name_collision,C002046,C002733,zelfde naam 'Smeets en Zonen' maar andere stad/BTW (Aachen vs Kapellen) - GEEN duplicaat
+name_collision,C002046,C004263,zelfde naam 'Smeets en Zonen' maar andere stad/BTW (Aachen vs Halle) - GEEN duplicaat
+name_collision,C002056,C002310,zelfde naam 'Segers en Zonen' maar andere stad/BTW (Brugge vs Kortrijk) - GEEN duplicaat
+name_collision,C002056,C002796,zelfde naam 'Segers en Zonen' maar andere stad/BTW (Brugge vs Heerlen) - GEEN duplicaat
+name_collision,C002056,C003389,zelfde naam 'Segers en Zonen' maar andere stad/BTW (Brugge vs Brussel) - GEEN duplicaat
+name_collision,C002069,C003718,zelfde naam 'Heylen Installatie' maar andere stad/BTW (Genk vs Heusden-Zolder) - GEEN duplicaat
+name_collision,C002074,C004043,zelfde naam 'Renard Rénovation' maar andere stad/BTW (Seraing vs Mons) - GEEN duplicaat
+name_collision,C002075,C002297,zelfde naam 'AquaPro' maar andere stad/BTW (Gent vs Izegem) - GEEN duplicaat
+name_collision,C002075,C002446,zelfde naam 'AquaPro' maar andere stad/BTW (Gent vs Diepenbeek) - GEEN duplicaat
+name_collision,C002075,C002625,zelfde naam 'AquaPro' maar andere stad/BTW (Gent vs Genk) - GEEN duplicaat
+name_collision,C002075,C003492,zelfde naam 'AquaPro' maar andere stad/BTW (Gent vs Hasselt) - GEEN duplicaat
+name_collision,C002075,C003646,zelfde naam 'AquaPro' maar andere stad/BTW (Gent vs Berchem) - GEEN duplicaat
+name_collision,C002075,C003937,zelfde naam 'AquaPro' maar andere stad/BTW (Gent vs Brasschaat) - GEEN duplicaat
+name_collision,C002084,C004164,zelfde naam 'Installatie Op 't Eynde' maar andere stad/BTW (Retie vs Aalst) - GEEN duplicaat
+name_collision,C002099,C002286,zelfde naam 'Tuinaanleg Geerts' maar andere stad/BTW (Genk vs Heerlen) - GEEN duplicaat
+name_collision,C002119,C002634,zelfde naam 'Van Dyck Aannemingen' maar andere stad/BTW (Lommel vs Lanaken) - GEEN duplicaat
+name_collision,C002120,C003374,zelfde naam 'Liesbeth Cools' maar andere stad/BTW (Heerlen vs Waregem) - GEEN duplicaat
+name_collision,C002134,C002338,zelfde naam 'Hanssens Rénovation' maar andere stad/BTW (Gembloux vs Esch-sur-Alzette) - GEEN duplicaat
+name_collision,C002137,C004697,zelfde naam 'Sarah Wijnen' maar andere stad/BTW (Antwerpen vs Genk) - GEEN duplicaat
+name_collision,C002138,C002529,zelfde naam 'Bogaerts Verwarming' maar andere stad/BTW (Antwerpen vs Wilrijk) - GEEN duplicaat
+name_collision,C002140,C002600,zelfde naam 'Dumont Construction' maar andere stad/BTW (Verviers vs Liège) - GEEN duplicaat
+name_collision,C002142,C003295,zelfde naam 'Wijnen Schrijnwerk' maar andere stad/BTW (Antwerpen vs Berchem) - GEEN duplicaat
+name_collision,C002145,C004107,zelfde naam 'Mertens Bouwbedrijf' maar andere stad/BTW (Eindhoven vs Nijmegen) - GEEN duplicaat
+name_collision,C002146,C003393,zelfde naam 'Tecno-Group' maar andere stad/BTW (Verviers vs Liège) - GEEN duplicaat
+name_collision,C002148,C002434,zelfde naam 'Maas Dakwerken' maar andere stad/BTW (Gent vs Maasmechelen) - GEEN duplicaat
+name_collision,C002152,C004232,zelfde naam 'Oost Zinkwerken' maar andere stad/BTW (Kortrijk vs Genk) - GEEN duplicaat
+name_collision,C002161,C002626,zelfde naam 'Op 't Eynde Totaalbouw' maar andere stad/BTW (Herentals vs Eindhoven) - GEEN duplicaat
+name_collision,C002161,C004091,zelfde naam 'Op 't Eynde Totaalbouw' maar andere stad/BTW (Herentals vs Sint-Truiden) - GEEN duplicaat
+name_collision,C002161,C005000,zelfde naam 'Op 't Eynde Totaalbouw' maar andere stad/BTW (Herentals vs Deurne) - GEEN duplicaat
+name_collision,C002177,C004731,zelfde naam 'Rénovation Piron' maar andere stad/BTW (Liège vs Arlon) - GEEN duplicaat
+name_collision,C002182,C002525,zelfde naam 'Aqua-Service' maar andere stad/BTW (Neerpelt vs Lier) - GEEN duplicaat
+name_collision,C002182,C004051,zelfde naam 'Aqua-Service' maar andere stad/BTW (Neerpelt vs Geel) - GEEN duplicaat
+name_collision,C002182,C004141,zelfde naam 'Aqua-Service' maar andere stad/BTW (Neerpelt vs Aalst) - GEEN duplicaat
+name_collision,C002183,C002458,zelfde naam 'Elektro Stevens' maar andere stad/BTW (Maastricht vs Leopoldsburg) - GEEN duplicaat
+name_collision,C002185,C004147,zelfde naam 'Brabant Zinkwerken' maar andere stad/BTW (Kontich vs Izegem) - GEEN duplicaat
+name_collision,C002195,C003074,zelfde naam 'Liège Isolation' maar andere stad/BTW (Liège vs Liège) - GEEN duplicaat
+name_collision,C002195,C004797,zelfde naam 'Liège Isolation' maar andere stad/BTW (Liège vs Liège) - GEEN duplicaat
+name_collision,C002217,C004665,zelfde naam 'Isolation Martin' maar andere stad/BTW (Esch-sur-Alzette vs Liège) - GEEN duplicaat
+name_collision,C002225,C003880,zelfde naam 'Van Dyck en Zonen' maar andere stad/BTW (Eindhoven vs Bree) - GEEN duplicaat
+name_collision,C002226,C002299,zelfde naam 'Remacle Climatisation' maar andere stad/BTW (Namur vs Verviers) - GEEN duplicaat
+name_collision,C002226,C002502,zelfde naam 'Remacle Climatisation' maar andere stad/BTW (Namur vs Wavre) - GEEN duplicaat
+name_collision,C002226,C004653,zelfde naam 'Remacle Climatisation' maar andere stad/BTW (Namur vs Ottignies) - GEEN duplicaat
+name_collision,C002232,C002805,zelfde naam 'Volt-Service' maar andere stad/BTW (Antwerpen vs Herentals) - GEEN duplicaat
+name_collision,C002235,C005002,zelfde naam 'Cools Totaalbouw' maar andere stad/BTW (Antwerpen vs Aarschot) - GEEN duplicaat
+name_collision,C002238,C005123,zelfde naam 'Antwerpen Renovatie' maar andere stad/BTW (Antwerpen vs Antwerpen) - GEEN duplicaat
+name_collision,C002242,C002450,zelfde naam 'EcoPro' maar andere stad/BTW (Diest vs Diest) - GEEN duplicaat
+name_collision,C002242,C004371,zelfde naam 'EcoPro' maar andere stad/BTW (Diest vs Maasmechelen) - GEEN duplicaat
+name_collision,C002242,C004490,zelfde naam 'EcoPro' maar andere stad/BTW (Diest vs Ieper) - GEEN duplicaat
+name_collision,C002244,C003341,zelfde naam 'Campina Aannemingen' maar andere stad/BTW (Maastricht vs Sittard) - GEEN duplicaat
+name_collision,C002244,C003658,zelfde naam 'Campina Aannemingen' maar andere stad/BTW (Maastricht vs Leuven) - GEEN duplicaat
+name_collision,C002251,C003885,zelfde naam 'Vandeput Schrijnwerk' maar andere stad/BTW (Deurne vs Nijmegen) - GEEN duplicaat
+name_collision,C002253,C003566,zelfde naam 'Clima-Pro' maar andere stad/BTW (Maasmechelen vs Genk) - GEEN duplicaat
+name_collision,C002261,C003237,zelfde naam 'Loodgieterswerken Op 't Eynde' maar andere stad/BTW (Eindhoven vs Heusden-Zolder) - GEEN duplicaat
+name_collision,C002264,C004487,zelfde naam 'Van Hoof Bouw' maar andere stad/BTW (Wilrijk vs Kontich) - GEEN duplicaat
+name_collision,C002291,C004687,zelfde naam 'Lambert Installations' maar andere stad/BTW (Mons vs Esch-sur-Alzette) - GEEN duplicaat
+name_collision,C002300,C002729,zelfde naam 'VoltLine' maar andere stad/BTW (La Louvière vs Wavre) - GEEN duplicaat
+name_collision,C002301,C005004,zelfde naam 'Vlaanderen Airco' maar andere stad/BTW (Heusden-Zolder vs Antwerpen) - GEEN duplicaat
+name_collision,C002314,C004669,zelfde naam 'Van Dyck Totaalbouw' maar andere stad/BTW (Turnhout vs 's-Hertogenbosch) - GEEN duplicaat
+name_collision,C002322,C003873,zelfde naam 'Op de Beeck Installatie' maar andere stad/BTW (Lier vs Brugge) - GEEN duplicaat
+name_collision,C002324,C002757,zelfde naam 'Janssens Schrijnwerk' maar andere stad/BTW (Tilburg vs Mol) - GEEN duplicaat
+name_collision,C002329,C002972,zelfde naam 'Michiels Isolatie' maar andere stad/BTW (Antwerpen vs Oud-Turnhout) - GEEN duplicaat
+name_collision,C002333,C002443,zelfde naam 'Installatie Maes' maar andere stad/BTW ('s-Hertogenbosch vs Mechelen) - GEEN duplicaat
+name_collision,C002333,C003957,zelfde naam 'Installatie Maes' maar andere stad/BTW ('s-Hertogenbosch vs Antwerpen) - GEEN duplicaat
+name_collision,C002341,C003966,zelfde naam 'Willems Installatiebedrijf' maar andere stad/BTW (Maastricht vs Beerse) - GEEN duplicaat
+name_collision,C002347,C003954,zelfde naam 'Maas Loodgieterswerken' maar andere stad/BTW (Diepenbeek vs Hasselt) - GEEN duplicaat
+name_collision,C002350,C003762,zelfde naam 'Oost Airco' maar andere stad/BTW (Lier vs Lanaken) - GEEN duplicaat
+name_collision,C002380,C004996,zelfde naam 'Van Dyck Bouwbedrijf' maar andere stad/BTW (Mol vs Weert) - GEEN duplicaat
+name_collision,C002387,C003997,zelfde naam 'Leclercq Toitures' maar andere stad/BTW (Anderlecht vs Anderlecht) - GEEN duplicaat
+name_collision,C002392,C002695,zelfde naam 'Hermans Verwarming' maar andere stad/BTW (Maastricht vs Sittard) - GEEN duplicaat
+name_collision,C002393,C004732,zelfde naam 'Kuijpers Installatie' maar andere stad/BTW (Neerpelt vs Neerpelt) - GEEN duplicaat
+name_collision,C002407,C002463,zelfde naam ''s-Hertogenbosch Technics' maar andere stad/BTW ('s-Hertogenbosch vs 's-Hertogenbosch) - GEEN duplicaat
+name_collision,C002407,C004759,zelfde naam ''s-Hertogenbosch Technics' maar andere stad/BTW ('s-Hertogenbosch vs Anderlecht) - GEEN duplicaat
+name_collision,C002418,C004728,zelfde naam 'Berchem Tuinaanleg' maar andere stad/BTW (Berchem vs Berchem) - GEEN duplicaat
+name_collision,C002424,C005144,zelfde naam 'Bouwbedrijf De Backer' maar andere stad/BTW (Nijmegen vs Utrecht) - GEEN duplicaat
+name_collision,C002426,C002917,zelfde naam 'Benelux Renovatie' maar andere stad/BTW (Halle vs Waregem) - GEEN duplicaat
+name_collision,C002428,C004506,zelfde naam 'Hendrickx Zinkwerken' maar andere stad/BTW (Geel vs Genk) - GEEN duplicaat
+name_collision,C002440,C002685,zelfde naam 'Tecno-Tech' maar andere stad/BTW (Dendermonde vs Hasselt) - GEEN duplicaat
+name_collision,C002445,C004893,zelfde naam 'Verwarming Michiels' maar andere stad/BTW (Oud-Turnhout vs Aalst) - GEEN duplicaat
+name_collision,C002456,C003779,zelfde naam 'Loodgieterswerken Timmermans' maar andere stad/BTW (Turnhout vs Eindhoven) - GEEN duplicaat
+name_collision,C002474,C004311,zelfde naam 'Nete Installatiebedrijf' maar andere stad/BTW (Roeselare vs Gent) - GEEN duplicaat
+name_collision,C002475,C003030,zelfde naam 'Moons Zinkwerken' maar andere stad/BTW (Eindhoven vs Diest) - GEEN duplicaat
+name_collision,C002475,C003499,zelfde naam 'Moons Zinkwerken' maar andere stad/BTW (Eindhoven vs Brussel) - GEEN duplicaat
+name_collision,C002479,C003092,zelfde naam 'Rudi Leysen' maar andere stad/BTW (Roosendaal vs Aarschot) - GEEN duplicaat
+name_collision,C002481,C003112,zelfde naam 'Van Gestel en Zonen' maar andere stad/BTW (Helmond vs Aalst) - GEEN duplicaat
+name_collision,C002481,C004027,zelfde naam 'Van Gestel en Zonen' maar andere stad/BTW (Helmond vs Hasselt) - GEEN duplicaat
+name_collision,C002507,C004219,zelfde naam 'Weert Bouwbedrijf' maar andere stad/BTW (Weert vs Weert) - GEEN duplicaat
+name_collision,C002512,C003439,zelfde naam 'Technics Smets' maar andere stad/BTW (Neerpelt vs Rotterdam) - GEEN duplicaat
+name_collision,C002513,C003747,zelfde naam 'Optimaal Installatiebedrijf' maar andere stad/BTW (Merksem vs Antwerpen) - GEEN duplicaat
+name_collision,C002513,C003866,zelfde naam 'Optimaal Installatiebedrijf' maar andere stad/BTW (Merksem vs Beringen) - GEEN duplicaat
+name_collision,C002521,C004464,zelfde naam 'Kuijpers Technics' maar andere stad/BTW (Mortsel vs Heerlen) - GEEN duplicaat
+name_collision,C002532,C003069,zelfde naam 'Nathalie Leclercq' maar andere stad/BTW (Mons vs Mons) - GEEN duplicaat
+name_collision,C002540,C002662,zelfde naam 'An Michiels' maar andere stad/BTW (Aalst vs Oss) - GEEN duplicaat
+name_collision,C002541,C003596,zelfde naam 'Moons en Zonen' maar andere stad/BTW (Lier vs Roeselare) - GEEN duplicaat
+name_collision,C002541,C004210,zelfde naam 'Moons en Zonen' maar andere stad/BTW (Lier vs Roosendaal) - GEEN duplicaat
+name_collision,C002553,C003344,zelfde naam 'VoltLine' maar andere stad/BTW (Roeselare vs Helmond) - GEEN duplicaat
+name_collision,C002553,C003637,zelfde naam 'VoltLine' maar andere stad/BTW (Roeselare vs Venlo) - GEEN duplicaat
+name_collision,C002559,C002678,zelfde naam 'Zuid Installatie' maar andere stad/BTW (Aarschot vs Geel) - GEEN duplicaat
+name_collision,C002561,C004201,zelfde naam 'Jansen Bouw' maar andere stad/BTW ('s-Hertogenbosch vs Maasmechelen) - GEEN duplicaat
+name_collision,C002564,C004364,zelfde naam 'Aqua-Group' maar andere stad/BTW (Mechelen vs Maastricht) - GEEN duplicaat
+name_collision,C002567,C004747,zelfde naam 'AquaPlus' maar andere stad/BTW (Diepenbeek vs Leopoldsburg) - GEEN duplicaat
+name_collision,C002575,C004769,zelfde naam 'Luyten Technieken' maar andere stad/BTW (Vilvoorde vs Neerpelt) - GEEN duplicaat
+name_collision,C002576,C002623,zelfde naam 'Clima-Line' maar andere stad/BTW (Peer vs Tilburg) - GEEN duplicaat
+name_collision,C002582,C003641,zelfde naam 'Technieken Wellens' maar andere stad/BTW (Roeselare vs Brussel) - GEEN duplicaat
+name_collision,C002588,C004562,zelfde naam 'Ilse Verbruggen' maar andere stad/BTW (Eindhoven vs Eindhoven) - GEEN duplicaat
+name_collision,C002596,C003249,zelfde naam 'Aannemingen Dierckx' maar andere stad/BTW (Hasselt vs Antwerpen) - GEEN duplicaat
+name_collision,C002607,C004851,zelfde naam 'Op 't Eynde Isolatie' maar andere stad/BTW (Mol vs Maastricht) - GEEN duplicaat
+name_collision,C002619,C002962,zelfde naam 'Clima-Plus' maar andere stad/BTW (Maasmechelen vs Heerlen) - GEEN duplicaat
+name_collision,C002619,C004484,zelfde naam 'Clima-Plus' maar andere stad/BTW (Maasmechelen vs Mechelen) - GEEN duplicaat
+name_collision,C002619,C004784,zelfde naam 'Clima-Plus' maar andere stad/BTW (Maasmechelen vs Mechelen) - GEEN duplicaat
+name_collision,C002619,C004947,zelfde naam 'Clima-Plus' maar andere stad/BTW (Maasmechelen vs Roeselare) - GEEN duplicaat
+name_collision,C002635,C002940,zelfde naam 'Cuyvers en Zonen' maar andere stad/BTW (Genk vs Roeselare) - GEEN duplicaat
+name_collision,C002650,C003505,zelfde naam 'Marc Van Dyck' maar andere stad/BTW (Genk vs Antwerpen) - GEEN duplicaat
+name_collision,C002651,C002690,zelfde naam 'Maas Sanitair' maar andere stad/BTW (Lier vs Halle) - GEEN duplicaat
+name_collision,C002654,C003651,zelfde naam 'ClimaPlus' maar andere stad/BTW (Mons vs Maasmechelen) - GEEN duplicaat
+name_collision,C002655,C005178,zelfde naam 'Wouters Centrale Verwarming' maar andere stad/BTW (Bergen op Zoom vs Breda) - GEEN duplicaat
+name_collision,C002668,C004329,zelfde naam 'Dumont Électricité' maar andere stad/BTW (Charleroi vs Dinant) - GEEN duplicaat
+name_collision,C002674,C004968,zelfde naam 'Leclercq & Bastin Toitures' maar andere stad/BTW (Elsene vs Arlon) - GEEN duplicaat
+name_collision,C002677,C003314,zelfde naam 'Collard Climatisation' maar andere stad/BTW (Liège vs Arlon) - GEEN duplicaat
+name_collision,C002677,C004744,zelfde naam 'Collard Climatisation' maar andere stad/BTW (Liège vs Schaarbeek) - GEEN duplicaat
+name_collision,C002683,C003977,zelfde naam 'Francois Isolation' maar andere stad/BTW (Arlon vs Namur) - GEEN duplicaat
+name_collision,C002684,C003299,zelfde naam 'Expert Verwarming' maar andere stad/BTW (Rotterdam vs Waregem) - GEEN duplicaat
+name_collision,C002698,C005196,zelfde naam 'Coppens Aannemingen' maar andere stad/BTW (Lanaken vs Heerlen) - GEEN duplicaat
+name_collision,C002705,C003395,zelfde naam 'Segers Metaalbouw' maar andere stad/BTW (Lier vs Genk) - GEEN duplicaat
+name_collision,C002710,C002755,zelfde naam 'Brabant Schrijnwerk' maar andere stad/BTW (Breda vs Deurne) - GEEN duplicaat
+name_collision,C002710,C003174,zelfde naam 'Brabant Schrijnwerk' maar andere stad/BTW (Breda vs Kortrijk) - GEEN duplicaat
+name_collision,C002713,C003197,zelfde naam 'Vanhoof Verwarming' maar andere stad/BTW (Hoboken vs Eindhoven) - GEEN duplicaat
+name_collision,C002721,C002918,zelfde naam 'Liège Installations' maar andere stad/BTW (Liège vs Liège) - GEEN duplicaat
+name_collision,C002722,C004567,zelfde naam 'West Zinkwerken' maar andere stad/BTW (Hasselt vs Heerlen) - GEEN duplicaat
+name_collision,C002739,C004316,zelfde naam 'Claes Bouwbedrijf' maar andere stad/BTW (Utrecht vs Boom) - GEEN duplicaat
+name_collision,C002749,C003485,zelfde naam 'Stevens en Zonen' maar andere stad/BTW (Sint-Truiden vs Antwerpen) - GEEN duplicaat
+name_collision,C002749,C005120,zelfde naam 'Stevens en Zonen' maar andere stad/BTW (Sint-Truiden vs Waregem) - GEEN duplicaat
+name_collision,C002774,C002950,zelfde naam 'Eco-Tech' maar andere stad/BTW (Sittard vs Geel) - GEEN duplicaat
+name_collision,C002775,C003076,zelfde naam 'Hoekstra en Zonen' maar andere stad/BTW (Beringen vs Antwerpen) - GEEN duplicaat
+name_collision,C002775,C004866,zelfde naam 'Hoekstra en Zonen' maar andere stad/BTW (Beringen vs Helmond) - GEEN duplicaat
+name_collision,C002777,C004520,zelfde naam 'Brabant Renovatie' maar andere stad/BTW (Venlo vs Brussel) - GEEN duplicaat
+name_collision,C002793,C003369,zelfde naam 'Bosmans Klimaat' maar andere stad/BTW (Tongeren vs Mortsel) - GEEN duplicaat
+name_collision,C002815,C004927,zelfde naam 'Leysen Airco' maar andere stad/BTW (Sint-Truiden vs Boom) - GEEN duplicaat
+name_collision,C002829,C003528,zelfde naam 'Termo-Tech' maar andere stad/BTW (Gent vs Leopoldsburg) - GEEN duplicaat
+name_collision,C002829,C003581,zelfde naam 'Termo-Tech' maar andere stad/BTW (Gent vs Gent) - GEEN duplicaat
+name_collision,C002850,C004651,zelfde naam 'Laurent & Fils' maar andere stad/BTW (Dinant vs Mons) - GEEN duplicaat
+name_collision,C002857,C003440,zelfde naam 'Dumont Climatisation' maar andere stad/BTW (Verviers vs Arlon) - GEEN duplicaat
+name_collision,C002864,C004248,zelfde naam 'ClimaPro' maar andere stad/BTW (Breda vs Lier) - GEEN duplicaat
+name_collision,C002866,C003998,zelfde naam 'Jacobs Renovatie' maar andere stad/BTW (Arendonk vs Antwerpen) - GEEN duplicaat
+name_collision,C002877,C004914,zelfde naam 'Isolation Leclercq' maar andere stad/BTW (Tournai vs Nivelles) - GEEN duplicaat
+name_collision,C002886,C003602,zelfde naam 'Van den Broeck Airco' maar andere stad/BTW (Maasmechelen vs Genk) - GEEN duplicaat
+name_collision,C002887,C004928,zelfde naam 'Cuyvers Loodgieterswerken' maar andere stad/BTW (Leuven vs Brasschaat) - GEEN duplicaat
+name_collision,C002889,C004214,zelfde naam 'Herentals Elektro' maar andere stad/BTW (Herentals vs Herentals) - GEEN duplicaat
+name_collision,C002894,C005174,zelfde naam 'Prima Klimaat' maar andere stad/BTW (Pelt vs Breda) - GEEN duplicaat
+name_collision,C002902,C003368,zelfde naam 'Lars Luyten' maar andere stad/BTW (Mol vs Helmond) - GEEN duplicaat
+name_collision,C002905,C003301,zelfde naam 'Van Looy Centrale Verwarming' maar andere stad/BTW (Deurne vs Mechelen) - GEEN duplicaat
+name_collision,C002908,C005191,zelfde naam 'Euro Metaalbouw' maar andere stad/BTW (Mol vs Sint-Niklaas) - GEEN duplicaat
+name_collision,C002943,C004161,zelfde naam 'Meijer Airco' maar andere stad/BTW (Maasmechelen vs Maasmechelen) - GEEN duplicaat
+name_collision,C002956,C003343,zelfde naam 'Claessens Technics' maar andere stad/BTW (Bilzen vs Berchem) - GEEN duplicaat
+name_collision,C002977,C003277,zelfde naam 'Coppens Isolatie' maar andere stad/BTW (Wilrijk vs Diest) - GEEN duplicaat
+name_collision,C002998,C004718,zelfde naam 'Hermans Dakwerken' maar andere stad/BTW (Hasselt vs Roermond) - GEEN duplicaat
+name_collision,C003002,C003055,zelfde naam 'Hendrickx Verwarming' maar andere stad/BTW (Bree vs Maastricht) - GEEN duplicaat
+name_collision,C003002,C003562,zelfde naam 'Hendrickx Verwarming' maar andere stad/BTW (Bree vs Hoboken) - GEEN duplicaat
+name_collision,C003006,C003668,zelfde naam 'Willems Klimaat' maar andere stad/BTW (Berchem vs Tongeren) - GEEN duplicaat
+name_collision,C003010,C003488,zelfde naam 'Meijer Elektro' maar andere stad/BTW (Gent vs Breda) - GEEN duplicaat
+name_collision,C003015,C003412,zelfde naam 'ClimaPlus' maar andere stad/BTW (Kortrijk vs Roermond) - GEEN duplicaat
+name_collision,C003032,C003113,zelfde naam 'Goossens en Zonen' maar andere stad/BTW (Venlo vs Genk) - GEEN duplicaat
+name_collision,C003032,C003260,zelfde naam 'Goossens en Zonen' maar andere stad/BTW (Venlo vs Oss) - GEEN duplicaat
+name_collision,C003032,C004542,zelfde naam 'Goossens en Zonen' maar andere stad/BTW (Venlo vs Turnhout) - GEEN duplicaat
+name_collision,C003043,C005058,zelfde naam 'Michel Leclercq' maar andere stad/BTW (Liège vs Luxembourg) - GEEN duplicaat
+name_collision,C003052,C003120,zelfde naam 'Mathieu Plomberie' maar andere stad/BTW (Wavre vs Elsene) - GEEN duplicaat
+name_collision,C003052,C004156,zelfde naam 'Mathieu Plomberie' maar andere stad/BTW (Wavre vs Schaarbeek) - GEEN duplicaat
+name_collision,C003052,C004837,zelfde naam 'Mathieu Plomberie' maar andere stad/BTW (Wavre vs Brussel) - GEEN duplicaat
+name_collision,C003053,C004007,zelfde naam 'Vanderstraeten Verwarming' maar andere stad/BTW (Vilvoorde vs Weert) - GEEN duplicaat
+name_collision,C003061,C003545,zelfde naam 'Nijs en Zonen' maar andere stad/BTW (Beringen vs Brussel) - GEEN duplicaat
+name_collision,C003065,C003173,zelfde naam 'Bastin & Fils' maar andere stad/BTW (Tournai vs Hoboken) - GEEN duplicaat
+name_collision,C003065,C003691,zelfde naam 'Bastin & Fils' maar andere stad/BTW (Tournai vs Verviers) - GEEN duplicaat
+name_collision,C003065,C003708,zelfde naam 'Bastin & Fils' maar andere stad/BTW (Tournai vs Ottignies) - GEEN duplicaat
+name_collision,C003068,C003664,zelfde naam 'Kempen Sanitaire' maar andere stad/BTW (Brussel vs Liège) - GEEN duplicaat
+name_collision,C003080,C004041,zelfde naam 'An Leysen' maar andere stad/BTW (Venlo vs Maastricht) - GEEN duplicaat
+name_collision,C003089,C004829,zelfde naam 'Smeets Isolatie' maar andere stad/BTW (Beringen vs Leopoldsburg) - GEEN duplicaat
+name_collision,C003093,C003802,zelfde naam 'Lambert & Fils' maar andere stad/BTW (Genk vs Charleroi) - GEEN duplicaat
+name_collision,C003096,C004844,zelfde naam 'Timmermans Totaalbouw' maar andere stad/BTW (Brugge vs Herentals) - GEEN duplicaat
+name_collision,C003099,C004888,zelfde naam 'Visser Airco' maar andere stad/BTW (Tongeren vs Bilzen) - GEEN duplicaat
+name_collision,C003162,C004756,zelfde naam 'Demer Renovatie' maar andere stad/BTW (Sint-Truiden vs Weert) - GEEN duplicaat
+name_collision,C003163,C003975,zelfde naam 'Goossens Installatiebedrijf' maar andere stad/BTW (Oss vs Leuven) - GEEN duplicaat
+name_collision,C003163,C004685,zelfde naam 'Goossens Installatiebedrijf' maar andere stad/BTW (Oss vs Utrecht) - GEEN duplicaat
+name_collision,C003178,C004029,zelfde naam 'Optimaal Isolatie' maar andere stad/BTW (Antwerpen vs Hasselt) - GEEN duplicaat
+name_collision,C003212,C005134,zelfde naam 'Zuid Airco' maar andere stad/BTW (Breda vs Roeselare) - GEEN duplicaat
+name_collision,C003235,C004361,zelfde naam 'Catherine Hanssens' maar andere stad/BTW (Liège vs Liège) - GEEN duplicaat
+name_collision,C003244,C004775,zelfde naam 'Timmermans Verwarming' maar andere stad/BTW (Genk vs Berchem) - GEEN duplicaat
+name_collision,C003258,C004491,zelfde naam 'Kempen Loodgieterswerken' maar andere stad/BTW (Geel vs Turnhout) - GEEN duplicaat
+name_collision,C003272,C004344,zelfde naam 'Technieken Martens' maar andere stad/BTW (Breda vs Herentals) - GEEN duplicaat
+name_collision,C003312,C004297,zelfde naam 'Eva De Backer' maar andere stad/BTW (Tongeren vs Berchem) - GEEN duplicaat
+name_collision,C003325,C003942,zelfde naam 'Campina Renovatie' maar andere stad/BTW (Eindhoven vs 's-Hertogenbosch) - GEEN duplicaat
+name_collision,C003325,C004831,zelfde naam 'Campina Renovatie' maar andere stad/BTW (Eindhoven vs Tilburg) - GEEN duplicaat
+name_collision,C003335,C003540,zelfde naam 'Lenaerts Installatiebedrijf' maar andere stad/BTW (Sint-Truiden vs Turnhout) - GEEN duplicaat
+name_collision,C003335,C004611,zelfde naam 'Lenaerts Installatiebedrijf' maar andere stad/BTW (Sint-Truiden vs Kortrijk) - GEEN duplicaat
+name_collision,C003349,C004812,zelfde naam 'Vanhoof en Zonen' maar andere stad/BTW (Leopoldsburg vs Köln) - GEEN duplicaat
+name_collision,C003364,C004948,zelfde naam 'Dierckx Aannemingen' maar andere stad/BTW ('s-Hertogenbosch vs Breda) - GEEN duplicaat
+name_collision,C003381,C004148,zelfde naam 'De Wit Technics' maar andere stad/BTW (Gent vs Maastricht) - GEEN duplicaat
+name_collision,C003391,C003517,zelfde naam 'Construction Hanssens' maar andere stad/BTW (Verviers vs Mons) - GEEN duplicaat
+name_collision,C003421,C003723,zelfde naam 'Segers Loodgieterswerken' maar andere stad/BTW (Brugge vs Oudenaarde) - GEEN duplicaat
+name_collision,C003434,C004770,zelfde naam 'Michiels Technieken' maar andere stad/BTW (Utrecht vs Breda) - GEEN duplicaat
+name_collision,C003461,C004811,zelfde naam 'Van Dijk Aannemingen' maar andere stad/BTW (Gent vs Peer) - GEEN duplicaat
+name_collision,C003469,C004970,zelfde naam 'Willems Loodgieterswerken' maar andere stad/BTW (Sint-Niklaas vs Maaseik) - GEEN duplicaat
+name_collision,C003483,C005100,zelfde naam 'Tecno-Service' maar andere stad/BTW (Maaseik vs Gent) - GEEN duplicaat
+name_collision,C003506,C005127,zelfde naam 'Meijer en Zonen' maar andere stad/BTW (Ieper vs Rotterdam) - GEEN duplicaat
+name_collision,C003524,C004691,zelfde naam 'Bart Meijer' maar andere stad/BTW (Roermond vs Hasselt) - GEEN duplicaat
+name_collision,C003526,C003805,zelfde naam 'Tuinaanleg Smeets' maar andere stad/BTW (Hasselt vs Deurne) - GEEN duplicaat
+name_collision,C003544,C004663,zelfde naam 'Vermeulen en Zonen' maar andere stad/BTW (Ieper vs Hasselt) - GEEN duplicaat
+name_collision,C003574,C003702,zelfde naam 'Verhoeven Schrijnwerk' maar andere stad/BTW (Genk vs Berchem) - GEEN duplicaat
+name_collision,C003575,C003751,zelfde naam 'Ardenne Elektro' maar andere stad/BTW (Sint-Truiden vs Beringen) - GEEN duplicaat
+name_collision,C003576,C003902,zelfde naam 'Lejeune Techniques Spéciales' maar andere stad/BTW (Namur vs Namur) - GEEN duplicaat
+name_collision,C003590,C004717,zelfde naam 'Verbruggen Klimaat' maar andere stad/BTW (Roeselare vs Roeselare) - GEEN duplicaat
+name_collision,C003592,C005106,zelfde naam 'Vanderstraeten Renovatie' maar andere stad/BTW (Vilvoorde vs Neerpelt) - GEEN duplicaat
+name_collision,C003601,C004380,zelfde naam 'Stevens Bouw' maar andere stad/BTW (Roosendaal vs Tongeren) - GEEN duplicaat
+name_collision,C003618,C005136,zelfde naam 'Maes Klimaat' maar andere stad/BTW (Kapellen vs Pelt) - GEEN duplicaat
+name_collision,C003630,C004217,zelfde naam 'Willems Totaalbouw' maar andere stad/BTW (Herentals vs Genk) - GEEN duplicaat
+name_collision,C003636,C004394,zelfde naam 'Catherine Gillet' maar andere stad/BTW (Schaarbeek vs La Louvière) - GEEN duplicaat
+name_collision,C003638,C004716,zelfde naam 'Vlaanderen Loodgieterswerken' maar andere stad/BTW (Utrecht vs Retie) - GEEN duplicaat
+name_collision,C003638,C004983,zelfde naam 'Vlaanderen Loodgieterswerken' maar andere stad/BTW (Utrecht vs Mol) - GEEN duplicaat
+name_collision,C003638,C005117,zelfde naam 'Vlaanderen Loodgieterswerken' maar andere stad/BTW (Utrecht vs Maasmechelen) - GEEN duplicaat
+name_collision,C003659,C004334,zelfde naam 'Vanderstraeten Totaalbouw' maar andere stad/BTW (Oss vs Geel) - GEEN duplicaat
+name_collision,C003666,C004998,zelfde naam 'Coppens Totaalbouw' maar andere stad/BTW (Waregem vs Heusden-Zolder) - GEEN duplicaat
+name_collision,C003679,C004538,zelfde naam 'Dierckx Klimaat' maar andere stad/BTW (Tilburg vs 's-Hertogenbosch) - GEEN duplicaat
+name_collision,C003681,C004502,zelfde naam 'Dumont Sanitaire' maar andere stad/BTW (Namur vs Schaarbeek) - GEEN duplicaat
+name_collision,C003693,C003830,zelfde naam 'West Schrijnwerk' maar andere stad/BTW (Mechelen vs Schoten) - GEEN duplicaat
+name_collision,C003721,C004575,zelfde naam 'Van Dyck Isolatie' maar andere stad/BTW (Eindhoven vs Venlo) - GEEN duplicaat
+name_collision,C003732,C004607,zelfde naam 'Van Dijk Aannemingen' maar andere stad/BTW (Pelt vs Mechelen) - GEEN duplicaat
+name_collision,C003736,C004307,zelfde naam 'Heidi Verhoeven' maar andere stad/BTW (Antwerpen vs Köln) - GEEN duplicaat
+name_collision,C003770,C003932,zelfde naam 'Ruben Meijer' maar andere stad/BTW (Tilburg vs Brasschaat) - GEEN duplicaat
+name_collision,C003777,C004403,zelfde naam 'Lambert Rénovation' maar andere stad/BTW (Liège vs Seraing) - GEEN duplicaat
+name_collision,C003786,C004593,zelfde naam 'Limburg Aannemingen' maar andere stad/BTW (Brasschaat vs Eindhoven) - GEEN duplicaat
+name_collision,C003800,C004336,zelfde naam 'Claes Klimaat' maar andere stad/BTW (Mol vs Antwerpen) - GEEN duplicaat
+name_collision,C003815,C004453,zelfde naam 'Heerlen Metaalbouw' maar andere stad/BTW (Heerlen vs Heerlen) - GEEN duplicaat
+name_collision,C003832,C004135,zelfde naam 'Tecno-Group' maar andere stad/BTW (Oostende vs Lanaken) - GEEN duplicaat
+name_collision,C003832,C004554,zelfde naam 'Tecno-Group' maar andere stad/BTW (Oostende vs Antwerpen) - GEEN duplicaat
+name_collision,C003832,C004813,zelfde naam 'Tecno-Group' maar andere stad/BTW (Oostende vs Deurne) - GEEN duplicaat
+name_collision,C003832,C005129,zelfde naam 'Tecno-Group' maar andere stad/BTW (Oostende vs Genk) - GEEN duplicaat
+name_collision,C003849,C004773,zelfde naam 'Vlaanderen Verwarming' maar andere stad/BTW (Brugge vs Beringen) - GEEN duplicaat
+name_collision,C003881,C004719,zelfde naam 'Van Hoof en Zonen' maar andere stad/BTW (Wilrijk vs Breda) - GEEN duplicaat
+name_collision,C003904,C004695,zelfde naam 'Tuinaanleg Vandeput' maar andere stad/BTW (Helmond vs Helmond) - GEEN duplicaat
+name_collision,C003908,C004228,zelfde naam 'Benelux Technieken' maar andere stad/BTW (Tienen vs Weert) - GEEN duplicaat
+name_collision,C003916,C004096,zelfde naam 'Centrale Verwarming Dubois' maar andere stad/BTW (Breda vs Genk) - GEEN duplicaat
+name_collision,C003919,C005192,zelfde naam 'Vandeput Loodgieterswerken' maar andere stad/BTW (Retie vs Waregem) - GEEN duplicaat
+name_collision,C003950,C004923,zelfde naam 'Lambert & Fils' maar andere stad/BTW (La Louvière vs Wavre) - GEEN duplicaat
+name_collision,C003973,C004028,zelfde naam 'Kuijpers Installatie' maar andere stad/BTW (Hasselt vs Genk) - GEEN duplicaat
+name_collision,C003992,C005187,zelfde naam 'Thierry Dupont' maar andere stad/BTW (Brussel vs Elsene) - GEEN duplicaat
+name_collision,C004010,C004659,zelfde naam 'Cools & De Smet Bouwbedrijf' maar andere stad/BTW (Mechelen vs Mortsel) - GEEN duplicaat
+name_collision,C004037,C004513,zelfde naam 'Lambert Plomberie' maar andere stad/BTW (Elsene vs Luxembourg) - GEEN duplicaat
+name_collision,C004042,C004398,zelfde naam 'Bart Jacobs' maar andere stad/BTW (Leuven vs Lommel) - GEEN duplicaat
+name_collision,C004068,C004439,zelfde naam 'Cools Metaalbouw' maar andere stad/BTW (Pelt vs Tilburg) - GEEN duplicaat
+name_collision,C004079,C004873,zelfde naam 'Thomas Nijs' maar andere stad/BTW (Mechelen vs Sittard) - GEEN duplicaat
+name_collision,C004169,C005038,zelfde naam 'Janssens Metaalbouw' maar andere stad/BTW (Maasmechelen vs Sittard) - GEEN duplicaat
+name_collision,C004180,C004877,zelfde naam 'Helmond Sanitair' maar andere stad/BTW (Helmond vs Helmond) - GEEN duplicaat
+name_collision,C004181,C004762,zelfde naam 'Vandeput Verwarming' maar andere stad/BTW (Maasmechelen vs Antwerpen) - GEEN duplicaat
+name_collision,C004208,C004229,zelfde naam 'Hoekstra Dakwerken' maar andere stad/BTW (Wilrijk vs Geel) - GEEN duplicaat
+name_collision,C004208,C005175,zelfde naam 'Hoekstra Dakwerken' maar andere stad/BTW (Wilrijk vs Breda) - GEEN duplicaat
+name_collision,C004209,C004818,zelfde naam 'Breda Verwarming' maar andere stad/BTW (Breda vs Breda) - GEEN duplicaat
+name_collision,C004233,C004482,zelfde naam 'Clima-Service' maar andere stad/BTW (Beerse vs Roermond) - GEEN duplicaat
+name_collision,C004261,C004639,zelfde naam 'Verbruggen Bouw' maar andere stad/BTW (Geel vs Mol) - GEEN duplicaat
+name_collision,C004262,C004570,zelfde naam 'TecnoGroup' maar andere stad/BTW (Lier vs Beringen) - GEEN duplicaat
+name_collision,C004266,C004565,zelfde naam 'AquaTech' maar andere stad/BTW (Antwerpen vs Brasschaat) - GEEN duplicaat
+name_collision,C004281,C004465,zelfde naam 'Kevin Hoekstra' maar andere stad/BTW (Hasselt vs Turnhout) - GEEN duplicaat
+name_collision,C004291,C004826,zelfde naam 'Limburg Zinkwerken' maar andere stad/BTW (Diest vs Oudenaarde) - GEEN duplicaat
+name_collision,C004312,C004460,zelfde naam 'Dupont Sanitaire' maar andere stad/BTW (Charleroi vs Gembloux) - GEEN duplicaat
+name_collision,C004332,C005059,zelfde naam 'Dupont Toitures' maar andere stad/BTW (Liège vs Mons) - GEEN duplicaat
+name_collision,C004341,C004713,zelfde naam 'Luyten Bouwbedrijf' maar andere stad/BTW (Bilzen vs Venlo) - GEEN duplicaat
+name_collision,C004347,C004385,zelfde naam 'Prima Sanitair' maar andere stad/BTW (Lier vs Nijmegen) - GEEN duplicaat
+name_collision,C004405,C004911,zelfde naam 'Bogaerts en Zonen' maar andere stad/BTW (Gent vs Amsterdam) - GEEN duplicaat
+name_collision,C004407,C005055,zelfde naam 'Neerpelt Airco' maar andere stad/BTW (Neerpelt vs Deurne) - GEEN duplicaat
+name_collision,C004427,C004966,zelfde naam 'EcoTech' maar andere stad/BTW (Kapellen vs Genk) - GEEN duplicaat
+name_collision,C004551,C004582,zelfde naam 'Loodgieterswerken Jansen' maar andere stad/BTW (Amsterdam vs Genk) - GEEN duplicaat
+name_collision,C004627,C004822,zelfde naam 'Meuse Loodgieterswerken' maar andere stad/BTW (Sint-Truiden vs Deurne) - GEEN duplicaat
+name_collision,C004683,C005110,zelfde naam 'Schrijnwerk Bogaerts' maar andere stad/BTW (Nijmegen vs Leopoldsburg) - GEEN duplicaat
+name_collision,C004764,C005067,zelfde naam 'Maarten Bogaerts' maar andere stad/BTW (Tongeren vs Lommel) - GEEN duplicaat
+name_collision,C004774,C004938,zelfde naam 'Nijmegen Loodgieterswerken' maar andere stad/BTW (Nijmegen vs Nijmegen) - GEEN duplicaat
+name_collision,C004825,C005061,zelfde naam 'AquaService' maar andere stad/BTW (Eindhoven vs Berchem) - GEEN duplicaat
+name_collision,C004849,C005048,zelfde naam 'Bogaerts Centrale Verwarming' maar andere stad/BTW (Kapellen vs Berchem) - GEEN duplicaat
+name_collision,C004895,C005040,zelfde naam 'Wellens Bouwbedrijf' maar andere stad/BTW (Turnhout vs Hasselt) - GEEN duplicaat
+name_collision,C005031,C005181,zelfde naam 'Campina Metaalbouw' maar andere stad/BTW (Helmond vs Düsseldorf) - GEEN duplicaat
+branch_same_vat,C002071,00160,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C001495,00199,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C004962,00231,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C004255,00253,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C004684,00302,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C001758,00316,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C000490,00328,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C000268,00333,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002228,00365,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C001740,00414,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C004886,00425,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C005001,00442,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002242,00563,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C004469,00583,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C004075,00697,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002672,00701,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C000634,00723,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C004727,00738,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002191,00743,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C003715,00790,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002433,00795,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C000274,00859,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002157,00863,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C003633,00904,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C004287,00917,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C004360,00950,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002500,00983,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C001214,00993,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002718,01004,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002940,01010,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002839,01030,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C000338,01053,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C004492,01081,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C001203,01130,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002910,01193,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C001417,01202,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002128,01211,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002632,01218,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C001674,01259,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C003975,01293,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C000588,01316,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C000516,01318,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C000804,01329,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002180,01354,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002199,01364,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002172,01408,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C005186,01425,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002150,01436,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C001440,01439,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C003104,01569,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C003788,01604,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C001709,01658,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C003460,01670,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002764,01689,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002637,01704,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C003674,01732,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002514,01739,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C003786,01777,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002822,K01834,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C001956,K01845,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C000968,K01903,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C003144,K01930,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C003795,K01937,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002168,K01941,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C004808,K01959,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C004390,K01969,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002108,K01982,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C004459,K01999,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C001596,K02004,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C001357,K02076,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C000050,K02103,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C001332,K02110,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C004218,K02151,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C005130,K02192,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C003619,K02222,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C001841,K02232,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002076,K02282,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C001947,K02315,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C004722,K02370,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C001581,K02381,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C000821,K02419,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C001627,K02423,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C001527,K02431,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C005103,K02512,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C000380,K02553,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C001331,K02557,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C005116,K02672,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C004068,K02815,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C003851,K02841,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002464,K02871,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C001251,K02922,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C000379,K02927,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C000189,K02990,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002250,K03077,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C003213,K03093,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C004253,K03095,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C003907,K03118,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C004924,K03161,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C001321,K03180,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C005142,K03202,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C003373,K03211,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C003239,K03218,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002004,K03254,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C003342,K03294,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C001308,K03329,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C003501,K03335,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002253,K03397,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002512,K03405,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002061,K03427,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C004214,K03474,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002645,K03512,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002882,K03526,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C000692,K03528,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C000229,K03549,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C004971,K03557,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002271,K03662,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C001335,K03684,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C000118,K03687,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C004731,K03694,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C003190,K03721,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C003768,K03736,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C001714,K03782,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C000053,K03829,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C005021,K03854,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C003607,K03904,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002862,K03980,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C004292,K03985,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002373,K04016,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C000879,K04332,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C003147,K04348,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+branch_same_vat,C002283,K04417,"vestiging/werf met eigen klantnummer, zelfde BTW: oordeelskwestie (samenvoegen als afleveradres of apart houden)"
+intercompany,C008701,,"groepsvennootschap: staat als klant EN leverancier in meerdere ERP's: als IC-partner migreren, niet als gewone klant"
+intercompany,C008702,,"groepsvennootschap: staat als klant EN leverancier in meerdere ERP's: als IC-partner migreren, niet als gewone klant"
+intercompany,C008703,,"groepsvennootschap: staat als klant EN leverancier in meerdere ERP's: als IC-partner migreren, niet als gewone klant"
+same_brand_different_legal_entity,V00001|V00002,Brildyn,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00003|V00004,Aquadyn,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00005|V00006|V00007,Optitub,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00008|V00009,Vitaline,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00010|V00011,Durafix,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00012|V00013,Ohmfix,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00014|V00015,Lumline,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00017|V00018|V00019,Kalmax,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00020|V00021|V00022,Plastwat,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00023|V00024,Duracore,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00025|V00026,Fluxtherm,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00029|V00030|V00031,Merfix,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00032|V00033|V00034,Helfix,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00035|V00036|V00037,Brilline,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00038|V00039,Hydrnova,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00040|V00041,Brilmat,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00042|V00043|V00044,Hydrvolt,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00048|V00049|V00050,Kalfix,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00051|V00052,Gripdyn,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00053|V00054|V00055,Plastfix,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00057|V00058|V00059,Opticore,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00061|V00062,Lumtec,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00063|V00064,Helmax,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00067|V00068,Stronova,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00069|V00070,Optipro,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00072|V00073,Venmax,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00074|V00075,Ventub,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00076|V00077,Plastcore,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00078|V00079,Vitatec,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00082|V00083,Vitamat,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00085|V00086,Saniflow,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00087|V00088|V00089,Heltub,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00090|V00091,Zephdyn,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00093|V00094,Duratec,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00095|V00096,Cuprnova,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00100|V00101,Pyroline,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00102|V00103,Vencore,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00104|V00105,Plasttherm,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00107|V00108,Vitatherm,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00109|V00110,Calcore,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00111|V00112|V00113,Optiwat,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00114|V00115,Ohmline,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00116|V00117,Fluxlux,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00118|V00119,Cuprflow,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00121|V00122,Teknova,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00123|V00124,Brontherm,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00125|V00126,Nordnova,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00127|V00128,Lumnova,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00129|V00130,Tertherm,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00131|V00132,Brillux,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00133|V00134,Flowline,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00136|V00137,Rainmax,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00139|V00140|V00141,Gripvolt,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00142|V00143,Sanimat,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00144|V00145,Nordline,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00146|V00147,Lumfix,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00148|V00149,Cuprtec,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00150|V00151,Nordflow,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00152|V00153,Kalpro,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00154|V00155|V00156,Lumvolt,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00157|V00158,Tervolt,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00160|V00161|V00162,Fluxtub,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"
+same_brand_different_legal_entity,V00163|V00164,Pyroair,"zelfde merk, verschillende vennootschappen (eigen BTW/IBAN): GEEN duplicaten"

@@ -3,6 +3,7 @@
 import csv
 import io
 import re
+import unicodedata
 from dataclasses import dataclass
 
 DELIMITERS = (";", "\t", ",", "|")
@@ -10,9 +11,9 @@ SNIFF_ROWS = 50
 
 # Hoe kolomnamen in echte exports heten, op volgorde van voorkeur.
 FIELD_HINTS = {
-    "ean": ("ean", "gtin", "barcode", "streepjescode"),
-    "number": ("artikelnr", "artikelnummer", "itemno", "item no", "no.", "art.nr", "code", "nr"),
-    "description": ("omschrijving", "description", "benaming", "naam", "name", "libelle"),
+    "ean": ("ean", "gtin", "barcode", "codebarre", "streepjescode"),
+    "number": ("artikelnr", "artikelnummer", "artikelcode", "artnr", "itemno", "item no", "no.", "art.nr", "reference", "sku", "code", "nr"),
+    "description": ("omschrijving", "omschr1", "description", "designation", "benaming", "titel", "title_nl", "naam", "name", "libelle"),
     "unit": ("eenheid", "uom", "unit", "base unit", "unite"),
     "weight": ("gewicht", "weight", "poids"),
     "category": ("categorie", "category", "groep", "familie"),
@@ -88,9 +89,24 @@ def read_table(raw: bytes, filename: str = "", encoding: str | None = None,
                if any(c.strip() for c in r)]
     if not records:
         raise ValueError("geen rijen gevonden")
+    records = _drop_title_rows(records)
     width = len(records[0])
     rows = [(r + [""] * width)[:width] for r in records[1:]]
     return Table(unique_names(records[0]), rows, used, d)
+
+
+def _drop_title_rows(records: list[list[str]]) -> list[list[str]]:
+    """Sla titelregels boven de kolomnamen over ('Artikellijst - ... - datum'): de header is de
+    eerste rij die zo breed is als de meeste rijen."""
+    sample = records[:SNIFF_ROWS]
+    widths = [len(r) for r in sample]
+    modal = max(set(widths), key=widths.count)
+    start = next((i for i, r in enumerate(records) if len(r) == modal), 0)
+    records = records[start:]
+    # Voetregels ("Aantal records: 33368") hebben maar één gevulde cel.
+    while len(records) > 2 and sum(1 for c in records[-1] if c.strip()) <= 1:
+        records = records[:-1]
+    return records
 
 
 def _read_xlsx(raw: bytes) -> Table:
@@ -101,6 +117,7 @@ def _read_xlsx(raw: bytes) -> Table:
     records = [r for r in records if any(c.strip() for c in r)]
     if not records:
         raise ValueError("geen rijen gevonden")
+    records = _drop_title_rows(records)
     width = len(records[0])
     rows = [(r + [""] * width)[:width] for r in records[1:]]
     return Table(unique_names(records[0]), rows, "xlsx", None)
@@ -109,7 +126,8 @@ def _read_xlsx(raw: bytes) -> Table:
 def suggest_field(name: str) -> str | None:
     """Eerst een exacte treffer, daarna een deel van de naam (alleen voor langere hints)."""
     def clean(x: str) -> str:
-        return re.sub(r"[\s_\-.]+", "", x.lower())
+        x = unicodedata.normalize("NFKD", x.lower())
+        return re.sub(r"[\s_\-.]+", "", "".join(c for c in x if not unicodedata.combining(c)))
 
     n = clean(name)
     for field, hints in FIELD_HINTS.items():
