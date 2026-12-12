@@ -30,6 +30,26 @@ export const guessSide = (name: string): SourceSide | "" =>
 
 export const useSources = (projectId: string) => useGet<SourceDto[]>(`/sources?project=${projectId}`);
 
+export type ColumnProfile = {
+  row_count: number;
+  empty_count: number;
+  distinct_count: number;
+  min_length: number | null;
+  avg_length: number | null;
+  max_length: number | null;
+  patterns: { pattern: string; count: number; example: string }[];
+  top_values: { value: string; count: number }[];
+};
+export type SourceColumn = { name: string; index: number; profile: ColumnProfile };
+export type RowsPage = { names: string[]; rows: string[][]; total: number };
+
+export const useSourceColumns = (sourceId: string) => useGet<SourceColumn[]>(`/uploads/${sourceId}/columns`);
+export const sourceRows = (sourceId: string, offset: number, limit: number) =>
+  api<RowsPage>(`/uploads/${sourceId}/preview?offset=${offset}&limit=${limit}`);
+
+/** A value or pattern on one line, with line breaks and tabs made visible. */
+export const visibleText = (value: string) => value.replace(/\r?\n/g, "↵").replace(/\t/g, "⇥");
+
 export async function uploadSource(projectId: string, side: SourceSide, file: File) {
   const body = new FormData();
   body.append("file", file);

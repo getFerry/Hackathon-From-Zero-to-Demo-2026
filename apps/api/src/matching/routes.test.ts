@@ -110,6 +110,14 @@ describe("upload", () => {
     const preview = (await (await call(`/uploads/${upload_id}/preview?limit=1`)).json()) as { rows: string[][] };
     assert.equal(preview.rows.length, 1);
     assert.equal(preview.rows[0][0], "P0131");
+    const page = (await (await call(`/uploads/${upload_id}/preview?limit=1&offset=1`)).json()) as {
+      rows: string[][];
+      total: number;
+    };
+    assert.notEqual(page.rows[0][0], "P0131");
+    assert.ok(page.total > 1);
+    const columns = (await (await call(`/uploads/${upload_id}/columns`)).json()) as { profile: { row_count: number } }[];
+    assert.equal(columns[0].profile.row_count, page.total);
     const again = (await (await call(`/uploads/${upload_id}/reparse`, { method: "POST", json: { encoding: "latin-1", delimiter: ";" } })).json()) as Record<string, any>;
     assert.equal(again.encoding, "latin-1");
     assert.equal(again.rows, 3);

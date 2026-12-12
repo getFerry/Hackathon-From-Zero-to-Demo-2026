@@ -11,6 +11,7 @@ import { ProjectLayout } from "./layouts/Layouts";
 import { ProjectSettingsPage } from "./projects/ProjectSettingsPage";
 import { NewProjectPage } from "./projects/NewProjectPage";
 import { ProjectsPage } from "./projects/ProjectsPage";
+import { SourceDetailsPage } from "./projects/SourceDetailsPage";
 import { SourcesPage } from "./projects/SourcesPage";
 import { WorkflowStepPage } from "./projects/WorkflowStepPage";
 import { AccountSettingsPage } from "./settings/AccountSettingsPage";
@@ -56,6 +57,7 @@ export function App() {
           <Route index element={<Navigate to="sources" replace />} />
           <Route path="settings" element={<ProjectSettingsPage />} />
           <Route path="sources" element={<SourcesPage />} />
+          <Route path="sources/:sourceId" element={<SourceDetailsPage />} />
           <Route path="mapping" element={<MappingPage />} />
           <Route path="review" element={<WorkflowStepPage title="Review" />} />
           <Route path="export" element={<WorkflowStepPage title="Export" />} />

@@ -1,1 +1,17 @@
 @import "@app/ui/styles.css";
+
+/* The data grid: no visible scrollbars and no elastic bounce at the end of a scroll. */
+.data-grid,
+.data-grid * {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.data-grid ::-webkit-scrollbar {
+  display: none;
+}
+
+/* Only on the grid's own scroller: on every descendant it swallows wheel and trackpad scrolling. */
+.data-grid .ag-grid-viewport {
+  overscroll-behavior: none;
+}

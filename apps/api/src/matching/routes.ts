@@ -4,6 +4,7 @@
 import { Hono, type MiddlewareHandler } from "hono";
 import { IngestError, readTable, suggestField, type Table } from "./ingest";
 import { DECISIONS, Run, type DecisionInput } from "./run";
+import { profileColumn } from "./profile";
 import { memoryOnly, type Upload, type UploadStore } from "./store";
 import type { Bucket } from "./types";
 
@@ -163,7 +164,16 @@ export function matchingRoutes(
     const up = upload(c.req.param("id"), c.get("userId"));
     if (!up) return c.json({ message: "upload niet gevonden" }, 404);
     const limit = Math.max(1, Math.min(Number(c.req.query("limit") ?? 10) || 10, 100));
-    return c.json({ names: up.table.names, rows: up.table.rows.slice(0, limit) });
+    const offset = Math.max(0, Number(c.req.query("offset") ?? 0) || 0);
+    const { names, rows } = up.table;
+    return c.json({ names, rows: rows.slice(offset, offset + limit), total: rows.length });
+  });
+
+  routes.get("/uploads/:id/columns", (c) => {
+    const up = upload(c.req.param("id"), c.get("userId"));
+    if (!up) return c.json({ message: "upload niet gevonden" }, 404);
+    const { names, rows } = up.table;
+    return c.json(names.map((name, i) => ({ name, index: i, profile: profileColumn(rows.map((r) => r[i] ?? "")) })));
   });
 
   routes.post("/runs", async (c) => {
