@@ -1,4 +1,4 @@
-"""API-skelet. Upload werkt echt; de rest antwoordt uit mock.json tot de matching klaar is."""
+"""API: upload en matching zijn echt; met MOCK=1 antwoorden de run-endpoints uit mock.json."""
 
 import json
 import os
@@ -10,7 +10,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import Response
 
 from app.ingest import read_table, suggest_field
-from app.mock import DECISIONS, MockRun
+from app.matching.run import MatchRun
+from app.mock import MockRun
+from app.run import DECISIONS, Run
 
 MOCK = os.getenv("MOCK", "1") == "1"
 MOCK_DATA = json.loads((Path(__file__).parent / "mock.json").read_text(encoding="utf-8"))
@@ -71,10 +73,10 @@ def preview(upload_id: str, limit: int = 10):
     return {"names": table.names, "rows": table.rows[: max(1, min(limit, 100))]}
 
 
-RUNS: dict[str, MockRun] = {}
+RUNS: dict[str, Run] = {}
 
 
-def _run(run_id: str) -> MockRun:
+def _run(run_id: str) -> Run:
     if run_id not in RUNS:
         raise HTTPException(404, "run niet gevonden")
     return RUNS[run_id]
@@ -82,18 +84,24 @@ def _run(run_id: str) -> MockRun:
 
 @app.post("/api/runs")
 def start_run(body: dict):
-    if not MOCK:
-        raise HTTPException(501, "matching nog niet gebouwd")
-    for key in ("old_upload_id", "bc_upload_id"):
-        _get(body.get(key, ""))
+    uploads = [_get(body.get(key, "")) for key in ("old_upload_id", "bc_upload_id")]
+    if MOCK:
+        run: Run = MockRun()
+    else:
+        try:
+            run = MatchRun(uploads[0]["table"], uploads[1]["table"], body.get("column_map") or {})
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
     run_id = uuid.uuid4().hex[:12]
-    RUNS[run_id] = MockRun()
+    RUNS[run_id] = run
     return {"run_id": run_id}
 
 
 @app.get("/api/runs/{run_id}")
 def run_status(run_id: str):
-    return {"status": "done", "progress": 1, "counts": _run(run_id).counts()}
+    run = _run(run_id)
+    body = {"status": run.status, "progress": round(run.progress, 3), "counts": run.counts()}
+    return {**body, "error": run.error} if run.error else body
 
 
 @app.get("/api/runs/{run_id}/results")
@@ -127,5 +135,5 @@ def export(run_id: str, kind: str = "crosswalk"):
 
 @app.get("/api/runs/{run_id}/metrics")
 def metrics(run_id: str):
-    _run(run_id)
-    return MOCK_DATA["metrics"]
+    run = _run(run_id)
+    return run.metrics() if isinstance(run, MatchRun) else MOCK_DATA["metrics"]
